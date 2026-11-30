@@ -16,7 +16,10 @@ The diagram has four containers. Each one is a separate deliverable, built and d
 ## Browser-run UIs go through a BFF
 
 Blazor WebAssembly and React run in the browser, so they reach the Web Service through the Web UI's
-backend-for-frontend (BFF) host. The browser calls UI-shaped JSON endpoints on the BFF, same origin as the
+backend-for-frontend (BFF) host. The BFF is not a separate deployable: its endpoints run in the Web UI
+host, which also serves the Blazor WebAssembly or React files, so one installation holds the OIDC
+client secret. (A variant serves the React files from static hosting or a CDN and runs the BFF as its
+own service behind a reverse proxy on the same origin; the diagram shows the default.) The browser calls UI-shaped JSON endpoints on the BFF, same origin as the
 page, over HTTPS with an HttpOnly, SameSite cookie. Each endpoint calls `IService` through the same client
 chain the server-rendered UIs use, ending at `GrpcRemoteProxy` or `WebApiRemoteProxy` with the bearer
 token. The BFF is the OIDC confidential client and keeps the access and refresh tokens server-side, so no
