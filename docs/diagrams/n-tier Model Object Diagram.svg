@@ -1845,7 +1845,7 @@
 					<text x="6" y="4852.35" class="st5" v:langID="1033"><v:paragraph/><v:tabList/>Cross Platform</text>				</g>
 			</g>
 		</g>
-		<g id="group1000-125" transform="translate(1800,-1561.5)" v:mID="1000" v:groupContext="group" v:layerMember="2">
+		<g id="group1000-125" transform="translate(1800,-1521)" v:mID="1000" v:groupContext="group" v:layerMember="2">
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(ContainerStyleDefaults)"/>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(Container)"/>
@@ -1935,10 +1935,10 @@
 					</v:userDefs>
 				</g>
 				<g id="shape1001-129" v:mID="1001" v:groupContext="groupContent" v:layerMember="2">
-					<path d="M0 4860 L180 4860 L360 4860 L360 4075.44 L180 4075.44 L0 4075.44 L0 4860 Z" class="st11"/>
+					<path d="M0 4860 L180 4860 L360 4860 L360 4034.94 L180 4034.94 L0 4034.94 L0 4860 Z" class="st11"/>
 				</g>
 			</g>
-			<g id="group1003-131" transform="translate(0,-762.055)" v:mID="1003" v:groupContext="group" v:layerMember="2">
+			<g id="group1003-131" transform="translate(0,-802.555)" v:mID="1003" v:groupContext="group" v:layerMember="2">
 				<v:userDefs>
 					<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(Heading)"/>
 					<v:ud v:nameU="CStyle" v:prompt="" v:val="VT0(1):26"/>
@@ -2270,7 +2270,7 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-8.83416" cy="4877.04" width="40" height="17.6036"/>
 			<path d="M-8.83 4860 L-8.83 4878 L-9.17 4878 L-9.17 4888.23" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-13.5255" y="4872.24" width="9.38287" height="9.59985" class="st16"/>
+			<rect v:rectContext="textBkgnd" x="-13.5255" y="4872.24" width="9.38287" height="9.59985" class="st23"/>
 			<text x="-13.53" y="4879.44" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape404-284" v:mID="404" v:groupContext="shape" v:layerMember="1" transform="translate(1197,-1498.87)">
 			<title>Dynamic connector.404</title>
@@ -2353,7 +2353,7 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-9.19674" cy="4886.8" width="40" height="17.6036"/>
 			<path d="M-8.8 4860 L-8.8 4878 L-9.2 4878 L-9.2 4908.48" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-13.8881" y="4882" width="9.38287" height="9.59985" class="st23"/>
+			<rect v:rectContext="textBkgnd" x="-13.8881" y="4882" width="9.38287" height="9.59985" class="st16"/>
 			<text x="-13.89" y="4889.2" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape438-330" v:mID="438" v:groupContext="shape" v:layerMember="1" transform="translate(368.877,-1763.2)">
 			<title>Dynamic connector.438</title>
@@ -2795,7 +2795,7 @@
 			<title>Dynamic connector.512</title>
 			<path d="M0 4860 L0 4887.18 L-52.67 4887.18" class="st12"/>
 		</g>
-		<g id="shape1008-482" v:mID="1008" v:groupContext="shape" v:layerMember="0" transform="translate(1908,-2052)">
+		<g id="shape1008-482" v:mID="1008" v:groupContext="shape" v:layerMember="0" transform="translate(1906.87,-2052)">
 			<title>Decision.1008</title>
 			<desc>Cache Enabled?</desc>
 			<v:custProps>
@@ -2828,16 +2828,16 @@
 						v:horizAlign="1"/><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
 		<g id="shape1011-486" v:mID="1011" v:groupContext="shape" v:layerMember="1" transform="translate(1911.6,-2291.4)">
 			<title>Dynamic connector.1011</title>
-			<path d="M0 4860 L32.4 4860 L32.4 5039.89" class="st12"/>
+			<path d="M0 4860 L31.27 4860 L31.27 5039.89" class="st12"/>
 		</g>
-		<g id="shape1013-491" v:mID="1013" v:groupContext="shape" v:layerMember="1" transform="translate(1916.54,-2079)">
+		<g id="shape1013-491" v:mID="1013" v:groupContext="shape" v:layerMember="1" transform="translate(1897.98,-2079)">
 			<title>Dynamic connector.1013</title>
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
-			<v:textRect cx="-58.0447" cy="4927.5" width="40" height="17.6036"/>
-			<path d="M-8.55 4860 L-58.04 4860 L-58.04 5112 L-14.97 5112" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-62.7361" y="4922.7" width="9.38287" height="9.59985" class="st16"/>
-			<text x="-62.74" y="4929.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
+			<v:textRect cx="-39.484" cy="4928.25" width="40" height="17.6036"/>
+			<path d="M8.89 4860 L-39.48 4860 L-39.48 5112 L3.59 5112" class="st12"/>
+			<rect v:rectContext="textBkgnd" x="-44.1753" y="4923.45" width="9.38287" height="9.59985" class="st16"/>
+			<text x="-44.18" y="4930.65" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape1016-498" v:mID="1016" v:groupContext="shape" v:layerMember="1" transform="translate(1871.1,-1734.3)">
 			<title>Dynamic connector.1016</title>
 			<desc>«HTTPS / REST»</desc>
@@ -2907,7 +2907,7 @@
 			<v:textRect cx="13.5" cy="4846.5" width="27" height="27"/>
 			<path d="M0 4846.5 A13.5 13.5 0 0 1 27 4846.5 A13.5 13.5 0 1 1 0 4846.5 Z" class="st22"/>
 			<text x="9.63" y="4848.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>S1</text>		</g>
-		<g id="shape1034-523" v:mID="1034" v:groupContext="shape" v:layerMember="0" transform="translate(1931.04,-1570.5)">
+		<g id="shape1034-523" v:mID="1034" v:groupContext="shape" v:layerMember="0" transform="translate(1931.04,-1548)">
 			<title>On-page reference.1034</title>
 			<desc>S1</desc>
 			<v:userDefs>
@@ -3057,14 +3057,14 @@
 			<path d="M0 4860 L111.75 4860 L111.75 4881.48" class="st12"/>
 			<rect v:rectContext="textBkgnd" x="63.8715" y="4855.2" width="11.0078" height="9.59985" class="st16"/>
 			<text x="63.87" y="4862.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
-		<g id="shape1148-587" v:mID="1148" v:groupContext="shape" v:layerMember="1" transform="translate(1952.75,-2052)">
+		<g id="shape1148-587" v:mID="1148" v:groupContext="shape" v:layerMember="1" transform="translate(1933.87,-2052)">
 			<title>Dynamic connector.1148</title>
 			<desc>Yes</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
-			<v:textRect cx="-9.84581" cy="4888.09" width="40" height="17.6036"/>
-			<path d="M-8.75 4860 L-8.75 4878 L-9.25 4878 L-9.25 4930.98" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-15.3496" y="4883.29" width="11.0078" height="9.59985" class="st16"/>
-			<text x="-15.35" y="4890.49" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
+			<v:textRect cx="8.39993" cy="4888.4" width="40" height="17.6036"/>
+			<path d="M9 4860 L9 4930.98" class="st12"/>
+			<rect v:rectContext="textBkgnd" x="2.89612" y="4883.6" width="11.0078" height="9.59985" class="st16"/>
+			<text x="2.9" y="4890.8" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
 		<g id="shape1152-594" v:mID="1152" v:groupContext="shape" v:layerMember="1" transform="translate(1934.1,-1800)">
 			<title>Dynamic connector.1152</title>
 			<desc>No</desc>
@@ -3081,11 +3081,11 @@
 			<path d="M0 4860 L138.38 4860 L138.38 5035.5 L43.93 5035.5" class="st12"/>
 			<rect v:rectContext="textBkgnd" x="19.5535" y="4855.95" width="11.0078" height="9.59985" class="st16"/>
 			<text x="19.55" y="4863.15" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
-		<g id="shape1159-608" v:mID="1159" v:groupContext="shape" v:layerMember="1" transform="translate(1952.3,-1921.5)">
+		<g id="shape1159-608" v:mID="1159" v:groupContext="shape" v:layerMember="1" transform="translate(1933.98,-1921.5)">
 			<title>Dynamic connector.1159</title>
-			<path d="M-8.79 4860 L-8.79 4878 L-9.21 4878 L-9.21 4921.98" class="st12"/>
+			<path d="M8.89 4860 L8.89 4878 L9.11 4878 L9.11 4921.98" class="st12"/>
 		</g>
-		<g id="shape1160-613" v:mID="1160" v:groupContext="shape" v:layerMember="0" transform="translate(2069.09,-1727.82)">
+		<g id="shape1160-613" v:mID="1160" v:groupContext="shape" v:layerMember="0" transform="translate(2069.09,-1719)">
 			<title>On-page reference.1160</title>
 			<desc>S1</desc>
 			<v:userDefs>
@@ -3565,7 +3565,7 @@
 				<path d="M0 4868.94 L18 4868.94 L18 4869.06 L42.72 4869.06" class="st29"/>
 			</g>
 		</g>
-		<g id="group1227-684" transform="translate(1874.88,-1921.5)" v:mID="1227" v:groupContext="group">
+		<g id="group1227-684" transform="translate(1874.25,-1921.5)" v:mID="1227" v:groupContext="group">
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -3642,7 +3642,7 @@
 				<v:textRect cx="68.625" cy="4821.75" width="137.25" height="31.4037"/>
 				<text x="4" y="4825.35" class="st2" v:langID="1033"><v:paragraph/><v:tabList/>ServiceCacheProxy</text>			</g>
 		</g>
-		<g id="group1248-692" transform="translate(2012.13,-1939.5)" v:mID="1248" v:groupContext="group" v:layerMember="1">
+		<g id="group1248-692" transform="translate(2011.5,-1939.5)" v:mID="1248" v:groupContext="group" v:layerMember="1">
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -3654,16 +3654,16 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.01209364275595):0"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.012225315520631):0"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.835897781812E-05):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.012093642755982):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.01222531552067):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(3.8823284519651E-05):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0031718192736534):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0032102115085587):32"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0031376574185984):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0031756361582093):32"/>
 			</v:userDefs>
 			<title>Interface Realization.1248</title>
 			<g id="shape1248-693" v:mID="1248" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M0 4851 L49.59 4851" class="st29"/>
+				<path d="M0 4851 L50.22 4851" class="st29"/>
 			</g>
 		</g>
 		<g id="group1278-698" transform="translate(1871.1,-1696.5)" v:mID="1278" v:groupContext="group">
@@ -3743,7 +3743,7 @@
 				<v:textRect cx="72" cy="4803.75" width="144" height="31.4037"/>
 				<text x="4" y="4807.35" class="st2" v:langID="1033"><v:paragraph/><v:tabList/>WebApiRemoteProxy</text>			</g>
 		</g>
-		<g id="group1291-706" transform="translate(2015.1,-1727.91)" v:mID="1291" v:groupContext="group" v:layerMember="1">
+		<g id="group1291-706" transform="translate(2015.1,-1741.5)" v:mID="1291" v:groupContext="group" v:layerMember="1">
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -3755,16 +3755,16 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.013129627632043):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.8374641015082E-05):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.013129627632118):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(3.8374641004424E-05):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0029227433419732):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0029227433411448):32"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.011286648845008):0"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.8330094451311E-05):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.011286648845498):0"/>
+				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(4.1019753716398E-05):0"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0033960432031242):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0036343447621286):32"/>
 			</v:userDefs>
 			<title>Interface Realization.1291</title>
 			<g id="shape1291-707" v:mID="1291" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M0 4855.41 L18 4855.41 L18 4846.59 L45.72 4846.59" class="st29"/>
+				<path d="M0 4869 L45.72 4869" class="st29"/>
 			</g>
 		</g>
 		<g id="group1296-712" transform="translate(1872,-1615.5)" v:mID="1296" v:groupContext="group">
@@ -3856,16 +3856,16 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(4.4745856484951E-05):1"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0038168537831282):1"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(4.4745856499162E-05):1"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0085319921765112):1"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(4.474585645653E-05):1"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.0038168537831282):1"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5590736333602):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5590736333677):32"/>
+				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.0085319921765112):1"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5655518955599):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5655518955649):32"/>
 			</v:userDefs>
 			<title>Interface Realization.1303</title>
 			<g id="shape1303-721" v:mID="1303" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M-8.89 4860 L-8.89 4869 L-9.11 4869 L-9.11 4869.73" class="st29"/>
+				<path d="M-8.89 4860 L-8.89 4878 L-9.11 4878 L-9.11 4892.23" class="st29"/>
 			</g>
 		</g>
 		<g id="group1316-726" transform="translate(1541.25,-2038.44)" v:mID="1316" v:groupContext="group" v:layerMember="1">
@@ -8152,7 +8152,7 @@
 						class="st26">Task DeleteAsync(IReadOnlyCollection&#60;T&#62; items, CancellationToken ct = default)<v:newlineChar/><v:paragraph/></tspan><tspan
 						x="9" dy="1.2em" class="st26">Task DeleteByIdAsync(IReadOnlyCollection&#60;TId&#62; ids, CancellationToken ct = default)<v:newlineChar/><v:paragraph/></tspan><tspan
 						x="9" dy="1.2em" class="st26">Task UpdateAsync(IReadOnlyCollection&#60;T&#62; items, CancellationToken ct = default)</tspan></text>		</g>
-		<g id="shape1232-1865" v:mID="1232" v:groupContext="shape" transform="translate(1877.13,-1923.75)">
+		<g id="shape1232-1865" v:mID="1232" v:groupContext="shape" transform="translate(1876.5,-1923.75)">
 			<title>Member.1232</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -8975,7 +8975,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>reads ICurrentUser</text>		</g>
-		<g id="shape3725-2030" v:mID="3725" v:groupContext="shape" transform="translate(1800,-1469.2)">
+		<g id="shape3725-2030" v:mID="3725" v:groupContext="shape" transform="translate(1800,-1401.42)">
 			<title>Note.3725</title>
 			<desc>ETL: always through the web API The ETL tool has no local Bus...</desc>
 			<v:textBlock v:margins="rect(4.32,5.76,4.32,5.76)" v:verticalAlign="0"/>
