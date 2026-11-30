@@ -18,13 +18,14 @@ Read them in this order the first time:
 2. [Layers and dependency direction](layers.md): which project references which, and why.
 3. [Legend](legend.md): what each colour, marker and line means.
 4. [Views and diagram sources](views.md): the poster, the C4 views, and Visio vs Mermaid.
+5. [Error handling, errors on the wire, and validation](errors.md): `ServiceResult`, `ErrorCode`, and
+   where validation runs.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
 - Composition root and DI choices
-- Error handling, errors on the wire, and validation
 - Search, paging, concurrency, and the unit of work
 - Remote proxies, resilience, and authentication
 - Caching, observability, secrets, horizontal scaling, and tenancy
