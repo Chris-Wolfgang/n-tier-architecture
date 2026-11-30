@@ -14,17 +14,18 @@ of the page.
 | Pale-blue region | Business Logic Layer |
 | Pale-orange region | Data Access Layer |
 | Container with a header | One deliverable, each with its own fill: Client Application (light grey), Web Service (pale teal), Web UI (pale green), Console ETL (lilac-blue). |
+| Dashed, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
 | Pale-orange panel | Repository catalog: the Relational and Document repository panels beside the diagram. |
 | Lilac group with technology icons | UI technology options for the desktop client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
 | Yellow box | Note. Yellow is used for nothing else. |
 | Dashed line, hollow triangle | Implements (UML realization), pointing at the interface |
 | Solid black arrow | Calls or depends on, in process |
-| Blue line labelled `«HTTPS / REST»` or `«gRPC»` | Call across the wire |
+| Blue line labelled `«HTTPS / REST»`, `«gRPC»` or `«HTTPS / JSON»` | Call across the wire (`«HTTPS / JSON»`: a browser-run UI calling the BFF) |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
 | Diamond | DI registration, decided once at startup, never per call |
 | Key icon | Holds secrets. The Web Service host, the Web UI host (BFF) and the Console ETL hold app secrets in config or a vault. The Client Application holds no app secrets (it signs in with PKCE), but keeps the user's tokens and the local database key in the OS secure store. |
-| Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) sign in with PKCE through the BFF. |
+| Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) never see a token. The BFF host signs in as an OIDC confidential client, keeps the tokens server-side and gives the browser an HttpOnly, SameSite cookie. |
 
 **Rule:** colour is never the only signal. Every colour or line style also differs by a label, an icon
 or a pattern, so the diagram still reads in greyscale and for colour-blind readers.

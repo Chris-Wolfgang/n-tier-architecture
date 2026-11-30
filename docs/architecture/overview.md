@@ -9,9 +9,28 @@ The diagram has four containers. Each one is a separate deliverable, built and d
 | Container | What it is | Has its own BLL and DAL? |
 |---|---|---|
 | Client Application | Desktop app: WPF, WinUI 3, Windows Forms, BlazorWebView, MAUI or Blazor Hybrid | Yes, so it can work offline against SQLite |
-| Web UI | MVC, Razor, Blazor, Blazor Server or React | No. It calls the Web Service. |
+| Web UI | Server-rendered: MVC, Razor or Blazor Server. Browser-run: Blazor WebAssembly or React, through the Web UI's BFF host | No. It calls the Web Service. |
 | Web Service | The backend: Minimal API, Controller API or gRPC host | Yes. This is the only tier that touches the server databases. |
 | Console ETL | Batch loads | No. It always calls the Web Service, so the server's business rules and authorization apply to every load. |
+
+Above the Web UI, a dashed, pale-rose **Browser** region holds Blazor WebAssembly and React. It marks where that
+code runs, not a fifth deliverable: the files are built and shipped with the Web UI, and its host
+serves them. The blue wires from the Browser region into the BFF are the only calls that cross from
+the user's machine into the Web UI.
+
+## Browser-run UIs go through a BFF
+
+Blazor WebAssembly and React run in the browser, so they reach the Web Service through the Web UI's
+backend-for-frontend (BFF) host. The BFF is not a separate deployable: its endpoints run in the Web UI
+host, which also serves the Blazor WebAssembly or React files, so one installation holds the OIDC
+client secret. (A variant serves the React files from static hosting or a CDN and runs the BFF as its
+own service behind a reverse proxy on the same origin; the diagram shows the default.) The browser calls UI-shaped JSON endpoints on the BFF, same origin as the
+page, over HTTPS with an HttpOnly, SameSite cookie. Each endpoint calls `IService` through the same client
+chain the server-rendered UIs use, ending at `GrpcRemoteProxy` or `WebApiRemoteProxy` with the bearer
+token. The BFF is the OIDC confidential client and keeps the access and refresh tokens server-side, so no
+token reaches the browser. This is also why gRPC works for browser clients without gRPC-Web. Live updates
+to the browser use SignalR or Server-Sent Events from the BFF; when the BFF needs a server stream, it
+consumes gRPC server streaming from the Web Service and relays it.
 
 ## The swap rule
 
