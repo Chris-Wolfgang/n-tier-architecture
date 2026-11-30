@@ -19,7 +19,11 @@ Every box that implements `IService` (light blue, **S1** marker) can be replaced
 that implements it:
 
 - `Service`: the real business logic;
-- `AuthorizationProxy`, `ValidationProxy` and `ServiceCacheProxy`: decorators around `Service`;
+- `AuthorizationProxy`, `ValidationProxy` and `ServiceCacheProxy`: decorators around `Service`, in
+  that order from the outside in. `ValidationProxy` runs the FluentValidation validators for the
+  request and short-circuits with a `ServiceResult` Validation error and its field errors. The desktop
+  client's local chain has no cache between them, so there it is `AuthorizationProxy` →
+  `ValidationProxy` → `Service`;
 - `GrpcRemoteProxy` and `WebApiRemoteProxy`: call the Web Service across the wire;
 - `FakeService`: canned data for tests and UI work.
 
