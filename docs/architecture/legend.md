@@ -20,11 +20,11 @@ of the page.
 | Yellow box | Note. Yellow is used for nothing else. |
 | Dashed line, hollow triangle | Implements (UML realization), pointing at the interface |
 | Solid black arrow | Calls or depends on, in process |
-| Blue line labelled `«HTTPS / REST»` or `«gRPC»` | Call across the wire |
+| Blue line labelled `«HTTPS / REST»`, `«gRPC»` or `«HTTPS / JSON»` | Call across the wire (`«HTTPS / JSON»`: a browser-run UI calling the BFF) |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
 | Diamond | DI registration, decided once at startup, never per call |
 | Key icon | Holds secrets. The Web Service host, the Web UI host (BFF) and the Console ETL hold app secrets in config or a vault. The Client Application holds no app secrets (it signs in with PKCE), but keeps the user's tokens and the local database key in the OS secure store. |
-| Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) sign in with PKCE through the BFF. |
+| Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) never see a token. The BFF host signs in as an OIDC confidential client, keeps the tokens server-side and gives the browser an HttpOnly, SameSite cookie. |
 
 **Rule:** colour is never the only signal. Every colour or line style also differs by a label, an icon
 or a pattern, so the diagram still reads in greyscale and for colour-blind readers.
