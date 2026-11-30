@@ -3,9 +3,7 @@
 [Back to the index](README.md)
 
 This table is the legend for the diagram. The diagram carries the same legend as a box on the right
-of the page. One row is not on the diagram yet, because the shape it describes has not been drawn:
-the key icon ([#35](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/35)). It joins the
-box in the PR that draws it.
+of the page.
 
 | Element | Meaning |
 |---|---|
@@ -25,7 +23,8 @@ box in the PR that draws it.
 | Blue line labelled `«HTTPS / REST»` or `«gRPC»` | Call across the wire |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
 | Diamond | DI registration, decided once at startup, never per call |
-| Key icon | Holds secrets ([#35](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/35)) |
+| Key icon | Holds secrets (config / vault): the Web Service host, the Web UI host (BFF) and the Console ETL. Beside the desktop client's SQLite store it marks the local database key, kept in the OS secure store; the desktop client holds no server secrets (PKCE). |
+| Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) sign in with PKCE through the BFF. |
 
 **Rule:** colour is never the only signal. Every colour or line style also differs by a label, an icon
 or a pattern, so the diagram still reads in greyscale and for colour-blind readers.
