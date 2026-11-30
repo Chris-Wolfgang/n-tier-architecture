@@ -43,7 +43,9 @@ that implements it:
   request and short-circuits with a `ServiceResult` Validation error and its field errors. The desktop
   client's local chain has no cache between them, so there it is `AuthorizationProxy` →
   `ValidationProxy` → `Service`;
-- `GrpcRemoteProxy` and `WebApiRemoteProxy`: call the Web Service across the wire;
+- `GrpcRemoteProxy` and `WebApiRemoteProxy`: call the Web Service across the wire. Their resilience
+  (timeout, retry, circuit breaker) is configured in the HttpClient pipeline, not added as another
+  `IService` decorator, and every write carries an idempotency key so a retried write is applied once;
 - `FakeService`: canned data for tests and UI work.
 
 Repositories follow the same rule (orange, **RR / SR / WR** markers): any implementation with the same
