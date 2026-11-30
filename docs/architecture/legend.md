@@ -23,7 +23,7 @@ of the page.
 | Blue line labelled `«HTTPS / REST»` or `«gRPC»` | Call across the wire |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
 | Diamond | DI registration, decided once at startup, never per call |
-| Key icon | Holds secrets (config / vault): the Web Service host, the Web UI host (BFF) and the Console ETL. Beside the desktop client's SQLite store it marks the local database key, kept in the OS secure store; the desktop client holds no server secrets (PKCE). |
+| Key icon | Holds secrets. The Web Service host, the Web UI host (BFF) and the Console ETL hold app secrets in config or a vault. The Client Application holds no app secrets (it signs in with PKCE), but keeps the user's tokens and the local database key in the OS secure store. |
 | Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) sign in with PKCE through the BFF. |
 
 **Rule:** colour is never the only signal. Every colour or line style also differs by a label, an icon
