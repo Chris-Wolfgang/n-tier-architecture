@@ -3,9 +3,9 @@
 [Back to the index](README.md)
 
 This table is the legend for the diagram. The diagram carries the same legend as a box on the right
-of the page. Three rows are not on the diagram yet, because the shapes they describe have not been
-drawn: the background-worker box and the plain component box
-([#38](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/38)), and the key icon
+of the page. Two rows are not on the diagram yet, because the shapes they describe have not been
+drawn: the plain component box
+([#38](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/38)) and the key icon
 ([#35](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/35)). Each one joins the box in
 the PR that draws it.
 
@@ -13,7 +13,7 @@ the PR that draws it.
 |---|---|
 | Light-blue box with **S1** | Implements `IService`. Any blue can be swapped for another blue. |
 | Orange box with **RR / SR / WR** | Implements `IReadOnlyRepository` / `ISearchableRepository` / `IWriteOnlyRepository`. Swappable for any implementation with the same markers. Repository contracts (relational, document, `IUnitOfWork`) are also orange. |
-| Background-worker box, «worker» | Runs on its own trigger or schedule and does not implement `IService`, for example `SyncService : ISyncService`. No S1 marker. |
+| White box, heavy border, ⚙ «worker» | Background worker: runs on its own trigger or schedule and does not implement `IService`, for example `SyncService : ISyncService`. No S1 marker. |
 | Plain component box | A supporting component that is neither a service nor a repository, for example `IAuthenticationClient` (sign-in). |
 | Pale-blue region | Business Logic Layer |
 | Pale-orange region | Data Access Layer |
