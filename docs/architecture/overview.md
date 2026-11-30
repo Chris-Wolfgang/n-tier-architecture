@@ -13,6 +13,11 @@ The diagram has four containers. Each one is a separate deliverable, built and d
 | Web Service | The backend: Minimal API, Controller API or gRPC host | Yes. This is the only tier that touches the server databases. |
 | Console ETL | Batch loads | No. It always calls the Web Service, so the server's business rules and authorization apply to every load. |
 
+Above the Web UI, a dashed **Browser** region holds Blazor WebAssembly and React. It marks where that
+code runs, not a fifth deliverable: the files are built and shipped with the Web UI, and its host
+serves them. The blue wires from the Browser region into the BFF are the only calls that cross from
+the user's machine into the Web UI.
+
 ## Browser-run UIs go through a BFF
 
 Blazor WebAssembly and React run in the browser, so they reach the Web Service through the Web UI's

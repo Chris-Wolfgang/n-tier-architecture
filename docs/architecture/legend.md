@@ -14,6 +14,7 @@ of the page.
 | Pale-blue region | Business Logic Layer |
 | Pale-orange region | Data Access Layer |
 | Container with a header | One deliverable, each with its own fill: Client Application (light grey), Web Service (pale teal), Web UI (pale green), Console ETL (lilac-blue). |
+| Dashed region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
 | Pale-orange panel | Repository catalog: the Relational and Document repository panels beside the diagram. |
 | Lilac group with technology icons | UI technology options for the desktop client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
