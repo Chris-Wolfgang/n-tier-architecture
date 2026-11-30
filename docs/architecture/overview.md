@@ -32,7 +32,7 @@ the call stays in process, goes through a cache, or crosses the wire.
 
 ## The choices are made once, at startup
 
-The diamonds on the diagram ("Use fakes?", "Cache Enabled?", "In-process?", "Use gRPC?") are not
+The diamonds on the diagram ("Use fakes?", "Cache Enabled?", "Online-only service?", "Use gRPC?") are not
 runtime `if` statements. Each one is answered once, in the host's composition root (`Program.cs` or
 the host builder), by registering a different implementation in DI. Production code never asks about
 the environment. The composition-root page (still to be written) covers this in detail.
