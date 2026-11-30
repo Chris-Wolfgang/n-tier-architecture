@@ -1126,8 +1126,8 @@
 					<v:ud v:nameU="BackCharColor" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="msvDisableCustomConnectionPoints" v:prompt="" v:val="VT0(0):5"/>
-					<v:ud v:nameU="HTxtWidth" v:prompt="" v:val="VT0(9.7050003278255):1"/>
-					<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(9.7050003278255):1"/>
+					<v:ud v:nameU="HTxtWidth" v:prompt="" v:val="VT0(9.7050003278255):0"/>
+					<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(9.7050003278255):0"/>
 					<v:ud v:nameU="FillForegndIn" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="FillBkgndIn" v:prompt="" v:val="VT5(#ebf1df)"/>
 					<v:ud v:nameU="BaseColor" v:prompt="" v:val="VT5(#000000)"/>
@@ -1155,7 +1155,7 @@
 						<v:ud v:nameU="HSide" v:prompt="" v:val="VT0(0):26"/>
 						<v:ud v:nameU="HAlign" v:prompt="" v:val="VT0(0):26"/>
 						<v:ud v:nameU="msvDisableCustomConnectionPoints" v:prompt="" v:val="VT0(0):5"/>
-						<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(9.7050003278255):1"/>
+						<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(9.7050003278255):0"/>
 						<v:ud v:nameU="Offset7" v:prompt="" v:val="VT0(0.0052083333333333):29"/>
 					</v:userDefs>
 				</g>
@@ -1935,7 +1935,7 @@
 					</v:userDefs>
 				</g>
 				<g id="shape1001-129" v:mID="1001" v:groupContext="groupContent" v:layerMember="2">
-					<path d="M0 4860 L180 4860 L360 4860 L360 4034.94 L180 4034.94 L0 4034.94 L0 4860 Z" class="st11"/>
+					<path d="M0 4860 L198 4860 L396 4860 L396 4034.94 L198 4034.94 L0 4034.94 L0 4860 Z" class="st11"/>
 				</g>
 			</g>
 			<g id="group1003-131" transform="translate(0,-802.555)" v:mID="1003" v:groupContext="group" v:layerMember="2">
@@ -1976,8 +1976,8 @@
 					<v:ud v:nameU="BackCharColor" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="msvDisableCustomConnectionPoints" v:prompt="" v:val="VT0(0):5"/>
-					<v:ud v:nameU="HTxtWidth" v:prompt="" v:val="VT0(5):1"/>
-					<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(5):1"/>
+					<v:ud v:nameU="HTxtWidth" v:prompt="" v:val="VT0(5.5):1"/>
+					<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(5.5):1"/>
 					<v:ud v:nameU="FillForegndIn" v:prompt="" v:val="VT5(#000000)"/>
 					<v:ud v:nameU="FillBkgndIn" v:prompt="" v:val="VT5(#d6d1ff)"/>
 					<v:ud v:nameU="BaseColor" v:prompt="" v:val="VT5(#000000)"/>
@@ -2005,13 +2005,13 @@
 						<v:ud v:nameU="HSide" v:prompt="" v:val="VT0(0):26"/>
 						<v:ud v:nameU="HAlign" v:prompt="" v:val="VT0(0):26"/>
 						<v:ud v:nameU="msvDisableCustomConnectionPoints" v:prompt="" v:val="VT0(0):5"/>
-						<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(5):1"/>
+						<v:ud v:nameU="HRight" v:prompt="" v:val="VT0(5.5):1"/>
 						<v:ud v:nameU="Offset7" v:prompt="" v:val="VT0(0.0052083333333333):29"/>
 					</v:userDefs>
 				</g>
 				<g id="shape1003-135" v:mID="1003" v:groupContext="groupContent" v:layerMember="2">
 					<v:textBlock v:margins="rect(4,6,4,6)"/>
-					<v:textRect cx="180" cy="4848.75" width="360" height="22.5"/>
+					<v:textRect cx="198" cy="4848.75" width="396" height="22.5"/>
 					<text x="6" y="4852.35" class="st5" v:langID="1033"><v:paragraph/><v:tabList/>ETL</text>				</g>
 			</g>
 		</g>
@@ -2828,7 +2828,7 @@
 						v:horizAlign="1"/><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
 		<g id="shape1011-486" v:mID="1011" v:groupContext="shape" v:layerMember="1" transform="translate(1911.6,-2291.4)">
 			<title>Dynamic connector.1011</title>
-			<path d="M0 4860 L31.27 4860 L31.27 5039.89" class="st12"/>
+			<path d="M0 4860 L31.27 4860 L31.27 4951.68" class="st12"/>
 		</g>
 		<g id="shape1013-491" v:mID="1013" v:groupContext="shape" v:layerMember="1" transform="translate(1897.98,-2079)">
 			<title>Dynamic connector.1013</title>
@@ -3654,9 +3654,9 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.012225315520631):0"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.01222531552062):0"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.835897781812E-05):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.01222531552067):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.012225315520677):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(3.8823284519651E-05):0"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0031376574185984):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0031756361582093):32"/>
@@ -3755,12 +3755,12 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.011286648845008):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.8330094451311E-05):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.011286648845498):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(4.1019753716398E-05):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0033960432031242):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0036343447621286):32"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.011286648845001):0"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.8277249718277E-05):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.011286648846106):0"/>
+				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(4.4477994723735E-05):0"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0033913612000679):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0039407414096479):32"/>
 			</v:userDefs>
 			<title>Interface Realization.1291</title>
 			<g id="shape1291-707" v:mID="1291" v:groupContext="groupContent" v:layerMember="1">
@@ -3856,8 +3856,8 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(4.4745856499162E-05):1"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0085319921765112):1"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(4.4745856513373E-05):1"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0085319921765183):1"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(4.474585645653E-05):1"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.0085319921765112):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5655518955599):32"/>
@@ -3880,7 +3880,7 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.02119337488892):1"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.021193374888917):1"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.021193374888956):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0):32"/>
@@ -4056,9 +4056,9 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.042751107187012):0"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.042751107187019):0"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(0):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(-1.0658141036402E-13):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(-1.2079226507922E-13):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0.042751107188597):0"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(1.5707963267974):32"/>
@@ -4258,7 +4258,7 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.014443747648308):1"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.014443747648304):1"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.014443747648329):1"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
@@ -10795,7 +10795,7 @@
 			<title>AuthFake.WebUI.Yes</title>
 			<path d="M0 4860 L0 4792.66" class="st106"/>
 		</g>
-		<g id="shape3934-2526" v:mID="3934" v:groupContext="shape" transform="translate(1958.4,-2156.4)">
+		<g id="shape3934-2526" v:mID="3934" v:groupContext="shape" transform="translate(2016,-2224.8)">
 			<title>Auth.ETL</title>
 			<desc>Authentication IAccessTokenProvider: client credentials (serv...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
@@ -11289,7 +11289,154 @@
 			<title>BFF.WebUI.ToChain</title>
 			<path d="M9 4860 L9 4883.08" class="st12"/>
 		</g>
-		<g id="shape3878-2698" v:mID="3878" v:groupContext="shape" transform="translate(311.25,-845.28)">
+		<g id="shape4070-2698" v:mID="4070" v:groupContext="shape" v:layerMember="0" transform="translate(1906.87,-2140.2)">
+			<title>Decision.ETL.UseFakes</title>
+			<desc>Use fakes?</desc>
+			<v:custProps>
+				<v:cp v:nameU="Cost" v:lbl="Cost" v:prompt="" v:type="7" v:format="@" v:sortKey="" v:invis="false" v:ask="false"
+						v:langID="1033" v:cal="0"/>
+				<v:cp v:nameU="ProcessNumber" v:lbl="Process Number" v:prompt="" v:type="2" v:format="" v:sortKey=""
+						v:invis="false" v:ask="false" v:langID="1033" v:cal="0"/>
+				<v:cp v:nameU="Owner" v:lbl="Owner" v:prompt="" v:type="0" v:format="" v:sortKey="" v:invis="false" v:ask="false"
+						v:langID="1033" v:cal="0"/>
+				<v:cp v:nameU="Function" v:lbl="Function" v:prompt="" v:type="0" v:format="" v:sortKey="" v:invis="false"
+						v:ask="false" v:langID="1033" v:cal="0" v:val="VT4()"/>
+				<v:cp v:nameU="StartDate" v:lbl="Start Date" v:prompt="" v:type="5" v:format="" v:sortKey="" v:invis="false"
+						v:ask="false" v:langID="1033" v:cal="0"/>
+				<v:cp v:nameU="EndDate" v:lbl="End Date" v:prompt="" v:type="5" v:format="" v:sortKey="" v:invis="false"
+						v:ask="false" v:langID="1033" v:cal="0"/>
+				<v:cp v:nameU="Status" v:lbl="Status" v:prompt="" v:type="4"
+						v:format=";Not Started;In Progress;Completed;Deferred;Waiting on Input" v:sortKey="" v:invis="false"
+						v:ask="false" v:langID="1033" v:cal="0" v:val="VT4()"/>
+			</v:custProps>
+			<v:userDefs>
+				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
+				<v:ud v:nameU="DefaultWidth" v:prompt="" v:val="VT0(1):0"/>
+				<v:ud v:nameU="DefaultHeight" v:prompt="" v:val="VT0(0.75):0"/>
+				<v:ud v:nameU="ResizeTxtHeight" v:prompt="" v:val="VT0(0.75):0"/>
+			</v:userDefs>
+			<v:textBlock v:margins="rect(2,2,2,2)"/>
+			<v:textRect cx="36" cy="4833" width="60" height="40.5"/>
+			<path d="M0 4833 L36 4806 L72 4833 L36 4860 L0 4833 Z" class="st21"/>
+			<text x="18.61" y="4835.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
+		<g id="group4071-2701" transform="translate(2010.71,-2140.2)" v:mID="4071" v:groupContext="group">
+			<v:userDefs>
+				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
+				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
+				<v:ud v:nameU="msvSDContainerNoRibbon" v:prompt="" v:val="VT0(1):5"/>
+				<v:ud v:nameU="msvSDListAlignment" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="msvSDListDirection" v:prompt="" v:val="VT0(2):26"/>
+				<v:ud v:nameU="msvSDListItemMaster1" v:prompt="" v:val="VT0(254):26"/>
+				<v:ud v:nameU="msvSDListItemMaster2" v:prompt="" v:val="VT0(254):26"/>
+				<v:ud v:nameU="msvSDListItemMaster3" v:prompt="" v:val="VT0(254):26"/>
+				<v:ud v:nameU="msvSDListRequiredCategories" v:prompt="" v:val="VT4(Member;Separator)"/>
+				<v:ud v:nameU="msvSDContainerMargin" v:prompt="" v:val="VT0(0.03125):0"/>
+				<v:ud v:nameU="msvSDListSpacing" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="TemplateParm" v:prompt="" v:val="VT0(0):5"/>
+				<v:ud v:nameU="TemplateParmHgt" v:prompt="" v:val="VT0(0):1"/>
+				<v:ud v:nameU="StereoType" v:prompt="" v:val="VT0(0):5"/>
+				<v:ud v:nameU="StereoTypeHgt" v:prompt="" v:val="VT0(0.22227273084852):1"/>
+				<v:ud v:nameU="TextOffset" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="EntityName" v:prompt="" v:val="VT4(ClassName)"/>
+				<v:ud v:nameU="HdrHgt" v:prompt="" v:val="VT0(0.4375):0"/>
+				<v:ud v:nameU="BackGrnd" v:prompt="" v:val="VT5(#f2f2f2)"/>
+				<v:ud v:nameU="BackGrndLine" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="Test" v:prompt="" v:val="VT0(0):5"/>
+				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
+				<v:ud v:nameU="AdjustWidthIfNoMemberPresent" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(1.0167164133535):1"/>
+				<v:ud v:nameU="EntityName" v:prompt="" v:val="VT4(FakeService)"/>
+				<v:ud v:nameU="BackGrnd" v:prompt="" v:val="VT5(#92cddc)"/>
+				<v:ud v:nameU="BackGrndLine" v:prompt="" v:val="VT5(#000000)"/>
+			</v:userDefs>
+			<title>FakeService.ETL</title>
+			<desc>FakeService</desc>
+			<g id="shape4072-2702" v:mID="4072" v:groupContext="shape">
+				<title>Sheet.4072</title>
+				<v:userDefs>
+					<v:ud v:nameU="DOPS" v:prompt="" v:val="VT0(1):27"/>
+					<v:ud v:nameU="HdrHgt" v:prompt="" v:val="VT0(0.4375):0"/>
+					<v:ud v:nameU="EmblOffset" v:prompt="" v:val="VT0(0):26"/>
+					<v:ud v:nameU="Spacer" v:prompt="" v:val="VT0(0):26"/>
+				</v:userDefs>
+				<path d="M0 4860 L145.5 4860 L145.5 4837.5 L0 4837.5 L0 4860 Z" class="st27"/>
+			</g>
+			<g id="shape4073-2704" v:mID="4073" v:groupContext="shape" transform="translate(0,-22.5)">
+				<title>Sheet.4073</title>
+				<v:userDefs>
+					<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(Heading)"/>
+					<v:ud v:nameU="msvSDContainerHeadingEdge" v:prompt="" v:val="VT4(Bottom)"/>
+					<v:ud v:nameU="StereoType" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="StereoTypeHgt" v:prompt="" v:val="VT0(0.22227273084852):1"/>
+					<v:ud v:nameU="TemplateParm" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="TemplateParmHgt" v:prompt="" v:val="VT0(0):1"/>
+					<v:ud v:nameU="EmblOffset" v:prompt="" v:val="VT0(0):26"/>
+					<v:ud v:nameU="Spacer" v:prompt="" v:val="VT0(0):26"/>
+					<v:ud v:nameU="UsableHgt" v:prompt="" v:val="VT0(0.4375):0"/>
+					<v:ud v:nameU="UmlRole" v:prompt="" v:val="VT4(ClassName)"/>
+					<v:ud v:nameU="UmlRole" v:prompt="" v:val="VT4(FakeService)"/>
+				</v:userDefs>
+				<path d="M0 4860 L145.5 4860 L145.5 4828.5 L0 4828.5 L0 4860 Z" class="st27"/>
+			</g>
+			<g id="shape4075-2706" v:mID="4075" v:groupContext="shape" transform="translate(136.5,-54)">
+				<title>Sheet.4075</title>
+				<desc>parameter</desc>
+				<v:userDefs>
+					<v:ud v:nameU="TemplateParm" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="DOPS" v:prompt="" v:val="VT0(1):27"/>
+					<v:ud v:nameU="Rounding" v:prompt="" v:val="VT0(0.125):0"/>
+					<v:ud v:nameU="UmlRole" v:prompt="" v:val="VT4(parameter)"/>
+				</v:userDefs>
+				<v:textBlock v:margins="rect(2,4,2,4)"/>
+				<v:textRect cx="0" cy="4860" width="0" height="0"/>
+			</g>
+			<g id="shape4071-2707" v:mID="4071" v:groupContext="groupContent">
+				<v:textBlock v:margins="rect(8.5,4,8.5,4)"/>
+				<v:textRect cx="72.75" cy="4821.75" width="145.5" height="31.4037"/>
+				<text x="4" y="4825.35" class="st2" v:langID="1033"><v:paragraph/><v:tabList/>FakeService</text>			</g>
+		</g>
+		<g id="group4078-2709" transform="translate(2074.48,-2140.2)" v:mID="4078" v:groupContext="group" v:layerMember="1">
+			<v:userDefs>
+				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
+				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
+				<v:ud v:nameU="ShowMulti" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="Identifying" v:prompt="" v:val="VT0(1):26"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0):1"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.03):1"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.03):1"/>
+				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(3.8358977821673E-05):0"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.03724950229779):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(3.8823284519651E-05):0"/>
+				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.037249502297804):0"/>
+				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5697665421831):32"/>
+				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5697540774206):32"/>
+			</v:userDefs>
+			<title>FakeService.ETL.Realizes</title>
+			<g id="shape4078-2710" v:mID="4078" v:groupContext="groupContent" v:layerMember="1">
+				<path d="M8.98 4860 L8.98 4878 L9.02 4878 L9.02 5029.93" class="st29"/>
+			</g>
+		</g>
+		<g id="shape4083-2715" v:mID="4083" v:groupContext="shape" v:layerMember="1" transform="translate(1978.87,-2158.2)">
+			<title>ETL.UseFakes.Yes</title>
+			<desc>Yes</desc>
+			<v:textBlock v:margins="rect(4,4,4,4)"/>
+			<v:textRect cx="5.7894" cy="4851.75" width="40" height="17.6036"/>
+			<path d="M0 4851 L26.32 4851" class="st12"/>
+			<rect v:rectContext="textBkgnd" x="0.285582" y="4846.95" width="11.0078" height="9.59985" class="st16"/>
+			<text x="0.29" y="4854.15" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
+		<g id="shape4084-2722" v:mID="4084" v:groupContext="shape" v:layerMember="1" transform="translate(1933.87,-2140.2)">
+			<title>ETL.UseFakes.No</title>
+			<desc>No</desc>
+			<v:textBlock v:margins="rect(4,4,4,4)"/>
+			<v:textRect cx="9" cy="4877.1" width="40" height="17.6036"/>
+			<path d="M9 4860 L9 4888.69" class="st12"/>
+			<rect v:rectContext="textBkgnd" x="4.30862" y="4872.3" width="9.38287" height="9.59985" class="st16"/>
+			<text x="4.31" y="4879.5" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
+		<g id="shape3878-2729" v:mID="3878" v:groupContext="shape" transform="translate(311.25,-845.28)">
 			<title>Member.3878</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -11315,7 +11462,7 @@
 			<rect x="0" y="4842" width="134.25" height="18" class="st80"/>
 			<rect x="0" y="4842" width="134.25" height="18" class="st81"/>
 		</g>
-		<g id="shape3879-2701" v:mID="3879" v:groupContext="shape" transform="translate(311.25,-821.276)">
+		<g id="shape3879-2732" v:mID="3879" v:groupContext="shape" transform="translate(311.25,-821.276)">
 			<title>Member.3879</title>
 			<desc>writes only: adds outbox entry, never saves</desc>
 			<v:userDefs>
@@ -11345,7 +11492,7 @@
 			<rect x="0" y="4836" width="134.25" height="24.0037" class="st81"/>
 			<text x="9" y="4845" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>writes only: adds outbox <tspan x="9"
 						dy="1.2em" class="st26">entry, never saves</tspan></text>		</g>
-		<g id="shape3998-2706" v:mID="3998" v:groupContext="shape" transform="translate(308.25,-1415.25)">
+		<g id="shape3998-2737" v:mID="3998" v:groupContext="shape" transform="translate(308.25,-1415.25)">
 			<title>ValidationProxy.Desktop.Member</title>
 			<desc>validates (FluentValidation)</desc>
 			<v:userDefs>
@@ -11374,7 +11521,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>validates (FluentValidation)</text>		</g>
-		<g id="shape4013-2710" v:mID="4013" v:groupContext="shape" transform="translate(1275.75,-1095.75)">
+		<g id="shape4013-2741" v:mID="4013" v:groupContext="shape" transform="translate(1275.75,-1095.75)">
 			<title>ValidationProxy.WebService.Member</title>
 			<desc>validates (FluentValidation)</desc>
 			<v:userDefs>
@@ -11403,7 +11550,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>validates (FluentValidation)</text>		</g>
-		<g id="shape4064-2714" v:mID="4064" v:groupContext="shape" transform="translate(727.443,-1730.25)">
+		<g id="shape4064-2745" v:mID="4064" v:groupContext="shape" transform="translate(727.443,-1730.25)">
 			<title>Resilience.Class.1406</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11432,7 +11579,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
-		<g id="shape4065-2718" v:mID="4065" v:groupContext="shape" transform="translate(1180.89,-1811.25)">
+		<g id="shape4065-2749" v:mID="4065" v:groupContext="shape" transform="translate(1180.89,-1811.25)">
 			<title>Resilience.Class.1349</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11461,7 +11608,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
-		<g id="shape4066-2722" v:mID="4066" v:groupContext="shape" transform="translate(1478.25,-1811.25)">
+		<g id="shape4066-2753" v:mID="4066" v:groupContext="shape" transform="translate(1478.25,-1811.25)">
 			<title>Resilience.Class.1338</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11490,7 +11637,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
-		<g id="shape4067-2726" v:mID="4067" v:groupContext="shape" transform="translate(1873.35,-1698.75)">
+		<g id="shape4067-2757" v:mID="4067" v:groupContext="shape" transform="translate(1873.35,-1698.75)">
 			<title>Resilience.Class.1278</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11519,7 +11666,7 @@
 			<rect x="0" y="4842" width="139.5" height="18" class="st80"/>
 			<rect x="0" y="4842" width="139.5" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
-		<g id="shape4068-2730" v:mID="4068" v:groupContext="shape" transform="translate(1874.25,-1617.75)">
+		<g id="shape4068-2761" v:mID="4068" v:groupContext="shape" transform="translate(1874.25,-1617.75)">
 			<title>Resilience.Class.1296</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11548,7 +11695,7 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
-		<g id="shape4069-2734" v:mID="4069" v:groupContext="shape" transform="translate(727.443,-1582.5)">
+		<g id="shape4069-2765" v:mID="4069" v:groupContext="shape" transform="translate(727.443,-1582.5)">
 			<title>Resilience.Class.1398</title>
 			<desc>timeout / retry / circuit breaker</desc>
 			<v:userDefs>
@@ -11577,5 +11724,31 @@
 			<rect x="0" y="4842" width="141" height="18" class="st80"/>
 			<rect x="0" y="4842" width="141" height="18" class="st81"/>
 			<text x="9" y="4854" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>timeout / retry / circuit breaker</text>		</g>
+		<g id="shape4076-2769" v:mID="4076" v:groupContext="shape" transform="translate(2012.96,-2142.45)">
+			<title>Member.4076</title>
+			<v:userDefs>
+				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
+				<v:ud v:nameU="MemberName" v:prompt="" v:val="VT4(-memberName)"/>
+				<v:ud v:nameU="ContainerMargin" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="UserWidth" v:prompt="" v:val="VT0(1.875):0"/>
+				<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="DarkColor" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="BackFillColor" v:prompt="" v:val="VT5(1)"/>
+				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(0)"/>
+				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(0):5"/>
+				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
+				<v:ud v:nameU="MemberName" v:prompt="" v:val="VT4()"/>
+				<v:ud v:nameU="ContainerMargin" v:prompt="" v:val="VT0(0.03125):0"/>
+				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
+				<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
+				<v:ud v:nameU="DarkColor" v:prompt="" v:val="VT5(#000000)"/>
+				<v:ud v:nameU="BackFillColor" v:prompt="" v:val="VT5(#92cddc)"/>
+				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
+				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
+			</v:userDefs>
+			<rect x="0" y="4842" width="141" height="18" class="st80"/>
+			<rect x="0" y="4842" width="141" height="18" class="st81"/>
+		</g>
 	</g>
 </svg>
