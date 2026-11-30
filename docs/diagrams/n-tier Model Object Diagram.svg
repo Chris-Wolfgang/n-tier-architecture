@@ -3140,9 +3140,9 @@
 					<v:ud v:nameU="Spacer" v:prompt="" v:val="VT0(0):26"/>
 					<v:ud v:nameU="HdrHgt" v:prompt="" v:val="VT0(0.4375):0"/>
 				</v:userDefs>
-				<path d="M0 4860 L544.5 4860 L544.5 4789.26 L0 4789.26 L0 4860 Z" class="st26"/>
+				<path d="M0 4860 L544.5 4860 L544.5 4771.26 L0 4771.26 L0 4860 Z" class="st26"/>
 			</g>
-			<g id="shape1164-619" v:mID="1164" v:groupContext="shape" transform="translate(0,-70.74)">
+			<g id="shape1164-619" v:mID="1164" v:groupContext="shape" transform="translate(0,-88.74)">
 				<title>Sheet.1164</title>
 				<v:userDefs>
 					<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(Heading)"/>
@@ -3161,7 +3161,7 @@
 				</v:userDefs>
 				<path d="M0 4860 L544.5 4860 L544.5 4828.5 L0 4828.5 L0 4860 Z" class="st26"/>
 			</g>
-			<g id="shape1165-621" v:mID="1165" v:groupContext="shape" transform="translate(0,-88.6364)">
+			<g id="shape1165-621" v:mID="1165" v:groupContext="shape" transform="translate(0,-106.636)">
 				<title>Sheet.1165</title>
 				<desc>&#60;&#60;Interface&#62;&#62;</desc>
 				<v:userDefs>
@@ -3172,7 +3172,7 @@
 				<v:textBlock v:margins="rect(2,2,2,2)"/>
 				<v:textRect cx="272.25" cy="4853.2" width="544.5" height="13.6036"/>
 				<text x="249.63" y="4855.6" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>&#60;&#60;Interface&#62;&#62;</text>			</g>
-			<g id="shape1166-623" v:mID="1166" v:groupContext="shape" transform="translate(535.5,-102.24)">
+			<g id="shape1166-623" v:mID="1166" v:groupContext="shape" transform="translate(535.5,-120.24)">
 				<title>Sheet.1166</title>
 				<desc>parameter</desc>
 				<v:userDefs>
@@ -3186,8 +3186,8 @@
 			</g>
 			<g id="shape1162-624" v:mID="1162" v:groupContext="groupContent">
 				<v:textBlock v:margins="rect(2,2,2,2)"/>
-				<v:textRect cx="272.25" cy="4778.17" width="544.5" height="13.6036"/>
-				<text x="259.61" y="4780.57" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>IService</text>			</g>
+				<v:textRect cx="272.25" cy="4760.17" width="544.5" height="13.6036"/>
+				<text x="259.61" y="4762.57" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>IService</text>			</g>
 		</g>
 		<g id="group1172-626" transform="translate(1780.5,-1221.3)" v:mID="1172" v:groupContext="group" v:layerMember="1">
 			<v:userDefs>
@@ -3201,9 +3201,9 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.010701890106692):0"/>
+				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.010701890106699):0"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.5527136788005E-15):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.010701890106649):0"/>
+				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.010701890106642):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):0"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-3.3197067465541E-13):32"/>
 			</v:userDefs>
@@ -3521,7 +3521,7 @@
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
 				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.010649424889046):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.5527136788005E-15):0"/>
+				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(5.3290705182008E-15):0"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.010649424888946):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(1.7763568394003E-15):0"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(1.1676215387549E-12):32"/>
@@ -8037,7 +8037,7 @@
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(0):5"/>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="MemberName" v:prompt=""
-						v:val="VT4(Task&#60;ServiceResult&#60;Page&#60;Order&#62;&#62;&#62; GetOpenOrdersAsync(int offset, int count, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#60;Order&#62;&#62; GetOrderAsync(OrderId id, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#62; SubmitOrderAsync(Order order, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#62; CancelOrderAsync(OrderId id, CancellationToken ct = default)&#10;(examples: the methods are business-specific; every one returns ServiceResult or ServiceResult&#60;T&#62;))"/>
+						v:val="VT4(&#10;Task&#60;ServiceResult&#60;Page&#60;Order&#62;&#62;&#62; GetOpenOrdersAsync(int offset, int count, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#60;Order&#62;&#62; GetOrderAsync(OrderId id, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#62; SubmitOrderAsync(Order order, CancellationToken ct = default)&#10;Task&#60;ServiceResult&#62; CancelOrderAsync(OrderId id, CancellationToken ct = default)&#10;(examples: the methods are business-specific; every one returns ServiceResult or ServiceResult&#60;T&#62;)&#10;)"/>
 				<v:ud v:nameU="ContainerMargin" v:prompt="" v:val="VT0(0.03125):0"/>
 				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
 				<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
@@ -8047,16 +8047,17 @@
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
 			<v:textBlock v:margins="rect(0,0,0,9)"/>
-			<v:textRect cx="270" cy="4826.88" width="540" height="60.7602"/>
-			<rect x="0" y="4793.76" width="540" height="66.24" class="st79"/>
-			<rect x="0" y="4793.76" width="540" height="66.24" class="st80"/>
-			<text x="9" y="4805.62" class="st81" v:langID="1033"><v:paragraph v:indentFirst="-18" v:indentLeft="18" v:bullet="1"/><v:tabList/><tspan
-						class="st25" v:isBullet="true">·</tspan> <tspan class="st82">Task&#60;ServiceResult&#60;Page&#60;Order&#62;&#62;&#62; GetOpenOrdersAsync(int offset, int count, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
+			<v:textRect cx="270" cy="4817.88" width="540" height="84.7603"/>
+			<rect x="0" y="4775.76" width="540" height="84.24" class="st79"/>
+			<rect x="0" y="4775.76" width="540" height="84.24" class="st80"/>
+			<text x="9" y="4796.62" class="st81" v:langID="1033"><v:paragraph/><v:tabList/><v:newlineChar/><v:paragraph
+						v:indentFirst="-18" v:indentLeft="18" v:bullet="1"/><tspan class="st25" v:isBullet="true">·</tspan> <tspan
+						class="st82">Task&#60;ServiceResult&#60;Page&#60;Order&#62;&#62;&#62; GetOpenOrdersAsync(int offset, int count, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st25" v:isBullet="true">·</tspan> <tspan class="st82">Task&#60;ServiceResult&#60;Order&#62;&#62; GetOrderAsync(OrderId id, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st25" v:isBullet="true">·</tspan> <tspan class="st82">Task&#60;ServiceResult&#62; SubmitOrderAsync(Order order, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st25" v:isBullet="true">·</tspan> <tspan class="st82">Task&#60;ServiceResult&#62; CancelOrderAsync(OrderId id, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st25" v:isBullet="true">·</tspan> <tspan class="st82">(examples: the methods are business</tspan><tspan
-						class="st82">-</tspan><tspan class="st82">specific; every one returns ServiceResult or ServiceResult&#60;T&#62;)</tspan></text>		</g>
+						class="st82">-</tspan><tspan class="st82">specific; every one returns ServiceResult or ServiceResult&#60;T&#62;)</tspan><v:newlineChar/></text>		</g>
 		<g id="shape1182-1853" v:mID="1182" v:groupContext="shape" transform="translate(1833.75,-999.617)">
 			<title>Member.1182</title>
 			<desc>IAsyncEnumerable&#60;T&#62; GetAllAsync(CancellationToken ct = defaul...</desc>
