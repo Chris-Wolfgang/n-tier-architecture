@@ -33,34 +33,14 @@
 		.st15 {fill:#000000;font-family:Calibri;font-size:0.833336em}
 		.st16 {fill:#ffffff;stroke:none;stroke-linecap:butt}
 		.st17 {fill:#000000;font-family:Calibri;font-size:0.666664em}
-<<<<<<< HEAD
 		.st18 {marker-end:url(#mrkr4-178);stroke:#0070c0;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
 		.st19 {fill:#0070c0;fill-opacity:1;stroke:#0070c0;stroke-opacity:1;stroke-width:0.54347826086957}
 		.st20 {fill:#000000;font-family:Calibri;font-size:0.583328em}
 		.st21 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-<<<<<<< HEAD
 		.st22 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:7.2}
-=======
-<<<<<<< HEAD
-		.st22 {fill:#ffffff;stroke:none;stroke-linecap:butt}
->>>>>>> origin/diagram/line-weights
 		.st23 {fill:#92cddc;stroke:#000000;stroke-dasharray:5.25,3.75;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st24 {marker-start:url(#mrkr13-223);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
 		.st25 {marker-start:url(#mrkr5-272);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
-=======
-		.st22 {fill:#92cddc;stroke:#000000;stroke-dasharray:5.25,3.75;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st23 {fill:#ffffff;stroke:none;stroke-linecap:butt}
-=======
-		.st18 {fill:#ffffff;stroke:none;stroke-linecap:butt}
-		.st19 {marker-end:url(#mrkr4-178);stroke:#0070c0;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
-		.st20 {fill:#0070c0;fill-opacity:1;stroke:#0070c0;stroke-opacity:1;stroke-width:0.54347826086957}
-		.st21 {fill:#000000;font-family:Calibri;font-size:0.583328em}
-		.st22 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st23 {fill:#92cddc;stroke:#000000;stroke-dasharray:5.25,3.75;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
->>>>>>> origin/main
-		.st24 {marker-start:url(#mrkr13-223);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.2376}
-		.st25 {marker-start:url(#mrkr5-272);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.2376}
->>>>>>> origin/diagram/20-ws-dal-mirror
 		.st26 {font-size:1em}
 		.st27 {fill:#92cddc;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st28 {fill:#f9c499;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
@@ -270,7 +250,7 @@
 				markerUnits="strokeWidth" overflow="visible">
 			<use xlink:href="#lend4" transform="scale(-3.52,-3.52) "/>
 		</marker>
-		<marker id="mrkr4-178" class="st20" v:arrowType="4" v:arrowSize="2" v:setback="3.68" refX="-3.68" orient="auto"
+		<marker id="mrkr4-178" class="st19" v:arrowType="4" v:arrowSize="2" v:setback="3.68" refX="-3.68" orient="auto"
 				markerUnits="strokeWidth" overflow="visible">
 			<use xlink:href="#lend4" transform="scale(-1.84,-1.84) "/>
 		</marker>
@@ -2124,22 +2104,17 @@
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-8.71875" cy="2463.94" width="40" height="17.6036"/>
-<<<<<<< HEAD
 			<path d="M-8.72 2448 L-8.72 2466 L-9.28 2466 L-9.28 2472.28" class="st12"/>
 			<rect v:rectContext="textBkgnd" x="-13.4101" y="2459.14" width="9.38287" height="9.59985" class="st16"/>
-=======
-			<path d="M-8.72 2448 L-8.72 2466 L-9.28 2466 L-9.28 2473.8" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-13.4101" y="2459.14" width="9.38287" height="9.59985" class="st18"/>
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<text x="-13.41" y="2466.34" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape288-173" v:mID="288" v:groupContext="shape" v:layerMember="1" transform="translate(775.292,-1479.31)">
 			<title>Dynamic connector.288</title>
 			<desc>«HTTPS / REST»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="33.7617" cy="2439.37" width="54.49" height="16.4039"/>
-			<path d="M0 2439.37 L85.25 2439.37 L85.25 2438.62 L90.27 2438.62" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="11.3113" y="2435.18" width="44.9008" height="8.40015" class="st18"/>
-			<text x="11.31" y="2441.48" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
+			<path d="M0 2439.37 L85.25 2439.37 L85.25 2438.62 L90.27 2438.62" class="st18"/>
+			<rect v:rectContext="textBkgnd" x="11.3113" y="2435.18" width="44.9008" height="8.40015" class="st16"/>
+			<text x="11.31" y="2441.48" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
 		<g id="shape318-181" v:mID="318" v:groupContext="shape" v:layerMember="1" transform="translate(1241.1,-666.81)">
 			<title>Dynamic connector.318</title>
 			<path d="M9 2448 L9 2518.24" class="st12"/>
@@ -2149,22 +2124,16 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape320-188" v:mID="320" v:groupContext="shape" v:layerMember="1" transform="translate(1146.78,-1475.14)">
 			<title>Dynamic connector.320</title>
 			<desc>«HTTPS / REST»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="11.4075" cy="2519.14" width="54.49" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M9 2448 L9 2617.13" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-11.043" y="2514.94" width="44.9008" height="8.40015" class="st22"/>
 			<text x="-11.04" y="2521.24" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
-=======
-			<path d="M9 2448 L9 2617.13" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-11.043" y="2514.94" width="44.9008" height="8.40015" class="st16"/>
-			<text x="-11.04" y="2521.24" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
->>>>>>> origin/main
 		<g id="shape325-195" v:mID="325" v:groupContext="shape" v:layerMember="0" transform="translate(999.24,-1002.06)">
 			<title>On-page reference.325</title>
 			<desc>S1</desc>
@@ -2179,21 +2148,10 @@
 			<title>Dynamic connector.328</title>
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
-<<<<<<< HEAD
 			<v:textRect cx="-8.71874" cy="2462.43" width="40" height="17.6036"/>
 			<path d="M-8.72 2448 L-8.72 2466 L-9.28 2466 L-9.28 2473.99" class="st12"/>
 			<rect v:rectContext="textBkgnd" x="-13.4101" y="2457.63" width="9.38287" height="9.59985" class="st22"/>
 			<text x="-13.41" y="2464.83" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
-=======
-			<v:textRect cx="-8.71874" cy="2463.71" width="40" height="17.6036"/>
-			<path d="M-8.72 2448 L-8.72 2466 L-9.28 2466 L-9.28 2478.48" class="st12"/>
-<<<<<<< HEAD
-			<rect v:rectContext="textBkgnd" x="-13.4101" y="2458.91" width="9.38287" height="9.59985" class="st23"/>
-=======
-			<rect v:rectContext="textBkgnd" x="-13.4101" y="2458.91" width="9.38287" height="9.59985" class="st18"/>
->>>>>>> origin/main
-			<text x="-13.41" y="2466.11" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
->>>>>>> origin/diagram/20-ws-dal-mirror
 		<g id="shape330-205" v:mID="330" v:groupContext="shape" v:layerMember="1" transform="translate(318.6,-1645.61)">
 			<title>Dynamic connector.330</title>
 			<desc>Yes</desc>
@@ -2207,21 +2165,21 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape337-214" v:mID="337" v:groupContext="shape" v:layerMember="0" transform="translate(268.92,-1840.59)">
 			<title>On-page reference.337</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape338-216" v:mID="338" v:groupContext="shape" v:layerMember="0" transform="translate(358.92,-1840.59)">
 			<title>On-page reference.338</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape339-218" v:mID="339" v:groupContext="shape" v:layerMember="1" transform="translate(295.92,-1845.09)">
 			<title>Dynamic connector.339</title>
@@ -2254,35 +2212,29 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape377-241" v:mID="377" v:groupContext="shape" v:layerMember="1" transform="translate(1274.47,-2260.26)">
 			<title>Dynamic connector.377</title>
 			<desc>«HTTPS / JSON»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="9" cy="2536.11" width="55.25" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M9 2448 L9 2613.18" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-13.8282" y="2531.91" width="45.6564" height="8.40015" class="st22"/>
 			<text x="-13.83" y="2538.21" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / JSON»</text>		</g>
-=======
-			<path d="M9 2448 L9 2613.18" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-13.8282" y="2531.91" width="45.6564" height="8.40015" class="st16"/>
-			<text x="-13.83" y="2538.21" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / JSON»</text>		</g>
->>>>>>> origin/main
 		<g id="shape386-248" v:mID="386" v:groupContext="shape" v:layerMember="0" transform="translate(1081.08,-1934.85)">
 			<title>On-page reference.386</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape387-250" v:mID="387" v:groupContext="shape" v:layerMember="0" transform="translate(1169.1,-1934.85)">
 			<title>On-page reference.387</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape389-252" v:mID="389" v:groupContext="shape" v:layerMember="1" transform="translate(1085.58,-2034.81)">
 			<title>Dynamic connector.389</title>
@@ -2305,14 +2257,14 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape401-275" v:mID="401" v:groupContext="shape" v:layerMember="0" transform="translate(1237.72,-1190.9)">
 			<title>On-page reference.401</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape402-277" v:mID="402" v:groupContext="shape" v:layerMember="1" transform="translate(1260.02,-1076.31)">
 			<title>Dynamic connector.402</title>
@@ -2335,7 +2287,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape408-296" v:mID="408" v:groupContext="shape" v:layerMember="1" transform="translate(183.42,-1941.09)">
 			<title>Dynamic connector.408</title>
@@ -2350,14 +2302,14 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape431-308" v:mID="431" v:groupContext="shape" v:layerMember="0" transform="translate(613.35,-1840.6)">
 			<title>On-page reference.411</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape432-310" v:mID="432" v:groupContext="shape" v:layerMember="1" transform="translate(719.1,-1845.1)">
 			<title>Dynamic connector.413</title>
@@ -2395,7 +2347,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="10.33" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Cache Enabled?</text>		</g>
 		<g id="shape436-323" v:mID="436" v:groupContext="shape" v:layerMember="1" transform="translate(291.403,-1627.39)">
 			<title>Dynamic connector.436</title>
@@ -2410,21 +2362,8 @@
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="9.27066" cy="2469.83" width="40" height="17.6036"/>
-<<<<<<< HEAD
 			<path d="M8.73 2448 L8.73 2466 L9.27 2466 L9.27 2485.16" class="st12"/>
-<<<<<<< HEAD
 			<rect v:rectContext="textBkgnd" x="4.57928" y="2465.03" width="9.38287" height="9.59985" class="st22"/>
-=======
-			<rect v:rectContext="textBkgnd" x="4.57928" y="2465.03" width="9.38287" height="9.59985" class="st16"/>
-=======
-			<path d="M8.73 2448 L8.73 2466 L9.27 2466 L9.27 2486.69" class="st12"/>
-<<<<<<< HEAD
-			<rect v:rectContext="textBkgnd" x="4.57928" y="2465.03" width="9.38287" height="9.59985" class="st23"/>
-=======
-			<rect v:rectContext="textBkgnd" x="4.57928" y="2465.03" width="9.38287" height="9.59985" class="st18"/>
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
->>>>>>> origin/diagram/line-weights
 			<text x="4.58" y="2472.23" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape441-337" v:mID="441" v:groupContext="shape" v:layerMember="0" transform="translate(539.791,-1641.43)">
 			<title>On-page reference.441</title>
@@ -2484,7 +2423,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="26.17" y="2418.6" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Cache<v:newlineChar/><v:paragraph
 						v:horizAlign="1"/><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
 		<g id="shape455-363" v:mID="455" v:groupContext="shape" v:layerMember="0" transform="translate(246.928,-1367.19)">
@@ -2515,7 +2454,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="17.16" y="2418.6" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Online-only <tspan
 						x="22.79" dy="1.2em" class="st26">service?</tspan></text>		</g>
 		<g id="shape456-367" v:mID="456" v:groupContext="shape" v:layerMember="1" transform="translate(318.206,-1537.39)">
@@ -2554,7 +2493,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="shape459-377" v:mID="459" v:groupContext="shape" v:layerMember="1" transform="translate(273.51,-1840.59)">
 			<title>Dynamic connector.459</title>
@@ -2588,7 +2527,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="shape464-385" v:mID="464" v:groupContext="shape" v:layerMember="1" transform="translate(1242.18,-1121.31)">
 			<title>Dynamic connector.464</title>
@@ -2621,7 +2560,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.49" y="2413.8" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Repository<v:newlineChar/><v:paragraph
 						v:horizAlign="1"/><tspan x="26.17" dy="1.2em" class="st26">Cache<v:newlineChar/><v:paragraph
 							v:horizAlign="1"/></tspan><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
@@ -2653,7 +2592,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="shape470-394" v:mID="470" v:groupContext="shape" v:layerMember="1" transform="translate(274.162,-902.97)">
 			<title>Dynamic connector.470</title>
@@ -2699,7 +2638,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="shape477-411" v:mID="477" v:groupContext="shape" v:layerMember="1" transform="translate(1214.1,-571.5)">
 			<title>Dynamic connector.477</title>
@@ -2737,19 +2676,11 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.49" y="2413.8" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Repository<v:newlineChar/><v:paragraph
 						v:horizAlign="1"/><tspan x="26.17" dy="1.2em" class="st26">Cache<v:newlineChar/><v:paragraph
 							v:horizAlign="1"/></tspan><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
-<<<<<<< HEAD
 		<g id="shape482-423" v:mID="482" v:groupContext="shape" v:layerMember="1" transform="translate(1241.1,-535.529)">
-=======
-<<<<<<< HEAD
-		<g id="shape482-423" v:mID="482" v:groupContext="shape" v:layerMember="1" transform="translate(1241.1,-526.529)">
-=======
-		<g id="shape482-423" v:mID="482" v:groupContext="shape" v:layerMember="1" transform="translate(1241.1,-521.077)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>Dynamic connector.482</title>
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
@@ -2785,7 +2716,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="26.17" y="2418.6" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Cache<v:newlineChar/><v:paragraph
 						v:horizAlign="1"/><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
 		<g id="shape501-434" v:mID="501" v:groupContext="shape" v:layerMember="1" transform="translate(1218.6,-1758.69)">
@@ -2809,15 +2740,9 @@
 			<desc>«HTTPS / REST»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-11.535" cy="2489.61" width="54.49" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M-8.9 2448 L-8.9 2467.87 L-9.1 2467.87 L-9.1 2500.01" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-33.9855" y="2485.41" width="44.9008" height="8.40015" class="st22"/>
 			<text x="-33.99" y="2491.71" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
-=======
-			<path d="M-8.9 2448 L-8.9 2467.87 L-9.1 2467.87 L-9.1 2500.01" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-33.9855" y="2485.41" width="44.9008" height="8.40015" class="st16"/>
-			<text x="-33.99" y="2491.71" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
->>>>>>> origin/main
 		<g id="shape506-455" v:mID="506" v:groupContext="shape" v:layerMember="0" transform="translate(1058.4,-1758.69)">
 			<title>Decision.505</title>
 			<desc>Use fakes?</desc>
@@ -2846,7 +2771,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="shape507-458" v:mID="507" v:groupContext="shape" v:layerMember="1" transform="translate(1103.49,-1934.85)">
 			<title>Dynamic connector.507</title>
@@ -2900,7 +2825,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="26.17" y="2418.6" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Cache<v:newlineChar/><v:paragraph
 						v:horizAlign="1"/><tspan x="21.06" dy="1.2em" class="st26">Enabled?</tspan></text>		</g>
 		<g id="shape1011-486" v:mID="1011" v:groupContext="shape" v:layerMember="1" transform="translate(1840.37,-2028.93)">
@@ -2921,15 +2846,9 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-191.205" cy="2456.13" width="54.49" height="16.4039"/>
 			<path d="M0 2456.98 L-19.87 2456.98 L-19.87 2457.02 L-307.74 2457.02 A3 3 -180 0 0 -313.74 2457.02 L-597.27 2457.02"
-<<<<<<< HEAD
 					class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-213.655" y="2451.93" width="44.9008" height="8.40015" class="st22"/>
 			<text x="-213.66" y="2458.23" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
-=======
-					class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-213.655" y="2451.93" width="44.9008" height="8.40015" class="st16"/>
-			<text x="-213.66" y="2458.23" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
->>>>>>> origin/main
 		<g id="shape1020-505" v:mID="1020" v:groupContext="shape" v:layerMember="0" transform="translate(1623.6,-1092.83)">
 			<title>On-page reference.1020</title>
 			<desc>S1</desc>
@@ -2995,7 +2914,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1077-525" v:mID="1077" v:groupContext="shape" v:layerMember="1" transform="translate(1259.1,-424.806)">
 			<title>Dynamic connector.1077</title>
@@ -3010,7 +2929,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1084-534" v:mID="1084" v:groupContext="shape" v:layerMember="1" transform="translate(1241.1,-357.57)">
 			<title>Dynamic connector.1084</title>
@@ -3044,43 +2963,31 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.87" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use gRPC?</text>		</g>
 		<g id="shape1117-542" v:mID="1117" v:groupContext="shape" v:layerMember="0" transform="translate(1453.35,-1422.81)">
 			<title>On-page reference.1117</title>
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1118-544" v:mID="1118" v:groupContext="shape" v:layerMember="1" transform="translate(1778.5,-1335.69)">
 			<title>Dynamic connector.1118</title>
 			<desc>«gRPC»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-127.82" cy="2346.03" width="35" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M0 2448 L-19.87 2448 L-19.87 2347.38 L-287.1 2347.38" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-138.627" y="2341.83" width="21.6148" height="8.40015" class="st22"/>
 			<text x="-138.63" y="2348.13" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
-=======
-			<path d="M0 2448 L-19.87 2448 L-19.87 2347.38 L-287.1 2347.38" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-138.627" y="2341.83" width="21.6148" height="8.40015" class="st16"/>
-			<text x="-138.63" y="2348.13" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
->>>>>>> origin/main
 		<g id="shape1119-551" v:mID="1119" v:groupContext="shape" v:layerMember="1" transform="translate(1457.93,-1422.81)">
 			<title>Dynamic connector.1119</title>
 			<desc>«gRPC»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="9.0738" cy="2462.87" width="35" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M8.93 2448 L8.93 2467.87 L9.07 2467.87 L9.07 2548.67" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-1.73361" y="2458.67" width="21.6148" height="8.40015" class="st22"/>
 			<text x="-1.73" y="2464.97" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
-=======
-			<path d="M8.93 2448 L8.93 2467.87 L9.07 2467.87 L9.07 2548.67" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-1.73361" y="2458.67" width="21.6148" height="8.40015" class="st16"/>
-			<text x="-1.73" y="2464.97" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
->>>>>>> origin/main
 		<g id="shape1121-558" v:mID="1121" v:groupContext="shape" v:layerMember="0" transform="translate(1278,-1637.19)">
 			<title>Decision.1121</title>
 			<desc>Use gRPC?</desc>
@@ -3109,43 +3016,24 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.87" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use gRPC?</text>		</g>
 		<g id="shape1122-561" v:mID="1122" v:groupContext="shape" v:layerMember="1" transform="translate(1278,-1664.19)">
 			<title>Dynamic connector.1122</title>
 			<desc>No</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-74.5032" cy="2448" width="40" height="17.6036"/>
-<<<<<<< HEAD
 			<path d="M0 2448 L-122.01 2448 L-122.01 2467.96" class="st12"/>
-<<<<<<< HEAD
 			<rect v:rectContext="textBkgnd" x="-79.1946" y="2443.2" width="9.38287" height="9.59985" class="st22"/>
-=======
-			<rect v:rectContext="textBkgnd" x="-79.1946" y="2443.2" width="9.38287" height="9.59985" class="st16"/>
-=======
-			<path d="M0 2448 L-122.01 2448 L-122.01 2469.48" class="st12"/>
-<<<<<<< HEAD
-			<rect v:rectContext="textBkgnd" x="-79.1946" y="2443.2" width="9.38287" height="9.59985" class="st23"/>
-=======
-			<rect v:rectContext="textBkgnd" x="-79.1946" y="2443.2" width="9.38287" height="9.59985" class="st16"/>
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
->>>>>>> origin/diagram/line-weights
 			<text x="-79.19" y="2450.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="shape1123-568" v:mID="1123" v:groupContext="shape" v:layerMember="1" transform="translate(1475.93,-1565.19)">
 			<title>Dynamic connector.1123</title>
 			<desc>«gRPC»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="-8.9262" cy="2485.44" width="35" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M-8.93 2448 L-8.93 2467.87 L-9.07 2467.87 L-9.07 2552.34" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-19.7336" y="2481.24" width="21.6148" height="8.40015" class="st22"/>
 			<text x="-19.73" y="2487.54" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
-=======
-			<path d="M-8.93 2448 L-8.93 2467.87 L-9.07 2467.87 L-9.07 2552.34" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-19.7336" y="2481.24" width="21.6148" height="8.40015" class="st16"/>
-			<text x="-19.73" y="2487.54" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
->>>>>>> origin/main
 		<g id="shape1125-575" v:mID="1125" v:groupContext="shape" v:layerMember="1" transform="translate(1350,-1664.19)">
 			<title>Dynamic connector.1125</title>
 			<desc>Yes</desc>
@@ -4723,7 +4611,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.87" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use gRPC?</text>		</g>
 		<g id="shape1438-818" v:mID="1438" v:groupContext="shape" v:layerMember="1" transform="translate(273.928,-1358.19)">
 			<title>Dynamic connector.1438</title>
@@ -4733,17 +4621,8 @@
 			<desc>Yes</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="24.686" cy="2448" width="40" height="17.6036"/>
-<<<<<<< HEAD
 			<path d="M0 2448 L125.67 2448 L125.67 2410.38 L138.88 2410.38" class="st12"/>
-<<<<<<< HEAD
 			<rect v:rectContext="textBkgnd" x="19.1822" y="2443.2" width="11.0078" height="9.59985" class="st22"/>
-=======
-			<rect v:rectContext="textBkgnd" x="19.1822" y="2443.2" width="11.0078" height="9.59985" class="st16"/>
-=======
-			<path d="M0 2448 L125.67 2448 L125.67 2410.38 L140.41 2410.38" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="19.1822" y="2443.2" width="11.0078" height="9.59985" class="st18"/>
->>>>>>> origin/diagram/20-ws-dal-mirror
->>>>>>> origin/diagram/line-weights
 			<text x="19.18" y="2450.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
 		<g id="shape1467-826" v:mID="1467" v:groupContext="shape" v:layerMember="1" transform="translate(536.85,-1431.81)">
 			<title>Dynamic connector.1467</title>
@@ -4790,15 +4669,9 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="251.529" cy="2372.4" width="35" height="16.4039"/>
 			<path d="M0 2448 L88.33 2448 L88.33 2371.5 L111.81 2371.5 A3 3 0 0 1 117.81 2371.5 L377.49 2371.5 A3 3 0 0 1 383.49 2371.5
-<<<<<<< HEAD
 						 L667.02 2371.5" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="240.722" y="2368.2" width="21.6148" height="8.40015" class="st22"/>
 			<text x="240.72" y="2374.5" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
-=======
-						 L667.02 2371.5" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="240.722" y="2368.2" width="21.6148" height="8.40015" class="st16"/>
-			<text x="240.72" y="2374.5" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«gRPC»</text>		</g>
->>>>>>> origin/main
 		<g id="group1496-853" transform="translate(702.543,-1523.94)" v:mID="1496" v:groupContext="group" v:layerMember="1">
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
@@ -4905,7 +4778,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1518-869" v:mID="1518" v:groupContext="shape" v:layerMember="1" transform="translate(273.838,-1448.19)">
 			<title>Dynamic connector.1518</title>
@@ -4940,7 +4813,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1525-882" v:mID="1525" v:groupContext="shape" v:layerMember="1" transform="translate(1304.97,-1718.19)">
 			<title>Dynamic connector.1525</title>
@@ -5262,7 +5135,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape1564-922" v:mID="1564" v:groupContext="shape" v:layerMember="1" transform="translate(1259.1,-754.74)">
 			<title>Dynamic connector.1564</title>
@@ -5339,15 +5212,7 @@
 				<path d="M0 2439 L-141.3 2439" class="st29"/>
 			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="group1582-945" transform="translate(1037.1,-535.471)" v:mID="1582" v:groupContext="group">
-=======
-<<<<<<< HEAD
-		<g id="group1582-945" transform="translate(1037.1,-526.471)" v:mID="1582" v:groupContext="group">
-=======
-		<g id="group1582-945" transform="translate(1344.6,-521.018)" v:mID="1582" v:groupContext="group">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -5424,11 +5289,7 @@
 				<v:textRect cx="59.25" cy="2409.75" width="118.5" height="31.4037"/>
 				<text x="4" y="2413.35" class="st4" v:langID="1033"><v:paragraph/><v:tabList/>FakeRepository</text>			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="group1619-953" transform="translate(1007.75,-344.07)" v:mID="1619" v:groupContext="group">
-=======
-		<g id="group1619-953" transform="translate(1038.6,-424.808)" v:mID="1619" v:groupContext="group">
->>>>>>> origin/main
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -5505,7 +5366,6 @@
 				<v:textRect cx="69.375" cy="2409.75" width="138.75" height="31.4037"/>
 				<text x="4" y="2413.35" class="st4" v:langID="1033"><v:paragraph/><v:tabList/>RepositoryCacheProxy</text>			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1625-961" v:mID="1625" v:groupContext="shape" v:layerMember="1" transform="translate(1214.1,-451.806)">
 			<title>Dynamic connector.1625</title>
 			<desc>Yes</desc>
@@ -5514,16 +5374,6 @@
 			<path d="M0 2448 L-136.98 2448 L-136.98 2494.7" class="st12"/>
 			<rect v:rectContext="textBkgnd" x="-100.862" y="2443.2" width="11.0078" height="9.59985" class="st22"/>
 			<text x="-100.86" y="2450.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
-=======
-		<g id="shape1625-961" v:mID="1625" v:groupContext="shape" v:layerMember="1" transform="translate(1214.1,-442.807)">
-			<title>Dynamic connector.1625</title>
-			<desc>Yes</desc>
-			<v:textBlock v:margins="rect(4,4,4,4)"/>
-			<v:textRect cx="-18.3741" cy="2439" width="40" height="17.6036"/>
-			<path d="M0 2439 L-2.25 2439 L-2.25 2439 L-31.23 2439" class="st12"/>
-			<rect v:rectContext="textBkgnd" x="-23.8779" y="2434.2" width="11.0078" height="9.59985" class="st16"/>
-			<text x="-23.88" y="2441.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
->>>>>>> origin/main
 		<g id="group1643-968" transform="translate(1180.72,-276.57)" v:mID="1643" v:groupContext="group">
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
@@ -5667,15 +5517,7 @@
 				<path d="M0 2448 L0 2467.01 L51.38 2467.01 L51.38 2471.01" class="st29"/>
 			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1787-994" v:mID="1787" v:groupContext="shape" v:layerMember="0" transform="translate(1013.22,-274.5)">
-=======
-<<<<<<< HEAD
-		<g id="shape1787-994" v:mID="1787" v:groupContext="shape" v:layerMember="0" transform="translate(1013.22,-291.87)">
-=======
-		<g id="shape1787-994" v:mID="1787" v:groupContext="shape" v:layerMember="0" transform="translate(1043.4,-522.875)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1787</title>
 			<desc>RR</desc>
 			<v:userDefs>
@@ -5685,15 +5527,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="9.16" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>RR</text>		</g>
-<<<<<<< HEAD
 		<g id="shape1788-997" v:mID="1788" v:groupContext="shape" v:layerMember="0" transform="translate(1063.62,-274.5)">
-=======
-<<<<<<< HEAD
-		<g id="shape1788-997" v:mID="1788" v:groupContext="shape" v:layerMember="0" transform="translate(1063.62,-291.87)">
-=======
-		<g id="shape1788-997" v:mID="1788" v:groupContext="shape" v:layerMember="0" transform="translate(1094.4,-523.595)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1788</title>
 			<desc>WR</desc>
 			<v:userDefs>
@@ -5703,11 +5537,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="7.77" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>WR</text>		</g>
-<<<<<<< HEAD
 		<g id="group1789-1000" transform="translate(1068.12,-344.07)" v:mID="1789" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1789-1000" transform="translate(1116.94,-478.808)" v:mID="1789" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -5719,7 +5549,6 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-<<<<<<< HEAD
 				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0):0"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0088686823456365):0"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0):0"/>
@@ -5731,26 +5560,7 @@
 				<path d="M9 2448 L9 2480.01" class="st29"/>
 			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1799-1006" v:mID="1799" v:groupContext="shape" v:layerMember="0" transform="translate(1114.02,-274.5)">
-=======
-		<g id="shape1799-1006" v:mID="1799" v:groupContext="shape" v:layerMember="0" transform="translate(1114.02,-291.87)">
-=======
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(-1.7763568394003E-15):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(0.0093463712291912):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(-1.7763568394003E-15):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0.009346371232823):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(1.5707963267947):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(1.5707963267949):32"/>
-			</v:userDefs>
-			<title>Interface Realization.1789</title>
-			<g id="shape1789-1001" v:mID="1789" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M-8.96 2448 L-8.96 2439 L-9.04 2439 L-9.04 2411.49" class="st29"/>
-			</g>
-		</g>
-		<g id="shape1799-1006" v:mID="1799" v:groupContext="shape" v:layerMember="0" transform="translate(1142.2,-524.07)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1799</title>
 			<desc>SR</desc>
 			<v:userDefs>
@@ -5760,11 +5570,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="9.49" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>SR</text>		</g>
-<<<<<<< HEAD
 		<g id="group1800-1009" transform="translate(1077.12,-344.07)" v:mID="1800" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1800-1009" transform="translate(1107.97,-479.48)" v:mID="1800" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -5784,24 +5590,10 @@
 			</v:userDefs>
 			<title>Interface Realization.1800</title>
 			<g id="shape1800-1010" v:mID="1800" v:groupContext="groupContent" v:layerMember="1">
-<<<<<<< HEAD
 				<path d="M0 2448 L0 2467.01 L50.4 2467.01 L50.4 2480.01" class="st29"/>
 			</g>
 		</g>
 		<g id="shape1805-1015" v:mID="1805" v:groupContext="shape" v:layerMember="0" transform="translate(1032.45,-468)">
-=======
-<<<<<<< HEAD
-				<path d="M0 2448 L0 2457 L50.4 2457 L50.4 2464.93" class="st29"/>
-			</g>
-		</g>
-		<g id="shape1805-1015" v:mID="1805" v:groupContext="shape" v:layerMember="0" transform="translate(1032.45,-472.5)">
-=======
-				<path d="M0 2448 L0 2429.06 L47.73 2429.06 L47.73 2411.68" class="st29"/>
-			</g>
-		</g>
-		<g id="shape1805-1015" v:mID="1805" v:groupContext="shape" v:layerMember="0" transform="translate(1340.13,-455.105)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1805</title>
 			<desc>RR</desc>
 			<v:userDefs>
@@ -5811,15 +5603,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="9.16" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>RR</text>		</g>
-<<<<<<< HEAD
 		<g id="shape1806-1018" v:mID="1806" v:groupContext="shape" v:layerMember="0" transform="translate(1082.85,-468)">
-=======
-<<<<<<< HEAD
-		<g id="shape1806-1018" v:mID="1806" v:groupContext="shape" v:layerMember="0" transform="translate(1082.85,-472.5)">
-=======
-		<g id="shape1806-1018" v:mID="1806" v:groupContext="shape" v:layerMember="0" transform="translate(1391.13,-457.355)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1806</title>
 			<desc>WR</desc>
 			<v:userDefs>
@@ -5829,15 +5613,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="7.77" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>WR</text>		</g>
-<<<<<<< HEAD
 		<g id="group1807-1021" transform="translate(1087.35,-535.471)" v:mID="1807" v:groupContext="group" v:layerMember="1">
-=======
-<<<<<<< HEAD
-		<g id="group1807-1021" transform="translate(1087.35,-526.471)" v:mID="1807" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1807-1021" transform="translate(1395.24,-521.018)" v:mID="1807" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -5850,12 +5626,7 @@
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
 				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0):0"/>
-<<<<<<< HEAD
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0084314057182722):0"/>
-=======
-<<<<<<< HEAD
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0056189057177392):0"/>
->>>>>>> origin/diagram/20-ws-dal-mirror
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.0084314057182642):0"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
@@ -5865,24 +5636,7 @@
 				<path d="M9 2448 L9 2477.91" class="st29"/>
 			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="group1812-1027" transform="translate(1096.35,-535.471)" v:mID="1812" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1812-1027" transform="translate(1096.35,-526.471)" v:mID="1812" v:groupContext="group" v:layerMember="1">
-=======
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.0078006739547352):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.0078006739547227):0"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5707963267958):32"/>
-			</v:userDefs>
-			<title>Interface Realization.1807</title>
-			<g id="shape1807-1022" v:mID="1807" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M8.61 2448 L8.61 2457 L9.39 2457 L9.39 2476.39" class="st29"/>
-			</g>
-		</g>
-		<g id="group1812-1027" transform="translate(1403.85,-521.018)" v:mID="1812" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -5894,52 +5648,19 @@
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(0):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
-<<<<<<< HEAD
 				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(3.9206386826862E-05):0"/>
-=======
-<<<<<<< HEAD
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(3.9206386825086E-05):0"/>
->>>>>>> origin/diagram/line-weights
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.019031322249692):0"/>
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(3.920638685706E-05):0"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.019031322249677):0"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5687362318185):32"/>
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5687362318167):32"/>
-=======
-<<<<<<< HEAD
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(3.9206386823309E-05):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.016203978383719):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(3.9206386860613E-05):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.01620397838371):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5683767783737):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5683767783714):32"/>
->>>>>>> origin/diagram/20-ws-dal-mirror
 			</v:userDefs>
 			<title>Interface Realization.1812</title>
 			<g id="shape1812-1028" v:mID="1812" v:groupContext="groupContent" v:layerMember="1">
 				<path d="M0 2448 L0 2467.27 L-50.4 2467.27 L-50.4 2477.91" class="st29"/>
 			</g>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1817-1033" v:mID="1817" v:groupContext="shape" v:layerMember="0" transform="translate(1133.25,-468)">
-=======
-		<g id="shape1817-1033" v:mID="1817" v:groupContext="shape" v:layerMember="0" transform="translate(1133.25,-472.5)">
-=======
-				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(3.9206386819757E-05):0"/>
-				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(-0.018667433322364):0"/>
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(3.9206386865942E-05):0"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.018667433322348):0"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(-1.5686960739901):32"/>
-				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5686960739891):32"/>
-			</v:userDefs>
-			<title>Interface Realization.1812</title>
-			<g id="shape1812-1028" v:mID="1812" v:groupContext="groupContent" v:layerMember="1">
-				<path d="M0 2448 L0 2477.91 L-50.22 2477.91 L-50.22 2478.64" class="st29"/>
-			</g>
-		</g>
-		<g id="shape1817-1033" v:mID="1817" v:groupContext="shape" v:layerMember="0" transform="translate(1441.35,-454.958)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>On-page reference.1817</title>
 			<desc>SR</desc>
 			<v:userDefs>
@@ -5949,15 +5670,7 @@
 			<v:textRect cx="13.5" cy="2434.5" width="27" height="27"/>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st30"/>
 			<text x="9.49" y="2436.9" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>SR</text>		</g>
-<<<<<<< HEAD
 		<g id="group1818-1036" transform="translate(1096.35,-535.471)" v:mID="1818" v:groupContext="group" v:layerMember="1">
-=======
-<<<<<<< HEAD
-		<g id="group1818-1036" transform="translate(1096.35,-526.471)" v:mID="1818" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1818-1036" transform="translate(1403.85,-519.674)" v:mID="1818" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -5977,15 +5690,7 @@
 			</v:userDefs>
 			<title>Interface Realization.1818</title>
 			<g id="shape1818-1037" v:mID="1818" v:groupContext="groupContent" v:layerMember="1">
-<<<<<<< HEAD
 				<path d="M0 2448 L0 2467.01 L50.4 2467.01 L50.4 2477.91" class="st29"/>
-=======
-<<<<<<< HEAD
-				<path d="M0 2448 L0 2461.49 L50.4 2461.49 L50.4 2466.7" class="st29"/>
-=======
-				<path d="M0 2448 L0 2468.37 L51 2468.37 L51 2477.44" class="st29"/>
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			</g>
 		</g>
 		<g id="group2053-1042" transform="translate(213.225,-460.651)" v:mID="2053" v:groupContext="group">
@@ -6471,11 +6176,7 @@
 			<title>Dynamic connector.1830</title>
 			<path d="M0 2456.94 L18 2456.94 L18 2457.06 L47.71 2457.06" class="st12"/>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1831-1137" v:mID="1831" v:groupContext="shape" v:layerMember="1" transform="translate(1146.49,-362.07)">
-=======
-		<g id="shape1831-1137" v:mID="1831" v:groupContext="shape" v:layerMember="1" transform="translate(1107.97,-424.808)">
->>>>>>> origin/main
 			<title>Dynamic connector.1831</title>
 			<path d="M0 2439 L83.06 2439" class="st12"/>
 		</g>
@@ -7544,11 +7245,7 @@
 			<desc>JWT bearer middleware (host): validates the token before ever...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)"/>
 			<v:textRect cx="299.939" cy="2436.48" width="599.88" height="23.04"/>
-<<<<<<< HEAD
 			<rect x="0" y="2424.96" width="599.878" height="23.04" class="st21"/>
-=======
-			<rect x="0" y="2424.96" width="599.878" height="23.04" class="st22"/>
->>>>>>> origin/main
 			<text x="119.72" y="2439.18" class="st59" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>JWT bearer middleware (host): <tspan
 						class="st60">validates the token before every endpoint and builds ICurrentUser</tspan></text>		</g>
 		<g id="shape1167-1506" v:mID="1167" v:groupContext="shape" transform="translate(1703.85,-1026.44)">
@@ -8159,15 +7856,7 @@
 			<rect x="0" y="2430" width="95.2499" height="18" class="st61"/>
 			<rect x="0" y="2430" width="95.2499" height="18" class="st62"/>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1587-1618" v:mID="1587" v:groupContext="shape" transform="translate(1039.35,-537.721)">
-=======
-<<<<<<< HEAD
-		<g id="shape1587-1618" v:mID="1587" v:groupContext="shape" transform="translate(1039.35,-528.721)">
-=======
-		<g id="shape1587-1618" v:mID="1587" v:groupContext="shape" transform="translate(1346.85,-523.268)">
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<title>Member.1587</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -8193,11 +7882,7 @@
 			<rect x="0" y="2430" width="114" height="18" class="st61"/>
 			<rect x="0" y="2430" width="114" height="18" class="st62"/>
 		</g>
-<<<<<<< HEAD
 		<g id="shape1624-1621" v:mID="1624" v:groupContext="shape" transform="translate(1010,-346.32)">
-=======
-		<g id="shape1624-1621" v:mID="1624" v:groupContext="shape" transform="translate(1040.85,-427.058)">
->>>>>>> origin/main
 			<title>Member.1624</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -8395,15 +8080,9 @@
 			<desc>«HTTPS / JSON»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="9" cy="2536.11" width="55.25" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M9 2448 L9 2613.18" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="-13.8282" y="2531.91" width="45.6564" height="8.40015" class="st22"/>
 			<text x="-13.83" y="2538.21" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / JSON»</text>		</g>
-=======
-			<path d="M9 2448 L9 2613.18" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="-13.8282" y="2531.91" width="45.6564" height="8.40015" class="st18"/>
-			<text x="-13.83" y="2538.21" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / JSON»</text>		</g>
->>>>>>> origin/main
 		<g id="group3713-1697" transform="translate(210.358,-1268.19)" v:mID="3713" v:groupContext="group">
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
@@ -8537,7 +8216,7 @@
 						x="5.76" dy="1.2em" class="st67">only the product within it can change. See Relational / Document repositories (right).</tspan><v:newlineChar/></text>		</g>
 		<g id="shape3732-1726" v:mID="3732" v:groupContext="shape" v:layerMember="1" transform="translate(1319.47,-312.558)">
 			<title>Dynamic connector.3732</title>
-			<path d="M0 2456.99 L19.87 2456.99 L19.87 2457.01 L281.74 2457.01" class="st19"/>
+			<path d="M0 2456.99 L19.87 2456.99 L19.87 2457.01 L281.74 2457.01" class="st18"/>
 		</g>
 		<g id="shape3733-1731" v:mID="3733" v:groupContext="shape" transform="translate(2341.8,-656.19)">
 			<title>Note.3733</title>
@@ -9480,7 +9159,7 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape3798-1859" v:mID="3798" v:groupContext="shape" v:layerMember="1" transform="translate(2465.17,-825.39)">
 			<title>Dynamic connector.3798</title>
@@ -9756,11 +9435,7 @@
 			<rect x="0" y="2430" width="134.25" height="18" class="st61"/>
 			<rect x="0" y="2430" width="134.25" height="18" class="st62"/>
 		</g>
-<<<<<<< HEAD
 		<g id="group1794-1942" transform="translate(1077.12,-344.07)" v:mID="1794" v:groupContext="group" v:layerMember="1">
-=======
-		<g id="group1794-1942" transform="translate(1107.97,-478.808)" v:mID="1794" v:groupContext="group" v:layerMember="1">
->>>>>>> origin/main
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="RelationshipName" v:prompt="" v:val="VT4()"/>
@@ -9781,15 +9456,7 @@
 			</v:userDefs>
 			<title>Interface Realization.1794</title>
 			<g id="shape1794-1943" v:mID="1794" v:groupContext="groupContent" v:layerMember="1">
-<<<<<<< HEAD
 				<path d="M0 2448 L0 2467.01 L-50.4 2467.01 L-50.4 2480.01" class="st29"/>
-=======
-<<<<<<< HEAD
-				<path d="M0 2448 L0 2457 L-50.4 2457 L-50.4 2464.93" class="st29"/>
-=======
-				<path d="M0 2448 L0 2427.94 L-51.07 2427.94 L-51.07 2412.21" class="st29"/>
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 			</g>
 		</g>
 		<g id="shape3810-1948" v:mID="3810" v:groupContext="shape" transform="translate(424.35,-141.043)">
@@ -9849,30 +9516,17 @@
 			<v:userDefs>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 			</v:userDefs>
-			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st22"/>
+			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st21"/>
 		</g>
 		<g id="shape3837-1981" v:mID="3837" v:groupContext="shape" v:layerMember="1" transform="translate(903.6,-1497.67)">
 			<title>Dynamic connector.3837</title>
 			<desc>«HTTPS / REST + sync»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="119.317" cy="2457.02" width="73.69" height="16.4039"/>
-<<<<<<< HEAD
 			<path d="M0 2456.98 L19.87 2456.98 L19.87 2457.02 L227.64 2457.02" class="st18"/>
 			<rect v:rectContext="textBkgnd" x="87.2687" y="2452.82" width="64.0962" height="8.40015" class="st22"/>
-=======
-			<path d="M0 2456.98 L19.87 2456.98 L19.87 2457.02 L227.64 2457.02" class="st19"/>
-			<rect v:rectContext="textBkgnd" x="87.2687" y="2452.82" width="64.0962" height="8.40015" class="st16"/>
-<<<<<<< HEAD
->>>>>>> origin/diagram/line-weights
 			<text x="87.27" y="2459.12" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST + sync»</text>		</g>
-<<<<<<< HEAD
 		<g id="group3873-1988" transform="translate(213.6,-555.897)" v:mID="3873" v:groupContext="group">
-=======
-=======
-			<text x="87.27" y="2459.12" class="st21" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST + sync»</text>		</g>
->>>>>>> origin/main
-		<g id="group3873-1988" transform="translate(213.6,-575.216)" v:mID="3873" v:groupContext="group">
->>>>>>> origin/diagram/20-ws-dal-mirror
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -9997,7 +9651,7 @@
 			<title>Legend</title>
 			<g id="shape3888-2018" v:mID="3888" v:groupContext="shape">
 				<title>Sheet.3888</title>
-				<rect x="0" y="1938.96" width="576" height="509.04" class="st22"/>
+				<rect x="0" y="1938.96" width="576" height="509.04" class="st21"/>
 			</g>
 			<g id="shape3889-2020" v:mID="3889" v:groupContext="shape" transform="translate(10.8,-476.64)">
 				<title>Sheet.3889</title>
@@ -10050,15 +9704,7 @@
 				<desc>S1</desc>
 				<v:textBlock v:margins="rect(2,2,2,2)"/>
 				<v:textRect cx="10.08" cy="2437.92" width="20.17" height="20.16"/>
-<<<<<<< HEAD
 				<ellipse cx="10.08" cy="2437.92" rx="10.08" ry="10.08" class="st23"/>
-=======
-<<<<<<< HEAD
-				<ellipse cx="10.08" cy="2437.92" rx="10.08" ry="10.08" class="st22"/>
-=======
-				<ellipse cx="10.08" cy="2437.92" rx="10.08" ry="10.08" class="st23"/>
->>>>>>> origin/main
->>>>>>> origin/diagram/20-ws-dal-mirror
 				<text x="7.18" y="2439.72" class="st79" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>S1</text>			</g>
 			<g id="shape3897-2046" v:mID="3897" v:groupContext="shape" transform="translate(100.8,-343.44)">
 				<title>Sheet.3897</title>
@@ -10170,7 +9816,7 @@
 				<text x="2" y="2437.44" class="st17" v:langID="1033"><v:paragraph/><v:tabList/>Solid black arrow: calls or depends on, in process</text>			</g>
 			<g id="shape3917-2102" v:mID="3917" v:groupContext="shape" transform="translate(18,-123.12)">
 				<title>Sheet.3917</title>
-				<path d="M0 2448 L53.76 2448" class="st19"/>
+				<path d="M0 2448 L53.76 2448" class="st18"/>
 			</g>
 			<g id="shape3918-2107" v:mID="3918" v:groupContext="shape" transform="translate(100.8,-110.16)">
 				<title>Sheet.3918</title>
@@ -10192,7 +9838,7 @@
 				<text x="2" y="2437.44" class="st17" v:langID="1033"><v:paragraph/><v:tabList/>Green dashed line labelled «HTTPS / sync»: offline sync (push the outbox, then pull changes)</text>			</g>
 			<g id="shape3921-2118" v:mID="3921" v:groupContext="shape" transform="translate(-1681.32,656.923) rotate(-45)">
 				<title>Sheet.3921</title>
-				<rect x="0" y="2432.16" width="15.84" height="15.84" class="st22"/>
+				<rect x="0" y="2432.16" width="15.84" height="15.84" class="st21"/>
 			</g>
 			<g id="shape3922-2120" v:mID="3922" v:groupContext="shape" transform="translate(100.8,-58.32)">
 				<title>Sheet.3922</title>
@@ -10210,7 +9856,7 @@
 				<text x="2" y="2436" class="st81" v:langID="1033"><v:paragraph/><v:tabList/>Colour is never the only signal: every colour or line style also differs by a label, an icon or a pattern.</text>			</g>
 			<g id="shape3936-2126" v:mID="3936" v:groupContext="shape" transform="translate(18,-373.68)">
 				<title>Sheet.3936</title>
-				<rect x="0" y="2430.72" width="64.8" height="17.28" class="st22"/>
+				<rect x="0" y="2430.72" width="64.8" height="17.28" class="st21"/>
 			</g>
 			<g id="shape3937-2128" v:mID="3937" v:groupContext="shape" transform="translate(100.8,-369.36)">
 				<title>Sheet.3937</title>
@@ -10315,11 +9961,7 @@
 			<desc>Authentication (plain components) IAuthenticationClient: OIDC...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="122.4" cy="2419.2" width="244.8" height="57.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2390.4" width="244.8" height="57.6" class="st21"/>
-=======
-			<rect x="0" y="2390.4" width="244.8" height="57.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2403.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>Authentication (plain components)<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">IAuthenticationClient: OIDC + PKCE, system browser<v:newlineChar/></tspan><tspan
 						x="5.04" dy="1.2em" class="st60">IAccessTokenProvider: stored token, refreshed<v:newlineChar/></tspan><tspan
@@ -10329,11 +9971,7 @@
 			<desc>Fake authentication FakeAuthenticationClient FakeCurrentUser ...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="93.6" cy="2419.2" width="187.2" height="57.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2390.4" width="187.2" height="57.6" class="st21"/>
-=======
-			<rect x="0" y="2390.4" width="187.2" height="57.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2403.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>Fake authentication<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">FakeAuthenticationClient<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em"
 						class="st60">FakeCurrentUser (roles from config)<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em"
@@ -10347,11 +9985,7 @@
 			<desc>Authentication (plain components) IAuthenticationClient: logi...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="199.8" cy="2419.2" width="399.6" height="57.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2390.4" width="399.6" height="57.6" class="st21"/>
-=======
-			<rect x="0" y="2390.4" width="399.6" height="57.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2403.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>Authentication (plain components)<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">IAuthenticationClient: login endpoint + OIDC middleware<v:newlineChar/></tspan><tspan
 						x="5.04" dy="1.2em" class="st60">IAccessTokenProvider: HttpContext.GetTokenAsync<v:newlineChar/></tspan><tspan
@@ -10362,11 +9996,7 @@
 			<desc>Fake authentication FakeAuthenticationClient FakeCurrentUser ...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="77.4" cy="2419.2" width="154.8" height="57.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2390.4" width="154.8" height="57.6" class="st21"/>
-=======
-			<rect x="0" y="2390.4" width="154.8" height="57.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2403.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>Fake authentication<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">FakeAuthenticationClient<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em"
 						class="st60">FakeCurrentUser (roles from config)<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em"
@@ -10380,11 +10010,7 @@
 			<desc>Authentication IAccessTokenProvider: client credentials (serv...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="68.4" cy="2419.2" width="136.8" height="57.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2390.4" width="136.8" height="57.6" class="st21"/>
-=======
-			<rect x="0" y="2390.4" width="136.8" height="57.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2403.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>Authentication<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">IAccessTokenProvider:<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em"
 						class="st60">client credentials<v:newlineChar/></tspan><tspan x="5.04" dy="1.2em" class="st60">(service account)</tspan></text>		</g>
@@ -10743,15 +10369,9 @@
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0):32"/>
 				<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0.014705413805963):1"/>
 				<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(3.8270628504478E-05):1"/>
-<<<<<<< HEAD
 				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.014705413805945):1"/>
 				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(3.9701140295278E-05):1"/>
 				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.002602479781143):32"/>
-=======
-				<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0.014705413805942):1"/>
-				<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(3.9701140295278E-05):1"/>
-				<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(0.0026024797811443):32"/>
->>>>>>> origin/main
 				<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(0.0026997569985269):32"/>
 			</v:userDefs>
 			<title>ValidationProxy.WebService.Realizes</title>
@@ -10858,11 +10478,7 @@
 			<desc>BFF host (backend for frontend) Runs in the Web UI host, whic...</desc>
 			<v:textBlock v:margins="rect(5.04,5.04,5.04,5.04)" v:verticalAlign="0"/>
 			<v:textRect cx="136.8" cy="2401.2" width="273.6" height="93.6"/>
-<<<<<<< HEAD
 			<rect x="0" y="2354.4" width="273.6" height="93.6" class="st21"/>
-=======
-			<rect x="0" y="2354.4" width="273.6" height="93.6" class="st22"/>
->>>>>>> origin/main
 			<text x="5.04" y="2367.54" class="st59" v:langID="1033"><v:paragraph/><v:tabList/>BFF host (backend for frontend)<v:newlineChar/><tspan
 						x="5.04" dy="1.2em" class="st60">Runs in the Web UI host, which also serves the<v:newlineChar/></tspan><tspan
 						x="5.04" dy="1.2em" class="st60">Blazor WebAssembly / React files<v:newlineChar/></tspan><tspan x="5.04"
@@ -10902,7 +10518,7 @@
 			</v:userDefs>
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="36" cy="2421" width="60" height="40.5"/>
-			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st22"/>
+			<path d="M0 2421 L36 2394 L72 2421 L36 2448 L0 2421 Z" class="st21"/>
 			<text x="18.61" y="2423.4" class="st17" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Use fakes?</text>		</g>
 		<g id="group4071-2382" transform="translate(1917.21,-1900.89)" v:mID="4071" v:groupContext="group">
 			<v:userDefs>
