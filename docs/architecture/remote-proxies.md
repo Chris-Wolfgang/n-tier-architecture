@@ -23,23 +23,40 @@ a `ServiceResult` failure with the same `ErrorCode` (see
 
 ## Resilience
 
-Resilience is set up in the HttpClient pipeline, not added as another `IService` decorator.
+Resilience is set up in each proxy's client pipeline, not added as another `IService` decorator. Each
+proxy has **exactly one retry owner**, because two retry layers multiply the attempts.
 
-- **One registration covers both proxies.** Both use `HttpClient`, so the standard resilience handler
-  from `Microsoft.Extensions.Http.Resilience` (`AddStandardResilienceHandler()`) applies to both. It
-  gives a total timeout, a per-attempt timeout, retries with exponential backoff and jitter (honouring
-  `Retry-After` on 429), and a circuit breaker. gRPC's own retry policy stays off, because two retry
-  layers multiply the attempts.
+- **`WebApiRemoteProxy`: the standard HTTP resilience handler.** `AddStandardResilienceHandler()` from
+  `Microsoft.Extensions.Http.Resilience` gives a total timeout, a per-attempt timeout, retries with
+  exponential backoff and jitter (honouring `Retry-After` on 429), and a circuit breaker. It judges
+  each attempt by its HTTP status, which is right for a web API.
+- **`GrpcRemoteProxy`: gRPC-aware policies, not the HTTP handler.** A gRPC failure such as
+  `Unavailable` usually arrives as HTTP 200 with the error in the `grpc-status` trailer, so the HTTP
+  handler sees a success: it would neither retry it nor count it toward the circuit breaker (see
+  [dotnet/extensions#4923](https://github.com/dotnet/extensions/issues/4923)). The gRPC client's own
+  retry policy (`RetryPolicy` in the channel's service config, retrying `Unavailable`) is the retry
+  owner instead, and no HTTP retry handler is added to its `HttpClient`. The circuit breaker is a
+  client interceptor that counts failed gRPC status codes (`Unavailable`, `DeadlineExceeded`).
 - **Only what is safe to repeat is retried.** Reads are always safe. Every write carries an
   **idempotency key**, unique per operation and sent as a header or gRPC metadata. The Web Service
   records the keys it has processed and returns the original outcome for a repeat, so a retried write
   is applied once. gRPC sends every call as an HTTP POST, so it is the key, not the HTTP method, that
   makes a call safe to retry. The offline-sync outbox uses the same keys.
 - **No retry once a stream has started.** `IAsyncEnumerable` members and gRPC server streams retry
-  only before the first item. After that, the caller resumes from its paging cursor (the ETL does
-  this); retrying would deliver items twice.
-- **Deadlines flow through.** The caller's `CancellationToken` becomes the gRPC deadline or the HTTP
-  timeout, and the server honours it, so an abandoned call stops using resources.
+  only before the first item. The gRPC retry policy already behaves this way: a call stops being
+  retried once it is committed, which happens when the server sends its response headers. After that,
+  the caller resumes from its paging cursor (the ETL does this); retrying would deliver items twice.
+- **Cancellation and deadlines are separate.** A `CancellationToken` only signals "stop"; it carries
+  no time budget the proxy can read. So the proxies do both:
+  - **Cancellation propagates.** The caller's token is passed to the gRPC call and to `SendAsync`, so
+    an abandoned call is cancelled on the wire, and the server stops through
+    `ServerCallContext.CancellationToken` or `HttpContext.RequestAborted`.
+  - **The time budget is set explicitly.** `GrpcRemoteProxy` sets a `deadline` on every call, which
+    is sent to the server and reaches it as `ServerCallContext.Deadline`. `WebApiRemoteProxy` relies
+    on the resilience handler's total timeout. The budgets come from configuration per operation.
+    When the Web Service calls on to another gRPC service, it passes its own deadline and
+    cancellation on (`EnableCallContextPropagation()`), so the budget shrinks along the chain
+    instead of restarting.
 - **A failure that retries can't fix**, such as a timeout or an open circuit, comes back to the caller
   as a `ServiceResult` failure, not an exception. On the desktop, an open circuit also tells the
   client to switch to offline mode. Which layer maps it to `ErrorCode.Unavailable` is still open (see
