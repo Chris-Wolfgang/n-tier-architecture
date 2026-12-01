@@ -64,7 +64,7 @@ proxy has **exactly one retry owner**, because two retry layers multiply the att
 
 Data access has its own retries: EF Core uses its execution strategy (`EnableRetryOnFailure`) for
 transient database errors, and with `IUnitOfWork` the whole unit runs inside the strategy, so a retry
-never replays half a unit. Dapper uses a resilience pipeline around the connection and command.
+never replays half a unit (see [The unit of work](data-access.md#the-unit-of-work)). Dapper uses a resilience pipeline around the connection and command.
 
 Still open for the example application
 ([#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24)): how long the Web Service
