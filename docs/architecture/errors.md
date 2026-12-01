@@ -95,5 +95,6 @@ decorator, every way in (Web API, gRPC, in-process) passes through it.
 
 ## Not decided yet
 
-Which layer turns a thrown `ConcurrencyConflictException` into `ErrorCode.Conflict`, and a failed or
-broken-circuit remote call into `ErrorCode.Unavailable`, is not recorded yet.
+Which layer turns a failed or broken-circuit remote call into `ErrorCode.Unavailable` is not recorded
+yet. A thrown `ConcurrencyConflictException` is caught by the service, which returns a `Conflict`
+failure (see [Concurrency](data-access.md#concurrency)).

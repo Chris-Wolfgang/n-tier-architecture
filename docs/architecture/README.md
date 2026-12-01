@@ -23,12 +23,13 @@ Read them in this order the first time:
 6. [Composition root and DI choices](composition-root.md): what each diamond registers, per host.
 7. [Remote proxies, resilience, and authentication](remote-proxies.md): mapping to the wire, retries
    and idempotency keys, and how each client signs in.
+8. [Search, paging, concurrency, and the unit of work](data-access.md): the rules for the relational
+   repositories.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
-- Search, paging, concurrency, and the unit of work
 - Caching, observability, secrets, horizontal scaling, and tenancy
 - Offline sync
 
