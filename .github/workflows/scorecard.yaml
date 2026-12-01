@@ -109,6 +109,11 @@ jobs:
       #                          bypass, and that waives every rule.
       #   CIIBestPracticesID   — bestpractices.dev badge is an external
       #                          registration, not something CI can earn.
+      #   FuzzingID            — n-tier-architecture only (decided 2026-11-30,
+      #                          #31): the repository holds no code yet, and
+      #                          Scorecard has no .NET fuzzing detector, so
+      #                          CsCheck/SharpFuzz tests added with the sample
+      #                          solution would not clear it either.
       #   PinnedDependenciesID / nugetCommand, RESTORE commands only —
       #                          `dotnet restore` / `nuget restore` /
       #                          `msbuild /t:restore` without --locked-mode.
@@ -143,7 +148,7 @@ jobs:
       - name: Filter suppressed findings from SARIF
         shell: bash
         env:
-          SUPPRESSED_RULES: 'CodeReviewID BranchProtectionID CIIBestPracticesID'
+          SUPPRESSED_RULES: 'CodeReviewID BranchProtectionID CIIBestPracticesID FuzzingID'
           # PinnedDependenciesID message substrings suppressed everywhere, but
           # only when the finding's snippet is a restore command (see the
           # comment block above).
