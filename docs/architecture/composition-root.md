@@ -1,0 +1,59 @@
+# Composition root and DI choices
+
+[Back to the index](README.md)
+
+The diamonds on the diagram ("Use fakes?", "Cache Enabled?", "Repository Cache Enabled?",
+"Online-only service?", "Use gRPC?") are DI registrations, not runtime `if` statements. Each question
+is answered **once, at startup**, in the host's composition root (`Program.cs` or the host builder).
+The answer picks which implementation is registered for `IService` or a repository interface.
+
+## Rules
+
+- **Production code never asks about the environment.** No class checks a flag to decide whether it
+  is a fake, cached or remote. It gets the implementation the host registered.
+- **Each host is its own composition root.** The Web Service, the Web UI host (and its BFF), the
+  desktop client and the Console ETL each answer the questions for themselves. They are the only
+  projects that reference everything they wire (see [Layers](layers.md)).
+- **Tests and local development compose their own container.** A test registers the fakes it needs
+  directly. It does not set a flag that production code reads.
+
+## The choices per host
+
+This table is the composition-root view (see [Views](views.md)): the same choices as the diamonds,
+without the flowchart.
+
+| Question | Client Application (desktop) | Web UI | Web Service | Console ETL |
+|---|---|---|---|---|
+| Use fakes? (`IService`) | `FakeService` | `FakeService` | `FakeService` | `FakeService` |
+| Cache Enabled? | `ServiceCacheProxy` around the local chain or the remote proxy | `ServiceCacheProxy` around the remote proxy | `ServiceCacheProxy` inside `ValidationProxy` | `ServiceCacheProxy` around the remote proxy |
+| Online-only service? | No: the local chain (`AuthorizationProxy` → `ValidationProxy` → `Service`). Yes: a remote proxy | Always remote | Not asked: it is the server | Always remote |
+| Use gRPC? | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | Not asked | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` |
+| Use fakes? (repositories) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
+| Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
+
+"Use fakes?" also registers `FakeAuthenticationClient`, `FakeCurrentUser` and
+`FakeAccessTokenProvider` in place of the real authentication components (see
+[What is not an `IService`](legend.md#what-is-not-an-iservice)).
+
+## Example: the Web Service
+
+This example uses [Scrutor](https://github.com/khellang/Scrutor)'s `Decorate`. Each `Decorate` wraps
+the registration before it, so the last one is the outermost:
+
+```csharp
+services.AddScoped<IService, Service>();
+if (cacheEnabled)
+{
+    services.Decorate<IService, ServiceCacheProxy>();
+}
+services.Decorate<IService, ValidationProxy>();
+services.Decorate<IService, AuthorizationProxy>();
+```
+
+A caller resolving `IService` gets `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` →
+`Service`, the order explained in [Validation](errors.md#validation). With the cache off, the
+`ServiceCacheProxy` link is simply missing. `cacheEnabled` comes from configuration and is read here,
+once.
+
+This page replaces the snippet in the diagram's composition-root note, which
+[#6](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/6) removes from the diagram.
