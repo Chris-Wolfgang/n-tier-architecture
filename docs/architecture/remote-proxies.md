@@ -1,0 +1,76 @@
+# Remote proxies, resilience, and authentication
+
+[Back to the index](README.md)
+
+`GrpcRemoteProxy` and `WebApiRemoteProxy` implement `IService` by calling the Web Service across the
+wire. The desktop client (when it is online-only), the Web UI and the Console ETL use them. A caller
+can't tell them from the in-process chain (see the swap rule in the [Overview](overview.md)).
+
+## Contracts and mapping
+
+Domain entities never cross the wire. Each side maps between its domain types and the wire contracts:
+
+- **`GrpcRemoteProxy`** maps proto messages to and from domain entities, through the generated client
+  and a mapper.
+- **`WebApiRemoteProxy`** maps JSON DTOs to and from domain entities.
+- **The Web Service hosts** (Controller API, Minimal API, gRPC host) map in the other direction.
+- **The contracts are versioned on their own.** They live in the `Contracts` project, which does not
+  reference `Domain` (see [Layers](layers.md)).
+
+Errors are mapped the same way: the proxies turn a ProblemDetails response or a gRPC status back into
+a `ServiceResult` failure with the same `ErrorCode` (see
+[Errors on the wire](errors.md#errors-on-the-wire)).
+
+## Resilience
+
+Resilience is set up in the HttpClient pipeline, not added as another `IService` decorator.
+
+- **One registration covers both proxies.** Both use `HttpClient`, so the standard resilience handler
+  from `Microsoft.Extensions.Http.Resilience` (`AddStandardResilienceHandler()`) applies to both. It
+  gives a total timeout, a per-attempt timeout, retries with exponential backoff and jitter (honouring
+  `Retry-After` on 429), and a circuit breaker. gRPC's own retry policy stays off, because two retry
+  layers multiply the attempts.
+- **Only what is safe to repeat is retried.** Reads are always safe. Every write carries an
+  **idempotency key**, unique per operation and sent as a header or gRPC metadata. The Web Service
+  records the keys it has processed and returns the original outcome for a repeat, so a retried write
+  is applied once. gRPC sends every call as an HTTP POST, so it is the key, not the HTTP method, that
+  makes a call safe to retry. The offline-sync outbox uses the same keys.
+- **No retry once a stream has started.** `IAsyncEnumerable` members and gRPC server streams retry
+  only before the first item. After that, the caller resumes from its paging cursor (the ETL does
+  this); retrying would deliver items twice.
+- **Deadlines flow through.** The caller's `CancellationToken` becomes the gRPC deadline or the HTTP
+  timeout, and the server honours it, so an abandoned call stops using resources.
+- **A failure that retries can't fix**, such as a timeout or an open circuit, comes back to the caller
+  as a `ServiceResult` failure, not an exception. On the desktop, an open circuit also tells the
+  client to switch to offline mode. Which layer maps it to `ErrorCode.Unavailable` is still open (see
+  [Not decided yet](errors.md#not-decided-yet)).
+
+Data access has its own retries: EF Core uses its execution strategy (`EnableRetryOnFailure`) for
+transient database errors, and with `IUnitOfWork` the whole unit runs inside the strategy, so a retry
+never replays half a unit. Dapper uses a resilience pipeline around the connection and command.
+
+Still open for the example application
+([#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24)): how long the Web Service
+keeps processed idempotency keys.
+
+## Authentication by client type
+
+Every client ends up sending a bearer token to the Web Service. JWT bearer middleware in the Web
+Service host validates it before `AuthorizationProxy` runs. How each client gets that token differs:
+
+| Client | How it signs in | Where the tokens live |
+|---|---|---|
+| Browser-run UIs (Blazor WebAssembly, React) | Through the Web UI host's BFF, which is an OIDC confidential client | On the server, in the BFF. The browser gets an HttpOnly, SameSite cookie, and state-changing calls carry an anti-forgery header. |
+| Server-rendered UIs (MVC, Razor, Blazor Server) | OIDC confidential client | On the server. The browser gets a cookie. |
+| Desktop (WPF, WinUI 3, Windows Forms, MAUI, Blazor Hybrid) | The system browser with PKCE, as a native app | The OS secure store. A cached sign-in works offline. |
+| Console ETL | A service account with client credentials | Its secret is in a vault, or a managed identity replaces it. |
+
+Because no token reaches the browser, a script injected into the page can't steal one. The BFF
+refreshes the tokens, and it forwards calls to the Web Service with the bearer token, so gRPC works
+for browser clients without gRPC-Web (see
+[Browser-run UIs go through a BFF](overview.md#browser-run-uis-go-through-a-bff)).
+
+The shared interfaces are `IAuthenticationClient` (sign in and out), `IAccessTokenProvider` (gives the
+remote proxies' `BearerTokenHandler` the access token, refreshing on a 401) and `ICurrentUser` (gives
+`AuthorizationProxy` the signed-in user). The Console ETL implements only `IAccessTokenProvider`. See
+[What is not an `IService`](legend.md#what-is-not-an-iservice).
