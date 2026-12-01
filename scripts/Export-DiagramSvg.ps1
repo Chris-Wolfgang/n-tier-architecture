@@ -74,7 +74,10 @@ try {
         $pageHeight = $pg.PageSheet.CellsU('PageHeight').ResultIU
 
         # Extent of the drawing, from every top-level shape (connectors by their end points).
+        # Ruler guides (type 5, visTypeGuide) are skipped: they never print or export, and a
+        # horizontal guide's box spans past the page edge.
         foreach ($s in $pg.Shapes) {
+            if ($s.Type -eq 5) { continue }
             if ($s.OneD) {
                 $xs.Add($s.CellsU('BeginX').ResultIU); $xs.Add($s.CellsU('EndX').ResultIU)
                 $ys.Add($s.CellsU('BeginY').ResultIU); $ys.Add($s.CellsU('EndY').ResultIU)
