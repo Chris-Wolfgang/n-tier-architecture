@@ -133,5 +133,7 @@ Task<int> SaveChangesAsync(CancellationToken ct = default);
 - **Offline writes on the desktop** add an outbox entry through `OutboxRepositoryProxy`, and the same
   `SaveChangesAsync` writes the data and the outbox entry in one transaction.
 
-How the diagram should draw `IUnitOfWork` (an interface box or a note) is open in
-[#5](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/5).
+The diagram draws `IUnitOfWork` as an orange UML `<<Interface>>` box below the repository interfaces,
+like every other contract, and with no RR / SR / WR marker, because it is not a repository
+([#5](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/5)). The rules above are not
+repeated on the diagram.
