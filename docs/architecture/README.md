@@ -21,13 +21,14 @@ Read them in this order the first time:
 5. [Error handling, errors on the wire, and validation](errors.md): `ServiceResult`, `ErrorCode`, and
    where validation runs.
 6. [Composition root and DI choices](composition-root.md): what each diamond registers, per host.
+7. [Remote proxies, resilience, and authentication](remote-proxies.md): mapping to the wire, retries
+   and idempotency keys, and how each client signs in.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
 - Search, paging, concurrency, and the unit of work
-- Remote proxies, resilience, and authentication
 - Caching, observability, secrets, horizontal scaling, and tenancy
 - Offline sync
 
