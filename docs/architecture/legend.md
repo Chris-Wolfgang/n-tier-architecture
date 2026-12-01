@@ -8,7 +8,7 @@ of the page.
 | Element | Meaning |
 |---|---|
 | Light-blue box with **S1** | Implements `IService`. Any blue can be swapped for another blue. |
-| Orange box with **RR / SR / WR** | Implements `IReadOnlyRepository` / `ISearchableRepository` / `IWriteOnlyRepository`. Swappable for any implementation with the same markers. Repository contracts (relational, document, `IUnitOfWork`) are also orange. |
+| Orange box with **RR / SR / WR** or **UoW** | Implements `IReadOnlyRepository` / `ISearchableRepository` / `IWriteOnlyRepository`, or `IUnitOfWork` (**UoW**). Swappable for any implementation with the same markers. Repository contracts (relational, document, `IUnitOfWork`) are also orange. |
 | White box, heavy border, ⚙ «worker» | Background worker: runs on its own trigger or schedule and does not implement `IService`, for example `SyncService : ISyncService`. No S1 marker. |
 | White box, thin border | Plain component: a supporting component that is neither a service nor a repository, for example the authentication interfaces `IAuthenticationClient`, `IAccessTokenProvider` and `ICurrentUser`. No S1 marker. |
 | Pale-blue region | Business Logic Layer |
