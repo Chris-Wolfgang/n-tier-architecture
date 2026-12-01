@@ -55,5 +55,6 @@ A caller resolving `IService` gets `AuthorizationProxy` â†’ `ValidationProxy` â†
 `ServiceCacheProxy` link is simply missing. `cacheEnabled` comes from configuration and is read here,
 once.
 
-This page replaces the snippet in the diagram's composition-root note, which
-[#6](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/6) removes from the diagram.
+The diagram's composition-root note keeps only the rules and points here. The registration snippet it
+used to carry moved to this page ([#6](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/6)):
+the diagram holds no code.
