@@ -62,8 +62,14 @@ Why not offset paging:
 Rules:
 
 - **Paging needs a sort.** The sort always ends with a unique tie-breaker, the ID, which the repository
-  appends, so the query is `WHERE (sortKey, id) > (@last…)` on an index and pages never overlap or skip
-  rows.
+  appends, so the query is `WHERE (sortKey, id) > (@last…)` on an index and the order is fully
+  deterministic.
+- **Consistent only while the data holds still.** Over unchanged data, pages never overlap or skip
+  rows. Each page is a fresh query, though, so concurrent writes still show through: a returned row
+  whose sort key moves past the cursor appears again, and an unread row that moves before it, or newly
+  matches the filter there, is missed. Unlike offset paging, inserts and deletes elsewhere don't shift
+  the pages. A traversal that must be exact, such as an export, either reads from a database snapshot
+  or sorts by a key that never changes (the ID, or a "changes since" token like offline sync).
 - **The cursor is opaque:** base64, signed, and tied to the filter and sort. Reusing it with a
   different filter or sort is a `Validation` error.
 - **The server caps the page size,** for example at 100.
