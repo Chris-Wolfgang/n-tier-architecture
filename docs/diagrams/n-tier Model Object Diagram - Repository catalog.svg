@@ -398,7 +398,7 @@
 			<path d="M6.97 1224 L6.97 1243.87 L7.43 1243.87 L7.43 1259.76" class="st6"/>
 			<rect v:rectContext="textBkgnd" x="-15.0179" y="1242.97" width="44.9008" height="8.40015" class="st8"/>
 			<text x="-15.02" y="1249.27" class="st9" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
-		<g id="group55-60" transform="translate(123.75,-425.417)" v:mID="55" v:groupContext="group">
+		<g id="group55-60" transform="translate(123.75,-434.538)" v:mID="55" v:groupContext="group">
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -489,7 +489,7 @@
 				<v:textRect cx="272.25" cy="1148.44" width="544.5" height="22.1036"/>
 				<text x="4" y="1148.59" class="st11" v:langID="1033"><v:paragraph/><v:tabList/>IReadOnlyDocumentRepository&#60;T, TId&#62; where T : class</text>			</g>
 		</g>
-		<g id="group60-70" transform="translate(123.75,-315.598)" v:mID="60" v:groupContext="group">
+		<g id="group60-70" transform="translate(123.75,-320.4)" v:mID="60" v:groupContext="group">
 			<v:userDefs>
 				<v:ud v:nameU="msvStructureType" v:prompt="" v:val="VT4(List)"/>
 				<v:ud v:nameU="msvSDContainerResize" v:prompt="" v:val="VT0(2):26"/>
@@ -2139,7 +2139,7 @@
 			<rect x="0" y="1206" width="134.25" height="18" class="st32"/>
 			<rect x="0" y="1206" width="134.25" height="18" class="st33"/>
 		</g>
-		<g id="shape70-811" v:mID="70" v:groupContext="shape" transform="translate(126,-427.667)">
+		<g id="shape70-811" v:mID="70" v:groupContext="shape" transform="translate(126,-436.788)">
 			<title>Member.4263</title>
 			<desc>Task&#60;T?&#62; GetByIdAsync(TId id, CancellationToken ct = default)...</desc>
 			<v:userDefs>
@@ -2172,7 +2172,7 @@
 						class="st16" v:isBullet="true">·</tspan> <tspan class="st35">Task&#60;T?&#62; GetByIdAsync(TId id, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st16" v:isBullet="true">·</tspan> <tspan class="st35">IAsyncEnumerable&#60;T&#62; GetManyAsync(IReadOnlyCollection&#60;TId&#62; ids, CancellationToken ct = default)<v:newlineChar/><v:paragraph/></tspan><tspan
 						x="9" dy="1.204em" class="st35">(defined in Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
-		<g id="shape71-820" v:mID="71" v:groupContext="shape" transform="translate(126,-317.848)">
+		<g id="shape71-820" v:mID="71" v:groupContext="shape" transform="translate(126,-322.65)">
 			<title>Member.4269</title>
 			<desc>Task&#60;string&#62; SaveAsync(T aggregate, string? etag = null, Canc...</desc>
 			<v:userDefs>
