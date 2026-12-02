@@ -3,8 +3,13 @@
 [Back to the index](README.md)
 
 These rules apply to the relational repositories (EF and Dapper). Document repositories (Cosmos DB,
-MongoDB, CouchDB) implement no search, save whole aggregates and use ETags instead; the diagram's
-Document repositories panel summarizes them.
+MongoDB, CouchDB) implement no search, save whole aggregates and use ETags instead; the Document
+repositories panel on page 2 of the diagram (the repository catalog) summarizes them.
+
+On page 2, the Relational repositories panel shows the one choice EF and Dapper share: an in-process
+database (SQLite, opened by the app itself) or a database server reached over the network (SQL Server,
+PostgreSQL, MySQL, MariaDB). Server icons mark the databases reached over the network; the SQLite
+cylinder is a file the app opens in its own process.
 
 ## Search
 
