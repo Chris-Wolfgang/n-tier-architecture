@@ -2,7 +2,11 @@
 
 This folder explains the n-tier reference diagram,
 [`docs/diagrams/n-tier Model Object Diagram.vsdx`](../diagrams/n-tier%20Model%20Object%20Diagram.vsdx)
-([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram.svg)). The diagram shows *what* the parts
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram.svg)). Page 2 of the file holds the repository
+catalog ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Repository%20catalog.svg)): which
+repository implementations exist and which databases each one talks to. On page 1, each
+`<Aggregate>Repository` points to it with an off-page reference; clicking the reference jumps to page 2
+only inside Visio, not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
 stay visual.
 
