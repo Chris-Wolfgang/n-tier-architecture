@@ -50,4 +50,5 @@ Two components that earlier versions of the diagram drew in blue are not `IServi
   `FakeCurrentUser` and `FakeAccessTokenProvider` in their place. `AuthorizationProxy` stays blue as
   the first link of the `IService` chain.
 
-The offline sync and authentication pages (still to be written) cover these in detail.
+[Offline sync](offline-sync.md) covers `SyncService` and the outbox in detail, and
+[Remote proxies, resilience, and authentication](remote-proxies.md) covers signing in.
