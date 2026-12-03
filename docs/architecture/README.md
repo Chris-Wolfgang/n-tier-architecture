@@ -29,13 +29,14 @@ Read them in this order the first time:
    and idempotency keys, and how each client signs in.
 8. [Keys, search, paging, concurrency, soft delete, and database rights](data-access.md): the rules
    for the relational repositories and the databases behind them.
+9. [Offline sync](offline-sync.md): the outbox, push and pull, conflicts, audit history, and app
+   updates for the desktop client.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
 - Caching, observability, secrets, horizontal scaling, and tenancy
-- Offline sync
 
 ## When the doc and the diagram disagree
 
