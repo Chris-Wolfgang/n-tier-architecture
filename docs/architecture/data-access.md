@@ -1,4 +1,4 @@
-# Search, paging, concurrency, and the unit of work
+# Keys, search, paging, concurrency, soft delete, and database rights
 
 [Back to the index](README.md)
 
@@ -10,6 +10,46 @@ On page 2, the Relational repositories panel shows the one choice EF and Dapper 
 database (SQLite, opened by the app itself) or a database server reached over the network (SQL Server,
 PostgreSQL, MySQL, MariaDB). Server icons mark the databases reached over the network; the SQLite
 cylinder is a file the app opens in its own process.
+
+## Keys
+
+The repository contracts are generic over the key (`IReadOnlyRepository<T, TId>`), so the design
+doesn't force one key type. The default is a GUID:
+
+- **Every aggregate and its children use `TId = Guid`,** time-ordered (version 7), made by an
+  `IIdGenerator` registered per provider in the composition root. The client or service creates the
+  ID before saving, so a record created offline already has its final key: nothing is renumbered
+  after a sync, and the same ID is used on the client, on the wire and on the server. One set of DTOs
+  serves both sides.
+- **Static reference or lookup data** that clients only read may keep a small `int` or a natural code
+  (for example `CountryCode = "US"`). An implementer can still choose another `TId`.
+- **Why a default rather than "GUIDs only where needed":** one rule everywhere; moving an aggregate from
+  `int` to `Guid` later means rewriting every foreign key, URL and stored reference; and a GUID can't
+  be enumerated (owner checks still do the real protection).
+- **Readable numbers are separate from the key.** Users and support calls see a number the server
+  assigns, such as an `OrderNumber` from a database sequence when an order is submitted. It is a
+  unique column, `NULL` while the order is a draft, and never the key.
+
+**The storage cost.** A GUID is 16 bytes and an `int` 4, so each key value costs 12 bytes more: about
+12 MB per million rows in the table's own key, and another 12 MB in every index that holds it (each
+foreign-key column and its index in child tables, and on SQL Server every non-clustered index, since
+each one carries the clustering key).
+
+**Generating the GUID.** Version 7 starts with a 48-bit millisecond timestamp, so new keys sort after
+old ones and are added at the end of an index instead of at random points:
+
+- **SQL Server** compares `uniqueidentifier` values starting with the last 6 bytes, so a standard
+  version 7 GUID still fragments a clustered index there. Its `IIdGenerator` puts the timestamp in the
+  bytes SQL Server compares first. Strictly, that value is a version 8 (custom) GUID.
+- **PostgreSQL, MySQL, MariaDB and SQLite** compare from the first byte, so a standard version 7
+  works, as long as the bytes are stored in the right order. .NET's `Guid.ToByteArray()` writes the
+  first three groups little-endian; where a GUID is stored as raw bytes (`BINARY(16)`, a SQLite blob),
+  write it big-endian (`ToByteArray(bigEndian: true)`) or set the provider's matching GUID format.
+  PostgreSQL's `uuid` type, SQLite's default text storage in EF, and MySQL's `char(36)` already sort
+  correctly.
+- **A version 7 GUID shows when it was created** (to the millisecond). That is harmless for orders;
+  where an ID must not reveal its creation time, such as a public share link, use a random version 4
+  GUID for that value.
 
 ## Search
 
@@ -142,3 +182,108 @@ The diagram draws `IUnitOfWork` as an orange UML `<<Interface>>` box below the r
 like every other contract, and with no RR / SR / WR marker, because it is not a repository
 ([#5](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/5)). The rules above are not
 repeated on the diagram.
+
+## Soft delete
+
+Relational aggregates are deleted **softly**: an `IsDeleted` flag. A delete sets it and bumps the
+version, so offline sync sees it as an ordinary change (see [Offline sync](offline-sync.md)), and a
+restore clears it the same way. Deleted rows stay forever in this version of the design: there is no
+purge job and no retention setting. Purging, retention and privacy erasure are left for a later
+document.
+
+**Reads never return deleted rows,** with two exceptions: offline sync and the deleted-items contract
+below.
+
+- **EF:** each soft-deletable aggregate root gets `HasQueryFilter(x => !x.IsDeleted)`. Only sync and
+  `IDeletedItemsRepository` call `IgnoreQueryFilters()`. If an aggregate also has an owner or tenant
+  filter, `IgnoreQueryFilters()` would drop that too, and sync must never lose the owner check: use EF
+  Core 10 named query filters to switch off only the soft-delete filter, if they behave as documented;
+  otherwise sync applies the owner condition again by hand.
+- **Dapper** has no global filter, so every query adds `IsDeleted = 0` itself. The `SearchFilter`
+  translator adds it automatically.
+- **One shared contract test suite proves it** for every implementation (EF, Dapper, Fake), in the same
+  style as the owner A / owner B isolation tests. It seeds deleted and not-deleted rows across owners,
+  then checks that every read member (`GetByIdAsync`, `GetAllAsync`, `GetManyAsync`, `SearchAsync`,
+  `CountAsync` and each named query) returns **exactly** the expected rows: no deleted rows, no other
+  owner's rows, nothing missing.
+
+**Unique keys cover only rows that aren't deleted,** so a deleted customer's email can be used again.
+SQL Server uses a filtered unique index and PostgreSQL a partial one (`WHERE IsDeleted = 0` /
+`false`). MySQL and MariaDB have neither, so they get a generated column (for example
+`ActiveEmail = CASE WHEN IsDeleted = 0 THEN Email END`) with the unique index on it: a deleted row's
+value becomes `NULL`, and a unique index accepts any number of `NULL`s. This lives in each provider's
+migrations, not in the repositories. Restoring a row whose unique value has since been taken is a
+`Validation` error.
+
+**Indexes:** ordinary queries use indexes limited to rows that aren't deleted where the database allows
+it (as for unique keys), or include `IsDeleted`.
+
+**Restoring is a separate contract.** `IDeletedItemsRepository<T, TId>`, in `Abstractions`:
+
+```csharp
+Task<Page<T>> GetDeletedAsync(string? cursor, int count, CancellationToken ct = default);
+Task RestoreAsync(IReadOnlyCollection<TId> ids, CancellationToken ct = default);
+```
+
+- It is the only contract that returns deleted rows. A repository that shouldn't support restoring
+  simply doesn't implement it; RR / SR / WR are unchanged.
+- Callers go through `IService` (for example `RestoreOrdersAsync`), so `AuthorizationProxy` decides who
+  may restore and `ValidationProxy` reports a unique value that has been taken. Relational restores
+  commit through `IUnitOfWork.SaveChangesAsync`; document repositories implement it too.
+- The diagram will mark it with a **DR** marker, styled like RR / SR / WR, with a legend row. That
+  redraw is tracked on [#22](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/22).
+
+**Deletes cascade only inside an aggregate.** An order and its lines go together: a line is never read
+without its order, so child tables need no `IsDeleted`, and removing one line is an update of the
+order. Nothing cascades across aggregates. A database cascade bypasses the application, so sync would
+never see the rows it removed, the history would be lost, and one mistaken delete could remove a great
+deal.
+
+- **Deleting a customer soft-deletes only the customer.** Their orders stay: they are records of what
+  happened and keep a snapshot of the customer (name and address at the time) for display.
+  `CustomerId` still points at a real row, so foreign keys stay valid and a restore reconnects
+  everything.
+- **Open orders block the delete** (`Validation`: "customer has N open orders"); closed orders don't.
+- Screens show "Customer (deleted)". A user allowed to restore can open it through
+  `IDeletedItemsRepository`; ordinary reads of a deleted customer return `NotFound`.
+- **"Delete a customer and all their orders"** exists only as an explicit use case in the service. It
+  soft-deletes each order, then the customer, in one unit of work, and stamps a delete batch ID so a
+  matching restore brings back exactly those orders.
+
+## Foreign keys
+
+Server databases keep foreign keys, and the application checks the same rules first. They do different
+jobs:
+
+- **The application's checks** return a clear `Validation` error ("customer not found") before anything
+  is written.
+- **Foreign keys are the backstop.** "Check the customer exists, then insert the order" is two steps,
+  and a concurrent delete can happen between them; a foreign key is checked inside the insert. Other
+  writers (the Console ETL, a manual fix, a reporting tool with write access, a bug in a new service)
+  never run the application's checks. The cost is one index lookup per insert, on an index usually
+  wanted anyway.
+- **Soft delete is application logic only.** `IsDeleted = 1` is an update, so a foreign key can't stop a
+  customer with open orders being deleted; that rule lives in the service. Foreign keys stop hard
+  deletes and IDs that point nowhere.
+- **Document stores** have no foreign keys; the application is the only check there.
+- **The offline client** leaves out foreign keys *between* aggregates in its local database, because
+  pulled pages can deliver an order before its customer. Foreign keys inside an aggregate stay (see
+  [Offline sync](offline-sync.md)).
+
+## Schema changes and database rights
+
+- **At run time, a server app's database login can only read and write data** (`SELECT`, `INSERT`,
+  `UPDATE`, `DELETE`). A web or service host never calls `Migrate()`, `EnsureCreated()` or any other
+  schema-changing method at startup.
+- **Schema changes are a deployment step,** run by the pipeline with a separate login that has the
+  rights to change the schema, before the new version of the app starts: EF migration bundles or
+  idempotent SQL scripts for the app's tables, and the audit library's own tool or scripts for audit
+  tables.
+- **If the schema doesn't match what the app expects,** the deployment has failed and a person
+  resolves it. The app doesn't try to fix it.
+- **The offline client is the exception.** It owns its local SQLite file, so it creates and migrates it
+  at startup; there is no shared server or database administrator. [Offline sync](offline-sync.md)
+  describes how an app update migrates queued changes safely.
+- **The client and server keep separate migrations** even though they share the domain model and
+  entity configuration: EF migrations are per provider, and the client's database has tables the
+  server doesn't (the outbox and sync state).
