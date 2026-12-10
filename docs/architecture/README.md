@@ -35,7 +35,7 @@ Read them in this order the first time:
 8. [Keys, search, paging, concurrency, soft delete, and database rights](data-access.md): the rules
    for the relational repositories and the databases behind them.
 9. [Offline sync](offline-sync.md): the outbox, push and pull, conflicts, audit history, and app
-   updates for the desktop client.
+   updates for the desktop and mobile client.
 10. [C4 views](c4.md): the C4 pages (system context and containers so far), each with its Mermaid version.
 
 Sections still to be written (decided, recorded on

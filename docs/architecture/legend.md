@@ -17,7 +17,7 @@ of the page.
 | Dashed, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
 | Pale-orange panel | Repository catalog, on page 2: the Relational and Document repository panels. |
 | Off-page reference (pentagon pointing down) | The flow continues on another page, and the label names what is on the other side: each `<Aggregate>Repository` points to the Repository catalog on page 2, and page 2's "<Aggregate>Repository (page 1)" references lead into the relational and document repositories. `SyncService` points to Offline sync on page 3, and page 3's "Overview (page 1)" leads back. Clicking one jumps to the other page in Visio only. |
-| Lilac group with technology icons | UI technology options for the desktop client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
+| Lilac group with technology icons | UI technology options for the desktop and mobile client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
 | Yellow box | Note. Yellow is used for nothing else. |
 | Dashed line, hollow triangle | Implements (UML realization), pointing at the interface |
@@ -41,7 +41,7 @@ Two components that earlier versions of the diagram drew in blue are not `IServi
   background worker with its own `ISyncService`. Recording offline changes is done by
   `OutboxRepositoryProxy`, an orange WR decorator on the client's local repository.
 - **`AuthenticationProxy`** is split into three plain components in `Abstractions`, shared by the
-  desktop client and the Web UI:
+  desktop and mobile client and the Web UI:
   - `IAuthenticationClient` signs the user in and out;
   - `IAccessTokenProvider` gives the remote proxies' `BearerTokenHandler` the access token;
   - `ICurrentUser` gives `AuthorizationProxy` the signed-in user.

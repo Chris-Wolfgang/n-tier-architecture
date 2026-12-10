@@ -3,7 +3,7 @@
 [Back to the index](README.md)
 
 `GrpcRemoteProxy` and `WebApiRemoteProxy` implement `IService` by calling the Web Service across the
-wire. The desktop client (when it is online-only), the Web UI and the Console ETL use them. A caller
+wire. The desktop and mobile client (when it is online-only), the Web UI and the Console ETL use them. A caller
 can't tell them from the in-process chain (see the swap rule in the [Overview](overview.md)).
 
 ## Contracts and mapping
@@ -58,7 +58,7 @@ proxy has **exactly one retry owner**, because two retry layers multiply the att
     cancellation on (`EnableCallContextPropagation()`), so the budget shrinks along the chain
     instead of restarting.
 - **A failure that retries can't fix**, such as a timeout or an open circuit, comes back to the caller
-  as a `ServiceResult` failure, not an exception. On the desktop, an open circuit also tells the
+  as a `ServiceResult` failure, not an exception. On desktop and mobile, an open circuit also tells the
   client to switch to offline mode. Which layer maps it to `ErrorCode.Unavailable` is still open (see
   [Not decided yet](errors.md#not-decided-yet)).
 
@@ -79,7 +79,7 @@ Service host validates it before `AuthorizationProxy` runs. How each client gets
 |---|---|---|
 | Browser-run UIs (Blazor WebAssembly, React) | Through the Web UI host's BFF, which is an OIDC confidential client | On the server, in the BFF. The browser gets an HttpOnly, SameSite cookie, and state-changing calls carry an anti-forgery header. |
 | Server-rendered UIs (MVC, Razor, Blazor Server) | OIDC confidential client | On the server. The browser gets a cookie. |
-| Desktop (WPF, WinUI 3, Windows Forms, MAUI, Blazor Hybrid) | The system browser with PKCE, as a native app | The OS secure store. A cached sign-in works offline. |
+| Desktop and mobile (WPF, WinUI 3, Windows Forms, MAUI, Blazor Hybrid) | The system browser with PKCE, as a native app | The OS secure store. A cached sign-in works offline. |
 | Console ETL | A service account with client credentials | Its secret is in a vault, or a managed identity replaces it. |
 
 Because no token reaches the browser, a script injected into the page can't steal one. The BFF

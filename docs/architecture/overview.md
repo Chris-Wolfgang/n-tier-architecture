@@ -8,7 +8,7 @@ The diagram has four containers. Each one is a separate deliverable, built and d
 
 | Container | What it is | Has its own BLL and DAL? |
 |---|---|---|
-| Client Application | Desktop app: WPF, WinUI 3, Windows Forms, BlazorWebView, MAUI or Blazor Hybrid | Yes, so it can work offline against SQLite |
+| Client Application | Desktop and mobile app: WPF, WinUI 3, Windows Forms, BlazorWebView, MAUI or Blazor Hybrid | Yes, so it can work offline against SQLite |
 | Web UI | Server-rendered: MVC, Razor or Blazor Server. Browser-run: Blazor WebAssembly or React, through the Web UI's BFF host | No. It calls the Web Service. |
 | Web Service | The backend: Minimal API, Controller API or gRPC host | Yes. This is the only tier that touches the server databases. |
 | Console ETL | Batch loads | No. It always calls the Web Service, so the server's business rules and authorization apply to every load. |
@@ -41,7 +41,7 @@ that implements it:
 - `AuthorizationProxy`, `ValidationProxy` and `ServiceCacheProxy`: decorators around `Service`, in
   that order from the outside in. `ValidationProxy` runs the FluentValidation validators for the
   request and short-circuits with a `ServiceResult` Validation error and its field errors. The desktop
-  client's local chain has no cache between them, so there it is `AuthorizationProxy` →
+  and mobile client's local chain has no cache between them, so there it is `AuthorizationProxy` →
   `ValidationProxy` → `Service`;
 - `GrpcRemoteProxy` and `WebApiRemoteProxy`: call the Web Service across the wire. Their resilience
   (timeout, retry, circuit breaker) is configured in the HttpClient pipeline, not added as another
