@@ -7,8 +7,11 @@ over an encrypted SQLite file (see [Overview](overview.md)), records every offli
 and syncs with the Web Service when it is back online: **push the outbox, then pull the changes**.
 
 On page 1 of the diagram this is `SyncService`, `OutboxRepositoryProxy` and the green dashed line. The
-detail will be drawn on a new **page 3, "Offline sync"**, reached from page 1 by an off-page reference;
-that redraw is tracked on [#22](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/22).
+detail is on **page 3, "Offline sync"**
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%20sync.svg)), reached from
+page 1 by the "Offline sync (page 3)" off-page reference beside `SyncService`. Page 3 draws the sync
+cycle below as one numbered loop: the push across the top (steps 1–5), a rejection coming back (6–7),
+and the pull across the bottom (8–9), with a key to the steps.
 
 ## The parts
 

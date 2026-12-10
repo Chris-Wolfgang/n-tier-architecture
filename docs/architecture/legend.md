@@ -16,7 +16,7 @@ of the page.
 | Container with a header | One deliverable, each with its own fill: Client Application (light grey), Web Service (pale teal), Web UI (pale green), Console ETL (lilac-blue). |
 | Dashed, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
 | Pale-orange panel | Repository catalog, on page 2: the Relational and Document repository panels. |
-| Off-page reference (pentagon pointing down) | The flow continues on another page, and the label names what is on the other side: each `<Aggregate>Repository` points to the Repository catalog on page 2, and page 2's "<Aggregate>Repository (page 1)" references lead into the relational and document repositories. Clicking one jumps to the other page in Visio only. |
+| Off-page reference (pentagon pointing down) | The flow continues on another page, and the label names what is on the other side: each `<Aggregate>Repository` points to the Repository catalog on page 2, and page 2's "<Aggregate>Repository (page 1)" references lead into the relational and document repositories. `SyncService` points to Offline sync on page 3, and page 3's "Overview (page 1)" leads back. Clicking one jumps to the other page in Visio only. |
 | Lilac group with technology icons | UI technology options for the desktop client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
 | Yellow box | Note. Yellow is used for nothing else. |
@@ -24,6 +24,7 @@ of the page.
 | Solid black arrow | Calls or depends on, in process |
 | Blue line labelled `«HTTPS / REST»`, `«gRPC»`, `«HTTPS / JSON»` or `«TCP / DB protocol»` | Call across the wire (`«HTTPS / JSON»`: a browser-run UI calling the BFF; `«TCP / DB protocol»`: a repository calling its database server). On page 2 the document stores are labelled with their own protocol (`«HTTPS»`, `«TCP»`, `«HTTPS / REST»`). |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
+| Black numbered circle | A step in a numbered flow, on page 3; the key on the page explains each step |
 | Diamond | DI registration, decided once at startup, never per call |
 | Key icon | Holds secrets. The Web Service host, the Web UI host (BFF) and the Console ETL hold app secrets in config or a vault. The Client Application holds no app secrets (it signs in with PKCE), but keeps the user's tokens and the local database key in the OS secure store. |
 | Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) never see a token. The BFF host signs in as an OIDC confidential client, keeps the tokens server-side and gives the browser an HttpOnly, SameSite cookie. |
