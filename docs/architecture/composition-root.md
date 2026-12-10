@@ -55,6 +55,11 @@ A caller resolving `IService` gets `AuthorizationProxy` â†’ `ValidationProxy` â†
 `ServiceCacheProxy` link is simply missing. `cacheEnabled` comes from configuration and is read here,
 once.
 
+On the Web Service, `ServiceCacheProxy` and `RepositoryCacheProxy` can use a distributed cache such as
+Redis, so every instance of a scaled-out host sees the same entries. Redis is optional: a single
+instance can keep its cache in memory. The [Containers view](c4.md#level-2-containers) draws it
+dashed for that reason.
+
 The diagram's composition-root note keeps only the rules and points here. The registration snippet it
 used to carry moved to this page ([#6](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/6)):
 the diagram holds no code.
