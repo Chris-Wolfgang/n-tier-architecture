@@ -13,6 +13,7 @@ has its own legend, and is written for a named reader.
 |---|---|---|
 | Poster (page 1) | Mixed overview, with regions titled by view | Everyone, at a glance |
 | Repository catalog (page 2) | UML classes and interfaces, with one startup-choice diamond | Developers: the repository implementations and the databases each one talks to |
+| Offline sync (page 3) | A numbered flow across the client and Web Service, with a key to the steps | Developers: how a local save is pushed, how conflicts come back, and how pulled pages are applied |
 | System context (C4 level 1) | C4 | Stakeholders and new readers |
 | Containers (C4 level 2) | C4, with protocol-labelled lines | Architects and operations: deliverables, data stores, Redis, the identity provider, one stamp per customer |
 | Components (C4 level 3) | C4 | Developers: the `IService` chain and the DAL, drawn once |

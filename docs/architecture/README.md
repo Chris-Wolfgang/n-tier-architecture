@@ -5,8 +5,10 @@ This folder explains the n-tier reference diagram,
 ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram.svg)). Page 2 of the file holds the repository
 catalog ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Repository%20catalog.svg)): which
 repository implementations exist and which databases each one talks to. On page 1, each
-`<Aggregate>Repository` points to it with an off-page reference; clicking the reference jumps to page 2
-only inside Visio, not in the SVGs. The diagram shows *what* the parts
+`<Aggregate>Repository` points to it with an off-page reference. Page 3 draws offline sync as a numbered
+loop ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%20sync.svg)), reached
+from `SyncService` on page 1. Clicking an off-page reference jumps to the other page only inside Visio,
+not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
 stay visual.
 
