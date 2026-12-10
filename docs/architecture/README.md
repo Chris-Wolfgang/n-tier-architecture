@@ -7,7 +7,9 @@ catalog ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Reposi
 repository implementations exist and which databases each one talks to. On page 1, each
 `<Aggregate>Repository` points to it with an off-page reference. Page 3 draws offline sync as a numbered
 loop ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%20sync.svg)), reached
-from `SyncService` on page 1. Clicking an off-page reference jumps to the other page only inside Visio,
+from `SyncService` on page 1. Page 4 is the C4 system context
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20System%20context.svg)); the C4 pages
+are introduced in [C4 views](c4.md). Clicking an off-page reference jumps to the other page only inside Visio,
 not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
 stay visual.
@@ -33,6 +35,7 @@ Read them in this order the first time:
    for the relational repositories and the databases behind them.
 9. [Offline sync](offline-sync.md): the outbox, push and pull, conflicts, audit history, and app
    updates for the desktop client.
+10. [C4 views](c4.md): the C4 pages (system context so far), each with its Mermaid version.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and

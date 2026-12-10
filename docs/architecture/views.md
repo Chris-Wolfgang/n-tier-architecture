@@ -14,7 +14,7 @@ has its own legend, and is written for a named reader.
 | Poster (page 1) | Mixed overview, with regions titled by view | Everyone, at a glance |
 | Repository catalog (page 2) | UML classes and interfaces, with one startup-choice diamond | Developers: the repository implementations and the databases each one talks to |
 | Offline sync (page 3) | A numbered flow across the client and Web Service, with a key to the steps | Developers: how a local save is pushed, how conflicts come back, and how pulled pages are applied |
-| System context (C4 level 1) | C4 | Stakeholders and new readers |
+| System context (page 4, C4 level 1) | C4 ([C4 views](c4.md#level-1-system-context)) | Stakeholders and new readers |
 | Containers (C4 level 2) | C4, with protocol-labelled lines | Architects and operations: deliverables, data stores, Redis, the identity provider, one stamp per customer |
 | Components (C4 level 3) | C4 | Developers: the `IService` chain and the DAL, drawn once |
 | Code (C4 level 4) | UML class | Developers: interfaces, `ServiceResult<T>`, `Page<T>`, realization lines |
@@ -26,13 +26,18 @@ Rules:
 - **One notation per view.** Flowchart diamonds appear only in a flowchart, never in a structural view.
 - **Each view says what it is and links to the others.** These pages introduce each view in a sentence
   before showing it.
+- **The C4 pages use the standard C4 colours** (people dark blue, the system in focus blue, external
+  systems grey). The other pages use the repository's own legend (see [Legend](legend.md)). Whether
+  pages 1 to 3 change colour so the two don't clash is
+  [#93](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/93).
 
 ## Diagram sources
 
 - **Visio is the source of truth for now**, for the poster and for the C4 pages. The SVGs are exported
   with `scripts/Export-DiagramSvg.ps1`.
 - **Every view also gets a Mermaid version**, written inline in these pages so it renders on GitHub
-  with no tooling:
+  with no tooling. The C4 views live in [C4 views](c4.md), one section per level, each next to the
+  Visio page's SVG:
   - C4 context, containers and components: Mermaid C4;
   - code: `classDiagram`;
   - sequences: `sequenceDiagram`;
