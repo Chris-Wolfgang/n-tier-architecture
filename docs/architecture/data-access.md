@@ -230,8 +230,9 @@ Task RestoreAsync(IReadOnlyCollection<TId> ids, CancellationToken ct = default);
 - Callers go through `IService` (for example `RestoreOrdersAsync`), so `AuthorizationProxy` decides who
   may restore and `ValidationProxy` reports a unique value that has been taken. Relational restores
   commit through `IUnitOfWork.SaveChangesAsync`; document repositories implement it too.
-- The diagram will mark it with a **DR** marker, styled like RR / SR / WR, with a legend row. That
-  redraw is tracked on [#22](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/22).
+- The diagram marks it with a **DR** marker, styled like RR / SR / WR: the Web Service's
+  `<Aggregate>Repository` and `FakeRepository` carry it, and `IDeletedItemsRepository` sits with the
+  other contracts on page 1. The client's local repository doesn't: restoring goes through the server.
 
 **Deletes cascade only inside an aggregate.** An order and its lines go together: a line is never read
 without its order, so child tables need no `IsDeleted`, and removing one line is an update of the
