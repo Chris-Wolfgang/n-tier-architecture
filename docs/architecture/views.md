@@ -16,7 +16,7 @@ has its own legend, and is written for a named reader.
 | Offline sync (page 3) | A numbered flow across the client and Web Service, with a key to the steps | Developers: how a local save is pushed, how conflicts come back, and how pulled pages are applied |
 | System context (page 4, C4 level 1) | C4 ([C4 views](c4.md#level-1-system-context)) | Stakeholders and new readers |
 | Containers (page 5, C4 level 2) | C4, with protocol-labelled lines ([C4 views](c4.md#level-2-containers)) | Architects and operations: deliverables, data stores, Redis, the identity provider, one stamp per customer |
-| Components (C4 level 3) | C4 | Developers: the `IService` chain and the DAL, drawn once |
+| Components (page 6, C4 level 3) | C4 ([C4 views](c4.md#level-3-web-service-components)) | Developers: the `IService` chain and the DAL, drawn once |
 | Code (C4 level 4) | UML class | Developers: interfaces, `ServiceResult<T>`, `Page<T>`, realization lines |
 | Composition root | Table or option boxes, no diamonds | Developers: the DI choices made once at startup |
 | Sequences | UML sequence, in these pages | Offline sync, sign-in and token refresh, a request across the wire that fails |
