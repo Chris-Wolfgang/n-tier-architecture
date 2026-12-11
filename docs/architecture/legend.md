@@ -25,7 +25,7 @@ of the page.
 | Blue line labelled `«HTTPS / REST»`, `«gRPC»`, `«HTTPS / JSON»` or `«TCP / DB protocol»` | Call across the wire (`«HTTPS / JSON»`: a browser-run UI calling the BFF; `«TCP / DB protocol»`: a repository calling its database server). On page 2 the document stores are labelled with their own protocol (`«HTTPS»`, `«TCP»`, `«HTTPS / REST»`). |
 | Green dashed line | Offline sync: push the outbox, then pull changes |
 | Black numbered circle | A step in a numbered flow, on page 3; the key on the page explains each step |
-| Diamond | DI registration, decided once at startup, never per call |
+| Rounded white box labelled "DI choice" | DI registration, decided once at startup, never per call. In Visio it links to page 8 (Composition root) |
 | Key icon | Holds secrets. The Web Service host, the Web UI host (BFF) and the Console ETL hold app secrets in config or a vault. The Client Application holds no app secrets (it signs in with PKCE), but keeps the user's tokens and the local database key in the OS secure store. |
 | Crossed-out key | Holds no secrets: browser clients (Blazor WebAssembly, React) never see a token. The BFF host signs in as an OIDC confidential client, keeps the tokens server-side and gives the browser an HttpOnly, SameSite cookie. |
 

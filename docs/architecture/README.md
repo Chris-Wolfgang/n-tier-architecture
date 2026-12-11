@@ -10,8 +10,9 @@ loop ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%2
 from `SyncService` on page 1. Page 4 is the C4 system context
 ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20System%20context.svg)) and page 5 the C4
 containers ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Containers.svg)), page 6
-the Web Service's components ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Components.svg)), and page 7
-the code for the Order slice ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Code.svg)); the C4 pages
+the Web Service's components ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Components.svg)), page 7
+the code for the Order slice ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Code.svg)), and page 8
+the composition root ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Composition%20root.svg)); the C4 pages
 are introduced in [C4 views](c4.md). Clicking an off-page reference jumps to the other page only inside Visio,
 not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
@@ -31,7 +32,7 @@ Read them in this order the first time:
 4. [Views and diagram sources](views.md): the poster, the C4 views, and Visio vs Mermaid.
 5. [Error handling, errors on the wire, and validation](errors.md): `ServiceResult`, `ErrorCode`, and
    where validation runs.
-6. [Composition root and DI choices](composition-root.md): what each diamond registers, per host.
+6. [Composition root and DI choices](composition-root.md): what each DI choice box registers, per host.
 7. [Remote proxies, resilience, and authentication](remote-proxies.md): mapping to the wire, retries
    and idempotency keys, and how each client signs in.
 8. [Keys, search, paging, concurrency, soft delete, and database rights](data-access.md): the rules
