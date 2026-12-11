@@ -98,7 +98,7 @@
 			<v:textRect cx="93.6" cy="849.6" width="100.8" height="15.84"/>
 			<path d="M0 835.2 L0 849.6 L16.2 864 L32.4 849.6 L32.4 835.2 L0 835.2 Z" class="st4"/>
 			<text x="45.2" y="852.3" class="st3" v:langID="1033"><v:paragraph/><v:tabList/>Components (page 6)</text>		</g>
-		<g id="shape5-13" v:mID="5" v:groupContext="shape" transform="translate(244.8,-744.48)">
+		<g id="shape5-13" v:mID="5" v:groupContext="shape" transform="translate(144,-744.48)">
 			<title>L4.IService.Header</title>
 			<desc>«interface» IService</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -106,7 +106,7 @@
 			<rect x="0" y="834.48" width="518.4" height="29.52" class="st5"/>
 			<text x="240.66" y="846.84" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«interface»<v:newlineChar/><tspan
 						x="246.24" dy="1.2em" class="st7">IService</tspan></text>		</g>
-		<g id="shape6-17" v:mID="6" v:groupContext="shape" transform="translate(244.8,-681.48)">
+		<g id="shape6-17" v:mID="6" v:groupContext="shape" transform="translate(144,-681.48)">
 			<title>L4.IService.Members</title>
 			<desc>Task&#60;ServiceResult&#60;Order&#62;&#62; GetOrderAsync(OrderId id) Task&#60;Ser...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
@@ -289,25 +289,25 @@
 			<text x="3.6" y="834.12" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>- orders: IOrderRepository<v:newlineChar/><tspan
 						x="3.6" dy="1.2em" class="st10">-</tspan> unitOfWork: IUnitOfWork<v:newlineChar/><tspan x="3.6" dy="1.2em"
 						class="st10">SubmitOrderAsync: rules, orders.AddAsync, SaveChangesAsync</tspan></text>		</g>
-		<g id="shape29-118" v:mID="29" v:groupContext="shape" transform="translate(-486.773,-294.095) rotate(-41.8791)">
+		<g id="shape29-118" v:mID="29" v:groupContext="shape" transform="translate(-679.5,-43.6939) rotate(-62.9519)">
 			<title>Sheet.29</title>
-			<path d="M0 864 L239.87 864" class="st14"/>
+			<path d="M0 864 L177.34 864" class="st14"/>
 		</g>
-		<g id="shape30-124" v:mID="30" v:groupContext="shape" transform="translate(-440.486,-186.239) rotate(-51.7042)">
+		<g id="shape30-124" v:mID="30" v:groupContext="shape" transform="translate(-612.002,192.124) rotate(-79.5254)">
 			<title>Sheet.30</title>
-			<path d="M0 864 L202.57 864" class="st14"/>
+			<path d="M0 864 L159.69 864" class="st14"/>
 		</g>
-		<g id="shape31-129" v:mID="31" v:groupContext="shape" transform="translate(-356.228,-62.8264) rotate(-61.518)">
+		<g id="shape31-129" v:mID="31" v:groupContext="shape" transform="translate(-459.133,402.84) rotate(-93.5594)">
 			<title>Sheet.31</title>
-			<path d="M0 864 L179.82 864" class="st14"/>
+			<path d="M0 864 L157.19 864" class="st14"/>
 		</g>
-		<g id="shape32-134" v:mID="32" v:groupContext="shape" transform="translate(-261.754,137.862) rotate(-75.8415)">
+		<g id="shape32-134" v:mID="32" v:groupContext="shape" transform="translate(-238.861,636.425) rotate(-109.417)">
 			<title>Sheet.32</title>
-			<path d="M0 864 L162.09 864" class="st14"/>
+			<path d="M0 864 L166.92 864" class="st14"/>
 		</g>
-		<g id="shape33-139" v:mID="33" v:groupContext="shape" transform="translate(-30.1596,625.707) rotate(-108.665)">
+		<g id="shape33-139" v:mID="33" v:groupContext="shape" transform="translate(159.666,941.812) rotate(-133.306)">
 			<title>Sheet.33</title>
-			<path d="M0 864 L166.12 864" class="st14"/>
+			<path d="M0 864 L219.24 864" class="st14"/>
 		</g>
 		<g id="shape34-144" v:mID="34" v:groupContext="shape" transform="translate(734.4,-10.8)">
 			<title>Sheet.34</title>
