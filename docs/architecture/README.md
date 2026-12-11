@@ -9,7 +9,8 @@ repository implementations exist and which databases each one talks to. On page 
 loop ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%20sync.svg)), reached
 from `SyncService` on page 1. Page 4 is the C4 system context
 ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20System%20context.svg)) and page 5 the C4
-containers ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Containers.svg)); the C4 pages
+containers ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Containers.svg)), and page 6
+the Web Service's components ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Components.svg)); the C4 pages
 are introduced in [C4 views](c4.md). Clicking an off-page reference jumps to the other page only inside Visio,
 not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
