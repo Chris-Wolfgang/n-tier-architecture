@@ -13,7 +13,7 @@ flowchart BT
     DAL["Infrastructure.*<br/>EF, Dapper, Cosmos, Mongo, CouchDB"]
     Remote["RemoteProxies<br/>gRPC and Web API clients"]
     Contracts["Contracts<br/>DTOs and .proto files"]
-    Hosts["Hosts<br/>Web API, gRPC host, BFF, Desktop, ETL"]
+    Hosts["Hosts<br/>Web API, gRPC host, BFF, Desktop / mobile, ETL"]
 
     Abstractions --> Domain
     BLL --> Abstractions
@@ -44,7 +44,7 @@ references `RemoteProxies` but not the BLL or DAL.
    and the API hosts map between contracts and entities, and contracts are versioned on their own.
 5. **Hosts are the composition roots.** They are the only projects that reference everything they
    wire together.
-6. **The desktop host references everything**, because it has its own BLL and DAL for offline use.
+6. **The desktop and mobile host references everything**, because it has its own BLL and DAL for offline use.
 
 ## Why one library, not two
 
