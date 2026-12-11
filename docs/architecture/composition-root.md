@@ -31,6 +31,10 @@ without the flowchart.
 | Use fakes? (repositories) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
 | Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
 
+An aggregate with named queries registers its own thin subclasses, for example
+`OrderRepositoryCacheProxy` and `FakeOrderRepository`, which add the named queries of `IOrderRepository`
+to the generic `RepositoryCacheProxy` and `FakeRepository` (see [Level 4](c4.md#level-4-code-the-order-slice)).
+
 "Use fakes?" also registers `FakeAuthenticationClient`, `FakeCurrentUser` and
 `FakeAccessTokenProvider` in place of the real authentication components (see
 [What is not an `IService`](legend.md#what-is-not-an-iservice)).
