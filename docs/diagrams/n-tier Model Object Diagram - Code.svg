@@ -442,57 +442,57 @@
 						x="3.6" dy="1.2em" class="st10">EF Core (or Dapper)<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em"
 						class="st10">-</tspan> db: AppDbContext</text>		</g>
 		<g id="shape51-218" v:mID="51" v:groupContext="shape" transform="translate(324,-165.24)">
-			<title>L4.RepositoryCacheProxy&#60;Order, OrderId&#62;.Header</title>
-			<desc>RepositoryCacheProxy&#60;Order, OrderId&#62;</desc>
+			<title>L4.OrderRepositoryCacheProxy.Header</title>
+			<desc>OrderRepositoryCacheProxy</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="144" cy="854.82" width="288" height="18.36"/>
 			<rect x="0" y="845.64" width="288" height="18.36" class="st8"/>
-			<text x="78.1" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>RepositoryCacheProxy&#60;Order, OrderId&#62;</text>		</g>
-		<g id="shape52-221" v:mID="52" v:groupContext="shape" transform="translate(324,-113.4)">
-			<title>L4.RepositoryCacheProxy&#60;Order, OrderId&#62;.Members</title>
-			<desc>«implements» IReadOnlyRepository, ISearchableRepository, IWri...</desc>
+			<text x="96.94" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>OrderRepositoryCacheProxy</text>		</g>
+		<g id="shape52-221" v:mID="52" v:groupContext="shape" transform="translate(324,-103.32)">
+			<title>L4.OrderRepositoryCacheProxy.Members</title>
+			<desc>«extends» RepositoryCacheProxy&#60;Order, OrderId&#62; «implements» I...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
-			<v:textRect cx="144" cy="838.08" width="288" height="51.84"/>
-			<rect x="0" y="812.16" width="288" height="51.84" class="st8"/>
-			<text x="3.6" y="822.96" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«implements» IReadOnlyRepository, ISearchableRepository, IWriteOnlyRepository <tspan
-						x="3.6" dy="1.2em" class="st10">(each &#60;Order, OrderId&#62;)<v:newlineChar/></tspan><tspan x="3.6"
-						dy="1.2em" class="st10">-</tspan> inner: OrderRepository<v:newlineChar/><tspan x="3.6" dy="1.2em"
-						class="st10">-</tspan> cache (memory or Redis)</text>		</g>
-		<g id="shape53-227" v:mID="53" v:groupContext="shape" transform="translate(633.6,-165.24)">
-			<title>L4.FakeRepository&#60;Order, OrderId&#62;.Header</title>
-			<desc>FakeRepository&#60;Order, OrderId&#62;</desc>
+			<v:textRect cx="144" cy="833.04" width="288" height="61.92"/>
+			<rect x="0" y="802.08" width="288" height="61.92" class="st8"/>
+			<text x="3.6" y="812.88" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«extends» RepositoryCacheProxy&#60;Order, OrderId&#62;<v:newlineChar/><tspan
+						x="3.6" dy="1.2em" class="st10">«implements» IOrderRepository<v:newlineChar/></tspan><tspan x="3.6"
+						dy="1.2em" class="st10">-</tspan> inner: IOrderRepository<v:newlineChar/><tspan x="3.6" dy="1.2em"
+						class="st10">-</tspan> cache (memory or Redis)<v:newlineChar/><tspan x="3.6" dy="1.2em" class="st10">GetOrderHistoryAsync: passes through to inner</tspan></text>		</g>
+		<g id="shape53-228" v:mID="53" v:groupContext="shape" transform="translate(633.6,-165.24)">
+			<title>L4.FakeOrderRepository.Header</title>
+			<desc>FakeOrderRepository</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="144" cy="854.82" width="288" height="18.36"/>
 			<rect x="0" y="845.64" width="288" height="18.36" class="st8"/>
-			<text x="89.71" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>FakeRepository&#60;Order, OrderId&#62;</text>		</g>
-		<g id="shape54-230" v:mID="54" v:groupContext="shape" transform="translate(633.6,-124.56)">
-			<title>L4.FakeRepository&#60;Order, OrderId&#62;.Members</title>
-			<desc>«implements» IReadOnlyRepository, ISearchableRepository, IWri...</desc>
+			<text x="108.55" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>FakeOrderRepository</text>		</g>
+		<g id="shape54-231" v:mID="54" v:groupContext="shape" transform="translate(633.6,-123.48)">
+			<title>L4.FakeOrderRepository.Members</title>
+			<desc>«extends» FakeRepository&#60;Order, OrderId&#62; «implements» IOrderR...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
-			<v:textRect cx="144" cy="843.66" width="288" height="40.68"/>
-			<rect x="0" y="823.32" width="288" height="40.68" class="st8"/>
-			<text x="3.6" y="834.12" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«implements» IReadOnlyRepository, ISearchableRepository, IWriteOnlyRepository, <tspan
-						x="3.6" dy="1.2em" class="st10">IDeletedItemsRepository (each &#60;Order, OrderId&#62;)<v:newlineChar/></tspan><tspan
-						x="3.6" dy="1.2em" class="st10">(in</tspan>-memory orders)</text>		</g>
-		<g id="shape55-235" v:mID="55" v:groupContext="shape" transform="translate(979.2,-165.24)">
+			<v:textRect cx="144" cy="843.12" width="288" height="41.76"/>
+			<rect x="0" y="822.24" width="288" height="41.76" class="st8"/>
+			<text x="3.6" y="833.04" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«extends» FakeRepository&#60;Order, OrderId&#62;<v:newlineChar/><tspan
+						x="3.6" dy="1.2em" class="st10">«implements» IOrderRepository, IDeletedItemsRepository&#60;Order, OrderId&#62;<v:newlineChar/></tspan><tspan
+						x="3.6" dy="1.2em" class="st10">(in</tspan>-memory orders, with its own GetOrderHistoryAsync)</text>		</g>
+		<g id="shape55-236" v:mID="55" v:groupContext="shape" transform="translate(979.2,-165.24)">
 			<title>L4.AppDbContext.Header</title>
 			<desc>AppDbContext</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="108" cy="854.82" width="216" height="18.36"/>
 			<rect x="0" y="845.64" width="216" height="18.36" class="st8"/>
 			<text x="83.58" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>AppDbContext</text>		</g>
-		<g id="shape56-238" v:mID="56" v:groupContext="shape" transform="translate(979.2,-135.72)">
+		<g id="shape56-239" v:mID="56" v:groupContext="shape" transform="translate(979.2,-135.72)">
 			<title>L4.AppDbContext.Members</title>
 			<desc>EF DbContext; Orders table, query filter on IsDeleted</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="108" cy="849.24" width="216" height="29.52"/>
 			<rect x="0" y="834.48" width="216" height="29.52" class="st8"/>
 			<text x="3.6" y="845.28" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>EF DbContext; Orders table, query filter on IsDeleted</text>		</g>
-		<g id="shape57-241" v:mID="57" v:groupContext="shape" transform="translate(223.2,680.4) rotate(-90)">
+		<g id="shape57-242" v:mID="57" v:groupContext="shape" transform="translate(223.2,680.4) rotate(-90)">
 			<title>Sheet.57</title>
 			<path d="M0 864 L83.43 864" class="st14"/>
 		</g>
-		<g id="shape58-246" v:mID="58" v:groupContext="shape" transform="translate(28.8,-10.8)">
+		<g id="shape58-247" v:mID="58" v:groupContext="shape" transform="translate(28.8,-10.8)">
 			<title>Sheet.58</title>
 			<desc>Notation (UML) - - -|&#62; dashed line, hollow triangle: implemen...</desc>
 			<v:textBlock v:margins="rect(2,2,2,2)" v:verticalAlign="0"/>
@@ -503,6 +503,7 @@
 						class="st18"> </tspan><tspan class="st18">-</tspan><tspan class="st18">|&#62; dashed line, hollow triangle: implements (realizes) the interface<v:newlineChar/></tspan><tspan
 						x="2" dy="1.2em" class="st18">-</tspan><tspan class="st18"> </tspan><tspan class="st18">-</tspan><tspan
 						class="st18"> </tspan><tspan class="st18">-</tspan><tspan class="st18">&#62; dashed line, open arrow: uses / depends on<v:newlineChar/></tspan><tspan
-						x="2" dy="1.2em" class="st18">«implements» / «extends» inside a box: realizes / extends those interfaces (lines left off, because they would cross)</tspan></text>		</g>
+						x="2" dy="1.2em" class="st18">«implements» / «extends» inside a box: realizes those interfaces / extends that interface or base class (lines left off, beca</tspan><tspan
+						class="st18">use they would cross)</tspan></text>		</g>
 	</g>
 </svg>
