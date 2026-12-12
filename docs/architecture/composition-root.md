@@ -3,9 +3,10 @@
 [Back to the index](README.md)
 
 The DI choice boxes on page 1 of the diagram ("Use fakes?", "Cache Enabled?", "Repository Cache Enabled?",
-"Online-only service?", "Use gRPC?") are DI registrations, not runtime `if` statements. Each question
-is answered **once, at startup**, in the host's composition root (`Program.cs` or the host builder).
-The answer picks which implementation is registered for `IService` or a repository interface.
+"Online-only service?", "Use gRPC?") and the "In-process database?" box on page 2 are DI registrations,
+not runtime `if` statements. Each question is answered **once, at startup**, in the host's composition
+root (`Program.cs` or the host builder). The answer picks which implementation is registered for
+`IService`, a repository interface or the database provider.
 
 ## Rules
 
@@ -32,6 +33,7 @@ choice box on page 1 links to that page in Visio.
 | Use gRPC? | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | Not asked | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` |
 | Use fakes? (repositories) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
 | Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
+| In-process database? | Encrypted local SQLite | No repositories | A server database: SQL Server, PostgreSQL, MySQL or MariaDB | No repositories |
 
 An aggregate with named queries registers its own thin subclasses, for example
 `OrderRepositoryCacheProxy` and `FakeOrderRepository`, which add the named queries of `IOrderRepository`

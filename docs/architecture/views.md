@@ -12,7 +12,7 @@ has its own legend, and is written for a named reader.
 | View | Notation | For |
 |---|---|---|
 | Poster (page 1) | Mixed overview, with regions titled by view | Everyone, at a glance |
-| Repository catalog (page 2) | UML classes and interfaces, with one startup-choice diamond | Developers: the repository implementations and the databases each one talks to |
+| Repository catalog (page 2) | UML classes and interfaces, with one DI choice box (linked to page 8) | Developers: the repository implementations and the databases each one talks to |
 | Offline sync (page 3) | A numbered flow across the client and Web Service, with a key to the steps | Developers: how a local save is pushed, how conflicts come back, and how pulled pages are applied |
 | System context (page 4, C4 level 1) | C4 ([C4 views](c4.md#level-1-system-context)) | Stakeholders and new readers |
 | Containers (page 5, C4 level 2) | C4, with protocol-labelled lines ([C4 views](c4.md#level-2-containers)) | Architects and operations: deliverables, data stores, Redis, the identity provider, one stamp per customer |
