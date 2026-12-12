@@ -2,7 +2,7 @@
 
 [Back to the index](README.md)
 
-The diamonds on the diagram ("Use fakes?", "Cache Enabled?", "Repository Cache Enabled?",
+The DI choice boxes on page 1 of the diagram ("Use fakes?", "Cache Enabled?", "Repository Cache Enabled?",
 "Online-only service?", "Use gRPC?") are DI registrations, not runtime `if` statements. Each question
 is answered **once, at startup**, in the host's composition root (`Program.cs` or the host builder).
 The answer picks which implementation is registered for `IService` or a repository interface.
@@ -19,8 +19,10 @@ The answer picks which implementation is registered for `IService` or a reposito
 
 ## The choices per host
 
-This table is the composition-root view (see [Views](views.md)): the same choices as the diamonds,
-without the flowchart.
+This table is the composition-root view (see [Views](views.md)): the same choices as the DI choice
+boxes on page 1, without the flowchart. Page 8 of the diagram draws it
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Composition%20root.svg)), and each DI
+choice box on page 1 links to that page in Visio.
 
 | Question | Client Application (desktop and mobile) | Web UI | Web Service | Console ETL |
 |---|---|---|---|---|

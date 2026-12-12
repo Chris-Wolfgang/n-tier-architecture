@@ -18,7 +18,7 @@ has its own legend, and is written for a named reader.
 | Containers (page 5, C4 level 2) | C4, with protocol-labelled lines ([C4 views](c4.md#level-2-containers)) | Architects and operations: deliverables, data stores, Redis, the identity provider, one stamp per customer |
 | Components (page 6, C4 level 3) | C4 ([C4 views](c4.md#level-3-web-service-components)) | Developers: the `IService` chain and the DAL, drawn once |
 | Code (page 7, C4 level 4) | UML class ([C4 views](c4.md#level-4-code-the-order-slice)) | Developers: interfaces, `ServiceResult<T>`, `Page<T>`, realization lines |
-| Composition root | Table or option boxes, no diamonds | Developers: the DI choices made once at startup |
+| Composition root (page 8) | Table, mirroring [composition-root.md](composition-root.md#the-choices-per-host); page 1 marks each choice with a DI choice box | Developers: the DI choices made once at startup |
 | Sequences | UML sequence, in these pages | Offline sync, sign-in and token refresh, a request across the wire that fails |
 
 Rules:
