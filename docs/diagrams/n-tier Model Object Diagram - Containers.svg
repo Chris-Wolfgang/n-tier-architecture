@@ -99,7 +99,7 @@
 			<v:textRect cx="381.6" cy="851.4" width="763.2" height="25.2"/>
 			<rect x="0" y="838.8" width="763.2" height="25.2" class="st5"/>
 			<text x="2" y="849.8" class="st7" v:langID="1033"><v:paragraph/><v:tabList/>n-tier reference (Order management example): the deployable parts of one customer stamp</text>		</g>
-		<g id="shape3-17" v:mID="3" v:groupContext="shape" v:layerMember="0;1" transform="translate(927,-800.53)">
+		<g id="shape3-17" v:mID="3" v:groupContext="shape" v:layerMember="0;1" transform="translate(711.9,-788.4)">
 			<title>Off-page reference</title>
 			<desc>Overview (page 1)</desc>
 			<v:userDefs>
@@ -110,7 +110,7 @@
 			<v:textRect cx="82.8" cy="849.6" width="86.4" height="15.84"/>
 			<path d="M0 835.2 L0 849.6 L16.2 864 L32.4 849.6 L32.4 835.2 L0 835.2 Z" class="st8"/>
 			<text x="41.6" y="852.3" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>Overview (page 1)</text>		</g>
-		<g id="shape4-20" v:mID="4" v:groupContext="shape" v:layerMember="0;1" transform="translate(927,-756)">
+		<g id="shape4-20" v:mID="4" v:groupContext="shape" v:layerMember="0;1" transform="translate(866.7,-788.4)">
 			<title>Off-page reference.4</title>
 			<desc>System context (page 4)</desc>
 			<v:userDefs>
@@ -690,7 +690,7 @@
 			<rect x="0" y="822.24" width="172.8" height="41.76" class="st5"/>
 			<text x="2" y="831.44" class="st26" v:langID="1033"><v:paragraph/><v:tabList/>Relationship; «protocol» where it crosses a <tspan
 						x="2" dy="1.2em" class="st21">network</tspan></text>		</g>
-		<g id="shape114-371" v:mID="114" v:groupContext="shape" v:layerMember="0;1" transform="translate(927,-711.36)">
+		<g id="shape114-371" v:mID="114" v:groupContext="shape" v:layerMember="0;1" transform="translate(1034.1,-788.4)">
 			<title>Off-page reference.114</title>
 			<desc>Components (page 6)</desc>
 			<v:userDefs>
