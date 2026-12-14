@@ -19,6 +19,7 @@ has its own legend, and is written for a named reader.
 | Components (page 6, C4 level 3) | C4 ([C4 views](c4.md#level-3-web-service-components)) | Developers: the `IService` chain and the DAL, drawn once |
 | Code (page 7, C4 level 4) | UML class ([C4 views](c4.md#level-4-code-the-order-slice)) | Developers: interfaces, `ServiceResult<T>`, `Page<T>`, realization lines |
 | Composition root (page 8) | Table, mirroring [composition-root.md](composition-root.md#the-choices-per-host); page 1 marks each choice with a DI choice box | Developers: the DI choices made once at startup |
+| Object chains (page 9) | One stack per host and setting, outermost on top, with the legend's colours and lines ([composition-root.md](composition-root.md#what-each-host-ends-up-with)) | Developers: what a caller resolving `IService` or a repository interface actually gets |
 | Sequences | UML sequence, in these pages | Offline sync, sign-in and token refresh, a request across the wire that fails |
 
 Rules:
@@ -41,7 +42,7 @@ Rules:
   - C4 context, containers and components: Mermaid C4;
   - code: `classDiagram`;
   - sequences: `sequenceDiagram`;
-  - composition root: a Markdown table.
+  - composition root and object chains: Markdown tables.
 - **Trial:** [#40](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/40) defines what
   "fits the bill" means. If Mermaid passes, it becomes the source of truth and the Visio file is
   archived or kept for the poster only. If not, Visio stays, and Structurizr DSL is the fallback for
