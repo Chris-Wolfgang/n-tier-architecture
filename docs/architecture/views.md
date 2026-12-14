@@ -20,7 +20,7 @@ has its own legend, and is written for a named reader.
 | Code (page 7, C4 level 4) | UML class ([C4 views](c4.md#level-4-code-the-order-slice)) | Developers: interfaces, `ServiceResult<T>`, `Page<T>`, realization lines |
 | Composition root (page 8) | Table, mirroring [composition-root.md](composition-root.md#the-choices-per-host); page 1 marks each choice with a DI choice box | Developers: the DI choices made once at startup |
 | Object chains (page 9) | One stack per host and setting, outermost on top, with the legend's colours and lines ([composition-root.md](composition-root.md#what-each-host-ends-up-with)) | Developers: what a caller resolving `IService` or a repository interface actually gets |
-| Sequences | UML sequence, in these pages | [Offline sync](offline-sync.md#the-sync-cycle), [sign-in and token refresh](remote-proxies.md#sign-in-sequences) (one per client type), a request across the wire that fails |
+| Sequences | UML sequence, in these pages | [Offline sync](offline-sync.md#the-sync-cycle), [sign-in and token refresh](remote-proxies.md#sign-in-sequences) (one per client type), [a request across the wire that fails](errors.md#a-request-across-the-wire-that-fails) |
 
 Rules:
 

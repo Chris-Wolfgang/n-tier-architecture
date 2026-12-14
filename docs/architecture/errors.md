@@ -73,6 +73,52 @@ protocol.
   `ServiceResult` failure with the same `ErrorCode`, message and field errors. A caller can't tell a
   local call from a remote one.
 
+### A request across the wire that fails
+
+Both kinds of failure in one call through `WebApiRemoteProxy`. The caller gets a `ServiceResult`
+either way, never an exception.
+
+```mermaid
+sequenceDiagram
+    participant C as Caller (a UI or the ETL)
+    participant RP as WebApiRemoteProxy
+    participant RH as Resilience handler
+    participant WS as Web Service host
+    participant VP as ValidationProxy
+    C->>RP: SubmitOrderAsync(order)
+    RP->>RH: POST /api/v1/orders (Bearer token, idempotency key)
+    alt business failure: the request is invalid
+        RH->>WS: POST
+        WS->>VP: IService call, after the JWT check and AuthorizationProxy
+        VP-->>WS: ServiceResult Validation + field errors, Service not called
+        WS-->>RH: 400 application/problem+json (code, errors, traceId)
+        RH-->>RP: 400, not retried
+        RP-->>C: ServiceResult failure: ErrorCode.Validation + Errors
+    else transient failure: the Web Service is unavailable
+        loop retries with exponential backoff and jitter
+            RH->>WS: POST (same idempotency key)
+            WS-->>RH: 503 or no reply before the per-attempt timeout
+        end
+        Note over RH: repeated failures open the circuit breaker
+        RH-->>RP: total timeout or open circuit
+        RP-->>C: ServiceResult failure (which layer maps it to Unavailable is open)
+        Note over C: desktop and mobile switch to offline mode
+    end
+```
+
+- **The validation failure looks the same as a local one.** The proxy maps the ProblemDetails back
+  to the same `ErrorCode`, message and field errors, so the caller handles it the same way (see
+  [The swap rule](overview.md#the-swap-rule)). Whether the server's `traceId` is kept for diagnostics
+  is [#108](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/108).
+- **The retry is safe** because the write carries an idempotency key: if a reply was lost, the Web
+  Service returns the original outcome instead of applying the write twice (see
+  [Resilience](remote-proxies.md#resilience)).
+- **Which layer turns the timeout or open circuit into `ErrorCode.Unavailable`** is still open (see
+  [Not decided yet](#not-decided-yet)), so the diagram doesn't pick one.
+- **With `GrpcRemoteProxy`** the steps are the same, but the statuses are gRPC ones
+  (`InvalidArgument` with `BadRequest` details, `Unavailable`, `DeadlineExceeded`), and the gRPC
+  client's own retry policy and a circuit-breaker interceptor replace the HTTP resilience handler.
+
 ## Validation
 
 Validation runs in `ValidationProxy`, an `IService` decorator built on FluentValidation. Because it is a
