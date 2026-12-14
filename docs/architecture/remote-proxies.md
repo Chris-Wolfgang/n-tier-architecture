@@ -18,7 +18,7 @@ Domain entities never cross the wire. Each side maps between its domain types an
   reference `Domain` (see [Layers](layers.md)).
 
 Errors are mapped the same way: the proxies turn a ProblemDetails response or a gRPC status back into
-a `ServiceResult` failure with the same `ErrorCode` (see
+a `ServiceResult` failure with the same `ErrorCode` and the server's trace ID (see
 [Errors on the wire](errors.md#errors-on-the-wire)).
 
 ## Resilience
@@ -69,6 +69,22 @@ never replays half a unit (see [The unit of work](data-access.md#the-unit-of-wor
 Still open for the example application
 ([#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24)): how long the Web Service
 keeps processed idempotency keys.
+
+## Trace IDs
+
+`HttpClient`, and so gRPC, sends a W3C `traceparent` header only when the caller has a current
+`Activity`. Then the Web Service continues that trace, and both sides log the same trace ID. A client
+without OpenTelemetry often has no current activity, so the server would start a new trace with a
+different ID.
+
+- **Each remote proxy starts an `Activity` for the call when none is current,** so a `traceparent` is
+  always sent. It uses `new Activity(…).Start()`, not `ActivitySource.StartActivity`, because the
+  latter returns null when no listener is registered, which is exactly the case without OpenTelemetry.
+- **Hosts that run OpenTelemetry** already have a current activity, so nothing changes for them.
+- **The server's ID still wins.** On a failure the proxy copies the `traceId` from the response into
+  `ServiceResult.TraceId`, so the ID is right even when a server ignores `traceparent`. When the
+  server never answered, the proxy uses its own activity's trace ID (see
+  [`ServiceResult`](errors.md#serviceresult)).
 
 ## Authentication by client type
 
