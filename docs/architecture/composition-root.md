@@ -43,6 +43,52 @@ to the generic `RepositoryCacheProxy` and `FakeRepository` (see [Level 4](c4.md#
 `FakeAccessTokenProvider` in place of the real authentication components (see
 [What is not an `IService`](legend.md#what-is-not-an-iservice)).
 
+## What each host ends up with
+
+This is the object chain view: what a caller gets when it resolves `IService` or a repository
+interface, for each combination of the choices above. Page 9 of the diagram draws it
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Object%20chains.svg)), one stack
+per setting in a column per host, and links to page 8 and back. Each chain below is listed outermost
+first; each class calls the next.
+
+### `IService`
+
+| Host | Setting | Chain |
+|---|---|---|
+| Client Application | Fakes | `FakeService` |
+| | Local, cache off | `AuthorizationProxy` → `ValidationProxy` → `Service` |
+| | Local, cache on | `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` → `Service` |
+| | Remote, cache off | `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
+| | Remote, cache on | `ServiceCacheProxy` → `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
+| Web UI, Console ETL | Fakes | `FakeService` |
+| | Cache off | `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
+| | Cache on | `ServiceCacheProxy` → `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
+| Web Service | Fakes | `FakeService` |
+| | Cache off | `AuthorizationProxy` → `ValidationProxy` → `Service` |
+| | Cache on | `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` → `Service` |
+
+- **A remote chain stops at the proxy.** The call crosses the wire (`«gRPC»` or `«HTTPS / REST»`), and
+  the Web Service then runs its own chain from the Web Service rows. "Use gRPC?" picks which proxy.
+- **The cache always sits inside authorization and validation** when both are in the chain (see
+  [Validation](errors.md#validation)), so a cached result never skips either.
+
+### Repositories
+
+| Host | Setting | Chain |
+|---|---|---|
+| Client Application | Fakes | `FakeRepository` |
+| | Cache off | `OutboxRepositoryProxy` → `<Aggregate>Repository` → encrypted local SQLite |
+| | Cache on | `RepositoryCacheProxy` → `OutboxRepositoryProxy` → `<Aggregate>Repository` → encrypted local SQLite |
+| Web Service | Fakes | `FakeRepository` |
+| | Cache off | `<Aggregate>Repository` → a server database, over `«TCP / DB protocol»` |
+| | Cache on | `RepositoryCacheProxy` → `<Aggregate>Repository` → a server database, over `«TCP / DB protocol»` |
+| Web UI, Console ETL | | No repositories |
+
+- **`OutboxRepositoryProxy`** adds an outbox entry for each offline write on the client (see
+  [Offline sync](offline-sync.md)).
+- **The names are generic.** An aggregate with named queries registers its own subclasses, for
+  example `OrderRepositoryCacheProxy` and `FakeOrderRepository`.
+
 ## Example: the Web Service
 
 This example uses [Scrutor](https://github.com/khellang/Scrutor)'s `Decorate`. Each `Decorate` wraps
