@@ -16,7 +16,7 @@
 
 	<style type="text/css">
 	<![CDATA[
-		.st1 {fill:#fcebdd;stroke:#7f7f7f;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st1 {fill:#fcebdd;stroke:#d68c50;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
 		.st2 {fill:#000000;font-family:Calibri;font-size:0.833336em;font-weight:bold}
 		.st3 {font-size:0.899997em;font-weight:normal}
 		.st4 {fill:#f9c499;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
@@ -399,7 +399,7 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="7.43251" cy="1247.17" width="54.49" height="16.4039"/>
 			<path d="M6.97 1224 L6.97 1243.87 L7.43 1243.87 L7.43 1259.76" class="st6"/>
-			<rect v:rectContext="textBkgnd" x="-15.0179" y="1242.97" width="44.9008" height="8.40015" class="st10"/>
+			<rect v:rectContext="textBkgnd" x="-15.0179" y="1242.97" width="44.9008" height="8.40015" class="st8"/>
 			<text x="-15.02" y="1249.27" class="st9" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«HTTPS / REST»</text>		</g>
 		<g id="group55-60" transform="translate(123.75,-434.538)" v:mID="55" v:groupContext="group">
 			<v:userDefs>

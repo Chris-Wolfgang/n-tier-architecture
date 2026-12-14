@@ -28,9 +28,7 @@ Rules:
 - **Each view says what it is and links to the others.** These pages introduce each view in a sentence
   before showing it.
 - **The C4 pages use the standard C4 colours** (people dark blue, the system in focus blue, external
-  systems grey). The other pages use the repository's own legend (see [Legend](legend.md)). Whether
-  pages 1 to 3 change colour so the two don't clash is
-  [#93](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/93).
+  systems grey). Pages 1 to 3 and page 9 use the repository's own legend (see [Legend](legend.md)).
 
 ## Diagram sources
 
