@@ -11,6 +11,112 @@ database (SQLite, opened by the app itself) or a database server reached over th
 PostgreSQL, MySQL, MariaDB). Server icons mark the databases reached over the network; the SQLite
 cylinder is a file the app opens in its own process.
 
+## The repository catalog
+
+Page 2 of the diagram in Mermaid, one `classDiagram` per panel. Each panel is entered from the
+aggregate's repository interface on [page 1](overview.md).
+
+### Relational repositories
+
+EF and Dapper implement the same three interfaces, and `IUnitOfWork` applies. Either one works with any
+of these databases: switching product means a new provider and connection string.
+
+```mermaid
+classDiagram
+    direction TB
+    class IReadOnlyRepository {
+        <<interface>>
+    }
+    class ISearchableRepository {
+        <<interface>>
+    }
+    class IWriteOnlyRepository {
+        <<interface>>
+    }
+    class EFRepository
+    class DapperRepository
+    EFRepository ..|> IReadOnlyRepository
+    EFRepository ..|> ISearchableRepository
+    EFRepository ..|> IWriteOnlyRepository
+    DapperRepository ..|> IReadOnlyRepository
+    DapperRepository ..|> ISearchableRepository
+    DapperRepository ..|> IWriteOnlyRepository
+    class Sqlite["SQLite (client, offline)"] {
+        <<database>>
+    }
+    class SqlServer["SQL Server"] {
+        <<database>>
+    }
+    class PostgreSql["PostgreSQL"] {
+        <<database>>
+    }
+    class MySql["MySQL"] {
+        <<database>>
+    }
+    class MariaDb["MariaDB"] {
+        <<database>>
+    }
+    class DbChoice["DI choice: in-process database?"] {
+        <<choice>>
+    }
+    EFRepository --> DbChoice
+    DapperRepository --> DbChoice
+    DbChoice --> Sqlite : Yes, in process
+    DbChoice --> SqlServer : No, TCP / DB protocol
+    DbChoice --> PostgreSql : No, TCP / DB protocol
+    DbChoice --> MySql : No, TCP / DB protocol
+    DbChoice --> MariaDb : No, TCP / DB protocol
+```
+
+### Document repositories
+
+Cosmos DB, MongoDB and CouchDB implement the two document interfaces. There is no
+`ISearchableRepository` (search isn't supported) and no `IUnitOfWork` (no cross-document transactions).
+Optimistic concurrency uses an ETag (`_rev` in CouchDB), and `TId` carries the partition key. Switching
+product means rewriting the repository.
+
+```mermaid
+classDiagram
+    direction TB
+    class IReadOnlyDocumentRepository~T, TId~ {
+        <<interface>>
+        +GetByIdAsync(TId id, CancellationToken ct) Task~T?~
+        +GetManyAsync(IReadOnlyCollection~TId~ ids, CancellationToken ct) IAsyncEnumerable~T~
+    }
+    class IWriteOnlyDocumentRepository~T, TId~ {
+        <<interface>>
+        +SaveAsync(T aggregate, string? etag, CancellationToken ct) Task~string~
+        +DeleteAsync(TId id, string? etag, CancellationToken ct) Task
+    }
+    note for IReadOnlyDocumentRepository "where T : class (both interfaces)<br>Defined in Abstractions, implemented in the Data Access Layer"
+    note for IWriteOnlyDocumentRepository "SaveAsync upserts the whole aggregate and returns the new ETag"
+    class CosmosRepository
+    class MongoRepository
+    class CouchDbRepository
+    CosmosRepository ..|> IReadOnlyDocumentRepository
+    CosmosRepository ..|> IWriteOnlyDocumentRepository
+    MongoRepository ..|> IReadOnlyDocumentRepository
+    MongoRepository ..|> IWriteOnlyDocumentRepository
+    CouchDbRepository ..|> IReadOnlyDocumentRepository
+    CouchDbRepository ..|> IWriteOnlyDocumentRepository
+    class CosmosDb["Cosmos DB"] {
+        <<database>>
+    }
+    class MongoDb["MongoDB"] {
+        <<database>>
+    }
+    class CouchDb["CouchDB"] {
+        <<database>>
+    }
+    CosmosRepository --> CosmosDb : HTTPS
+    MongoRepository --> MongoDb : TCP
+    CouchDbRepository --> CouchDb : HTTPS / REST
+```
+
+Page 2 also marks the databases reached over the network with server icons, colours the panels with
+the repository's legend, and shows the DI choice as a decision box linked to page 8. `classDiagram` has
+no way to draw those: the edge labels stand in for the icons, and a `<<choice>>` class for the decision box.
+
 ## Keys
 
 The repository contracts are generic over the key (`IReadOnlyRepository<T, TId>`), so the design
