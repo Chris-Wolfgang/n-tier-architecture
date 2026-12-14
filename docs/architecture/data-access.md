@@ -56,17 +56,16 @@ classDiagram
     class MariaDb["MariaDB"] {
         <<database>>
     }
-    EFRepository --> Sqlite : in process
-    EFRepository --> SqlServer : TCP / DB protocol
-    EFRepository --> PostgreSql : TCP / DB protocol
-    EFRepository --> MySql : TCP / DB protocol
-    EFRepository --> MariaDb : TCP / DB protocol
-    DapperRepository --> Sqlite : in process
-    DapperRepository --> SqlServer : TCP / DB protocol
-    DapperRepository --> PostgreSql : TCP / DB protocol
-    DapperRepository --> MySql : TCP / DB protocol
-    DapperRepository --> MariaDb : TCP / DB protocol
-    note for Sqlite "DI choice, in-process database?<br>Yes: SQLite, a file the app opens itself<br>No: a server over the network"
+    class DbChoice["DI choice: in-process database?"] {
+        <<choice>>
+    }
+    EFRepository --> DbChoice
+    DapperRepository --> DbChoice
+    DbChoice --> Sqlite : Yes, in process
+    DbChoice --> SqlServer : No, TCP / DB protocol
+    DbChoice --> PostgreSql : No, TCP / DB protocol
+    DbChoice --> MySql : No, TCP / DB protocol
+    DbChoice --> MariaDb : No, TCP / DB protocol
 ```
 
 ### Document repositories
@@ -116,7 +115,7 @@ classDiagram
 
 Page 2 also marks the databases reached over the network with server icons, colours the panels with
 the repository's legend, and shows the DI choice as a decision box linked to page 8. `classDiagram` has
-no way to draw those, so the note and the edge labels stand in for them.
+no way to draw those: the edge labels stand in for the icons, and a `<<choice>>` class for the decision box.
 
 ## Keys
 
