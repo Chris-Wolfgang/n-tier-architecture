@@ -91,3 +91,151 @@ The shared interfaces are `IAuthenticationClient` (sign in and out), `IAccessTok
 remote proxies' `BearerTokenHandler` the access token, refreshing on a 401) and `ICurrentUser` (gives
 `AuthorizationProxy` the signed-in user). The Console ETL implements only `IAccessTokenProvider`. See
 [What is not an `IService`](legend.md#what-is-not-an-iservice).
+
+## Sign-in sequences
+
+One sequence per row of the table above. Each one ends with the same check on the Web Service: JWT
+bearer middleware validates the token before `AuthorizationProxy` runs.
+
+### Desktop and mobile
+
+The app signs in through the system browser with PKCE, keeps the tokens in the OS secure store, and
+refreshes the access token when the Web Service answers 401.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant AC as IAuthenticationClient
+    participant SB as System browser
+    participant IdP as Identity provider
+    participant ST as OS secure store
+    participant RP as Remote proxy + BearerTokenHandler
+    participant TP as IAccessTokenProvider
+    participant WS as Web Service
+    U->>AC: Sign in
+    AC->>SB: open the authorize URL (PKCE code challenge)
+    SB->>IdP: user signs in
+    IdP-->>AC: redirect back to the app with an authorization code
+    AC->>IdP: exchange the code + code verifier
+    IdP-->>AC: access, refresh and ID tokens
+    AC->>ST: save the tokens
+    Note over U,ST: ICurrentUser reads the user from the token's claims
+    RP->>TP: get the access token
+    TP->>ST: read
+    RP->>WS: call with Bearer token
+    alt token valid
+        WS-->>RP: response
+    else 401: access token expired
+        RP->>TP: refresh
+        TP->>IdP: refresh token grant
+        IdP-->>TP: new tokens
+        TP->>ST: save
+        RP->>WS: retry once with the new token
+        WS-->>RP: response
+    end
+```
+
+- **Offline:** a cached sign-in from the secure store lets the app start and run the local chain. The
+  token is refreshed on reconnect, before the outbox is pushed (see
+  [Sign-in and more than one user](offline-sync.md#sign-in-and-more-than-one-user)).
+- **An expired or revoked refresh token** means signing in again. Nothing in the outbox is lost.
+
+### Browser-run UIs through the BFF
+
+Blazor WebAssembly and React never hold a token. The BFF in the Web UI host is the OIDC confidential
+client, keeps the tokens server-side, and gives the browser a cookie (see
+[Browser-run UIs go through a BFF](overview.md#browser-run-uis-go-through-a-bff)).
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant B as Browser UI
+    participant BFF as BFF (Web UI host)
+    participant IdP as Identity provider
+    participant RP as Remote proxy + BearerTokenHandler
+    participant WS as Web Service
+    U->>B: Sign in
+    B->>BFF: GET login
+    BFF-->>B: redirect to the identity provider
+    B->>IdP: user signs in
+    IdP-->>B: redirect to the BFF callback with a code
+    B->>BFF: callback with the code
+    BFF->>IdP: exchange the code (client secret + PKCE)
+    IdP-->>BFF: access, refresh and ID tokens, kept server-side
+    BFF-->>B: HttpOnly, SameSite session cookie
+    B->>BFF: UI-shaped JSON call + cookie (+ anti-forgery header if it changes state)
+    BFF->>RP: IService call through the client chain
+    RP->>WS: call with Bearer token
+    alt token valid
+        WS-->>RP: response
+    else 401: access token expired
+        RP->>IdP: refresh token grant (through IAccessTokenProvider)
+        IdP-->>RP: new tokens, kept server-side
+        RP->>WS: retry once with the new token
+        WS-->>RP: response
+    end
+    RP-->>BFF: ServiceResult
+    BFF-->>B: JSON
+```
+
+No token reaches the browser, so a script injected into the page can't steal one.
+
+### Server-rendered UIs
+
+MVC, Razor Pages and Blazor Server sign in the same way as the BFF, but the page itself runs on the
+server, so there is no browser app and no JSON hop.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant B as Browser
+    participant WH as Web UI host (MVC, Razor, Blazor Server)
+    participant IdP as Identity provider
+    participant RP as Remote proxy + BearerTokenHandler
+    participant WS as Web Service
+    U->>B: open a page
+    B->>WH: GET page (no cookie yet)
+    WH-->>B: redirect to the identity provider
+    B->>IdP: user signs in
+    IdP-->>B: redirect to the host's callback with a code
+    B->>WH: callback with the code
+    WH->>IdP: exchange the code (client secret + PKCE)
+    IdP-->>WH: access, refresh and ID tokens, kept server-side
+    WH-->>B: session cookie + the page
+    B->>WH: next request + cookie
+    WH->>RP: IService call from the page handler
+    RP->>WS: call with Bearer token (refreshed on a 401, as above)
+    WS-->>RP: response
+    RP-->>WH: ServiceResult
+    WH-->>B: rendered HTML
+```
+
+### Console ETL
+
+The ETL has no user. It gets a token for its service account with client credentials, and asks again
+when the token expires: client credentials issue no refresh token.
+
+```mermaid
+sequenceDiagram
+    participant ETL as Console ETL
+    participant TP as IAccessTokenProvider
+    participant V as Vault or managed identity
+    participant IdP as Identity provider
+    participant RP as Remote proxy + BearerTokenHandler
+    participant WS as Web Service
+    ETL->>TP: first call needs a token
+    TP->>V: client secret (or a managed identity token)
+    TP->>IdP: client credentials grant
+    IdP-->>TP: access token, no refresh token
+    loop each batch
+        ETL->>RP: IService call
+        RP->>TP: get the access token
+        alt token expired or 401
+            TP->>IdP: client credentials grant again
+            IdP-->>TP: new access token
+        end
+        RP->>WS: call with Bearer token
+        WS-->>RP: response
+        RP-->>ETL: ServiceResult
+    end
+```
