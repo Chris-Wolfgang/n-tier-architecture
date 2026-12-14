@@ -66,7 +66,7 @@ classDiagram
     DapperRepository --> PostgreSql : TCP / DB protocol
     DapperRepository --> MySql : TCP / DB protocol
     DapperRepository --> MariaDb : TCP / DB protocol
-    note for Sqlite "DI choice, in-process database?\nYes: SQLite, a file the app opens itself\nNo: a server over the network"
+    note for Sqlite "DI choice, in-process database?<br>Yes: SQLite, a file the app opens itself<br>No: a server over the network"
 ```
 
 ### Document repositories
@@ -89,7 +89,7 @@ classDiagram
         +SaveAsync(T aggregate, string? etag, CancellationToken ct) Task~string~
         +DeleteAsync(TId id, string? etag, CancellationToken ct) Task
     }
-    note for IReadOnlyDocumentRepository "where T : class (both interfaces)\nDefined in Abstractions, implemented in the Data Access Layer"
+    note for IReadOnlyDocumentRepository "where T : class (both interfaces)<br>Defined in Abstractions, implemented in the Data Access Layer"
     note for IWriteOnlyDocumentRepository "SaveAsync upserts the whole aggregate and returns the new ETag"
     class CosmosRepository
     class MongoRepository
