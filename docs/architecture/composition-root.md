@@ -28,7 +28,7 @@ choice box on page 1 links to that page in Visio.
 | Question | Client Application (desktop and mobile) | Web UI | Web Service | Console ETL |
 |---|---|---|---|---|
 | Use fakes? (`IService`) | `FakeService` | `FakeService` | `FakeService` | `FakeService` |
-| Cache Enabled? | `ServiceCacheProxy` around the local chain or the remote proxy | `ServiceCacheProxy` around the remote proxy | `ServiceCacheProxy` inside `ValidationProxy` | `ServiceCacheProxy` around the remote proxy |
+| Cache Enabled? | `ServiceCacheProxy` inside `ValidationProxy` (local chain) or around the remote proxy | `ServiceCacheProxy` around the remote proxy | `ServiceCacheProxy` inside `ValidationProxy` | `ServiceCacheProxy` around the remote proxy |
 | Online-only service? | No: the local chain (`AuthorizationProxy` → `ValidationProxy` → `Service`). Yes: a remote proxy | Always remote | Not asked: it is the server | Always remote |
 | Use gRPC? | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | Not asked | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` |
 | Use fakes? (repositories) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
