@@ -11,13 +11,14 @@ of the page.
 | Orange box with **RR / SR / WR / DR** or **UoW** | Implements `IReadOnlyRepository` / `ISearchableRepository` / `IWriteOnlyRepository` / `IDeletedItemsRepository` (**DR**, restoring soft-deleted rows), or `IUnitOfWork` (**UoW**). Swappable for any implementation with the same markers. Repository contracts (relational, document, `IUnitOfWork`) are also orange. |
 | White box, heavy border, ⚙ «worker» | Background worker: runs on its own trigger or schedule and does not implement `IService`, for example `SyncService : ISyncService`. No S1 marker. |
 | White box, thin border | Plain component: a supporting component that is neither a service nor a repository, for example the authentication interfaces `IAuthenticationClient`, `IAccessTokenProvider` and `ICurrentUser`. No S1 marker. |
-| Pale-blue region | Business Logic Layer |
-| Pale-orange region | Data Access Layer |
-| Container with a header | One deliverable, each with its own fill: Client Application (light grey), Web Service (pale teal), Web UI (pale green), Console ETL (lilac-blue). |
-| Dashed, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
-| Pale-orange panel | Repository catalog, on page 2: the Relational and Document repository panels. |
+| Pale-blue region with a blue edge | Business Logic Layer |
+| Pale-orange region with an orange edge | Data Access Layer |
+| Edge weight | Three levels: a deliverable has a heavy border and a header band, a layer region (BLL, DAL) a thin coloured edge, and a component box a thin black border. |
+| Container with a coloured header band and a heavy border | One deliverable, each with its own colour: Client Application (plum), Web Service (teal), Web UI (green), Console ETL (purple). The band and border use the dark shade, the fill a pale tint of it. Page 3 uses the same containers, and page 9 the same pale fills for each host's column. |
+| Dashed, rose-edged, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
+| Pale-orange panel with an orange edge | Repository catalog, on page 2: the Relational and Document repository panels. |
 | Off-page reference (pentagon pointing down) | The flow continues on another page, and the label names what is on the other side: each `<Aggregate>Repository` points to the Repository catalog on page 2, and page 2's "<Aggregate>Repository (page 1)" references lead into the relational and document repositories. `SyncService` points to Offline sync on page 3, and page 3's "Overview (page 1)" leads back. Clicking one jumps to the other page in Visio only. |
-| Lilac group with technology icons | UI technology options for the desktop and mobile client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
+| Plum group with technology icons | UI technology options for the desktop and mobile client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
 | Yellow box | Note. Yellow is used for nothing else. |
 | Dashed line, hollow triangle | Implements (UML realization), pointing at the interface |

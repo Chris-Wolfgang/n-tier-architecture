@@ -21,11 +21,11 @@
 		.st3 {fill:#000000;font-family:Calibri;font-size:0.75em}
 		.st4 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
 		.st5 {font-size:1em}
-		.st6 {fill:#f2f2f2;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {fill:#f4e6f1;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st7 {fill:#000000;font-family:Calibri;font-size:0.833336em;font-weight:bold}
-		.st8 {fill:#ebf1df;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st9 {fill:#d9f2ec;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
-		.st10 {fill:#d6d1ff;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st8 {fill:#ecf4e6;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st9 {fill:#e4f7f3;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st10 {fill:#eae8f3;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st11 {stroke:#a0a0a0;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st12 {fill:#fafafa;stroke:#787878;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st13 {fill:#000000;font-family:Calibri;font-size:0.75em;font-weight:bold}
