@@ -49,7 +49,7 @@
 		.st31 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
 		.st32 {marker-end:url(#mrkr4-171);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:1}
 		.st33 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.28409090909091}
-		.st34 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:7.2}
+		.st34 {fill:#ffffff;stroke:none;stroke-linecap:butt}
 		.st35 {marker-end:url(#mrkr4-191);stroke:#00b050;stroke-dasharray:10.5,7.5;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
 		.st36 {fill:#00b050;fill-opacity:1;stroke:#00b050;stroke-opacity:1;stroke-width:0.37313432835821}
 		.st37 {marker-end:url(#mrkr4-211);stroke:#0070c0;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
@@ -228,7 +228,7 @@
 							dy="1.2em" class="st7">data · outbox · sync state<v:newlineChar/></tspan><tspan x="17.53" dy="1.2em"
 							class="st7">audit + </tspan><tspan x="-7.1" dy="1.2em" class="st7">ImportedAuditHeader</tspan></text>			</g>
 		</g>
-		<g id="group6-17" transform="translate(1063.8,-373.485)" v:mID="6" v:groupContext="group">
+		<g id="group6-17" transform="translate(1063.92,-373.485)" v:mID="6" v:groupContext="group">
 			<title>Database Server.106</title>
 			<desc>Web Service database aggregate roots: Version, ChangeSeq, IsD...</desc>
 			<g id="group7-18" transform="translate(0,-1.77966)" v:mID="7" v:groupContext="group">
@@ -538,14 +538,14 @@
 			<path d="M0 784.8 L56.8 784.8" class="st32"/>
 			<rect v:rectContext="textBkgnd" x="14.8149" y="780" width="34.2103" height="9.59985" class="st34"/>
 			<text x="14.81" y="787.2" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>no conflict</text>		</g>
-		<g id="shape55-206" v:mID="55" v:groupContext="shape" v:layerMember="0" transform="translate(1098.06,-507.6)">
+		<g id="shape55-206" v:mID="55" v:groupContext="shape" v:layerMember="0" transform="translate(1083.72,-507.6)">
 			<title>Dynamic connector.3803</title>
 			<desc>«TCP / DB»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
-			<v:textRect cx="-7.25996" cy="808.56" width="41.5" height="16.4039"/>
-			<path d="M-7.14 792 L-7.14 811.87 L-7.26 811.87 L-7.26 835.87" class="st37"/>
-			<rect v:rectContext="textBkgnd" x="-23.2165" y="804.36" width="31.9131" height="8.40015" class="st34"/>
-			<text x="-23.22" y="810.66" class="st39" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«TCP / DB»</text>		</g>
+			<v:textRect cx="7.08004" cy="808.524" width="41.5" height="16.4039"/>
+			<path d="M7.2 792 L7.2 835.87" class="st37"/>
+			<rect v:rectContext="textBkgnd" x="-8.87653" y="804.324" width="31.9131" height="8.40015" class="st34"/>
+			<text x="-8.88" y="810.62" class="st39" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«TCP / DB»</text>		</g>
 		<g id="shape57-214" v:mID="57" v:groupContext="shape" transform="translate(676.8,-421.2)">
 			<title>P3.RejectedLabel</title>
 			<desc>rejected: server copy + the actions the policy allows</desc>
@@ -570,14 +570,14 @@
 			<rect v:rectContext="textBkgnd" x="-49.1715" y="775.2" width="33.5429" height="19.1997" class="st34"/>
 			<text x="-49.17" y="782.4" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>resolved = <v:newlineChar/><tspan
 						x="-47.53" dy="1.2em" class="st7">new save</tspan></text>		</g>
-		<g id="shape60-232" v:mID="60" v:groupContext="shape" v:layerMember="0" transform="translate(1090.8,-373.485)">
+		<g id="shape60-232" v:mID="60" v:groupContext="shape" v:layerMember="0" transform="translate(1090.92,-373.485)">
 			<title>Dynamic connector.60</title>
 			<desc>«TCP / DB»</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
-			<v:textRect cx="0" cy="827.085" width="41.5" height="16.4039"/>
-			<path d="M0 792 L0 863.08 L-100.56 863.08" class="st37"/>
-			<rect v:rectContext="textBkgnd" x="-15.9566" y="822.885" width="31.9131" height="8.40015" class="st34"/>
-			<text x="-15.96" y="829.19" class="st39" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«TCP / DB»</text>		</g>
+			<v:textRect cx="0" cy="827.108" width="41.5" height="16.4039"/>
+			<path d="M0 792 L0 863.08 L-100.68 863.08" class="st37"/>
+			<rect v:rectContext="textBkgnd" x="-15.9566" y="822.908" width="31.9131" height="8.40015" class="st34"/>
+			<text x="-15.96" y="829.21" class="st39" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«TCP / DB»</text>		</g>
 		<g id="shape61-239" v:mID="61" v:groupContext="shape" v:layerMember="0" transform="translate(813.6,-295.2)">
 			<title>Dynamic connector.61</title>
 			<desc>«HTTPS» pull</desc>
