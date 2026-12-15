@@ -33,10 +33,31 @@ diagram doesn't draw two kinds of cache proxy.
 1. **The key is user + method + arguments.** The user is part of the key, so one user never sees
    another user's cached result, even when authorization would filter the two results differently.
    There is no tenant in the key: each customer runs in their own deployment stamp (see
-   [Deployment](deployment.md)).
+   [Deployment](deployment.md)). Data that is the same for every user takes the `[shared]` scope in
+   place of the user (see [Shared reference data](#shared-reference-data)).
 2. **Writes evict the keys they affect.** A service or repository write removes the cached entries it
    changes before it returns. Expiry (TTL) is a backstop, not the way stale data is removed.
 3. **Cache misses and hits are counted** (see the custom metrics in [Observability](observability.md)).
+
+### Shared reference data
+
+Some results are the same for everyone, such as the list of U.S. states. Caching one copy per user
+wastes memory, so these use a shared scope:
+
+- **The method opts in.** Per-user is the default. A method is marked shared only when its result is
+  identical for every user who passes authorization.
+- **The user slot holds `[shared]`.** A per-user key is `{userId}:{method}:{arguments}`; a shared key
+  is `[shared]:{method}:{arguments}`. User IDs never contain square brackets, so `[shared]` can never
+  be a real user. The scope is never blank: a blank user would let a call with no user ID read or
+  write the shared entries.
+- **A per-user method with no user ID skips the cache** and logs a warning. It never falls back to
+  `[shared]`.
+- **Authorization still runs first.** The cache sits inside `AuthorizationProxy`, so a shared entry is
+  served only to callers that passed the access check.
+- **Writes still evict.** Editing reference data (an admin action) removes its `[shared]` entries,
+  as rule 2 says.
+- **Check before marking a method shared.** U.S. states are shared. Shipping methods are shared only if
+  no customer or user sees a different list; if the list varies, the method stays per-user.
 
 ## Local or distributed
 
