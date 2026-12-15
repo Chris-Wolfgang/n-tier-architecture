@@ -44,12 +44,14 @@ Read them in this order the first time:
     distributed.
 12. [Observability](observability.md): OpenTelemetry, the trace ID as the correlation ID, logging
     rules, metrics, and health checks.
+13. [Secrets](secrets.md): configuration only, sources per environment, who holds secrets, and the
+    encrypted offline database.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
-- Secrets, horizontal scaling, and tenancy
+- Horizontal scaling and tenancy
 
 ## When the doc and the diagram disagree
 
