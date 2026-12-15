@@ -40,12 +40,14 @@ Read them in this order the first time:
 9. [Offline sync](offline-sync.md): the outbox, push and pull, conflicts, audit history, and app
    updates for the desktop and mobile client.
 10. [C4 views](c4.md): the C4 pages (system context and containers so far), each with its Mermaid version.
+11. [Caching](caching.md): where the cache proxies sit, the cache key, eviction, and local vs
+    distributed.
 
 Sections still to be written (decided, recorded on
 [#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
 [#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
 
-- Caching, observability, secrets, horizontal scaling, and tenancy
+- Observability, secrets, horizontal scaling, and tenancy
 
 ## When the doc and the diagram disagree
 
