@@ -13,7 +13,8 @@ containers ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Con
 the Web Service's components ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Components.svg)), page 7
 the code for the Order slice ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Code.svg)), and page 8
 the composition root ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Composition%20root.svg)); the C4 pages
-are introduced in [C4 views](c4.md). Clicking an off-page reference jumps to the other page only inside Visio,
+are introduced in [C4 views](c4.md). Page 9 draws the object chains, one stack per host and setting
+([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Object%20chains.svg)). Clicking an off-page reference jumps to the other page only inside Visio,
 not in the SVGs. The diagram shows *what* the parts
 are and how they connect; these pages hold the rules and the reasons behind them, so the diagram can
 stay visual.
@@ -39,19 +40,16 @@ Read them in this order the first time:
    for the relational repositories and the databases behind them.
 9. [Offline sync](offline-sync.md): the outbox, push and pull, conflicts, audit history, and app
    updates for the desktop and mobile client.
-10. [C4 views](c4.md): the C4 pages (system context and containers so far), each with its Mermaid version.
+10. [C4 views](c4.md): the C4 pages (system context, containers, Web Service components, and the code
+    for the Order slice), each with its Mermaid version.
 11. [Caching](caching.md): where the cache proxies sit, the cache key, eviction, and local vs
     distributed.
 12. [Observability](observability.md): OpenTelemetry, the trace ID as the correlation ID, logging
     rules, metrics, and health checks.
 13. [Secrets](secrets.md): configuration only, sources per environment, who holds secrets, and the
     encrypted offline database.
-
-Sections still to be written (decided, recorded on
-[#8](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/8) and
-[#23](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/23)):
-
-- Horizontal scaling and tenancy
+14. [Deployment: scaling and tenancy](deployment.md): running more than one copy of a tier, and one
+    deployment stamp per customer.
 
 ## When the doc and the diagram disagree
 
