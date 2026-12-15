@@ -322,9 +322,9 @@
 			<v:textRect cx="122.4" cy="932.4" width="244.8" height="79.2"/>
 			<rect x="0" y="892.8" width="244.8" height="79.2" class="st17"/>
 			<text x="5.76" y="920.4" class="st18" v:langID="1033"><v:paragraph/><v:tabList/>The Client Application has the same layers, with three differences: its <tspan
-						x="5.76" dy="1.2em" class="st19">repositories use the local SQLite database, it has no cache proxies </tspan><tspan
-						x="5.76" dy="1.2em" class="st19">(AuthorizationProxy </tspan>→ ValidationProxy → Service), and it adds <tspan
-						x="5.76" dy="1.2em" class="st19">SyncService and the outbox. See page 3 (Offline sync).</tspan></text>		</g>
+						x="5.76" dy="1.2em" class="st19">repositories use the local SQLite database, its cache proxies keep </tspan><tspan
+						x="5.76" dy="1.2em" class="st19">entries in memory only, never in Redis, and it adds SyncService and the </tspan><tspan
+						x="5.76" dy="1.2em" class="st19">outbox. See page 3 (Offline sync).</tspan></text>		</g>
 		<g id="shape28-146" v:mID="28" v:groupContext="shape" transform="translate(993.681,659.245) rotate(119.055)">
 			<title>Sheet.28</title>
 			<desc>Calls with a bearer token «gRPC / HTTPS»</desc>
@@ -371,7 +371,7 @@
 			<v:textRect cx="18" cy="972" width="93.6" height="0" transform="rotate(-90)"/>
 			<path d="M0 972 L25.44 972" class="st24"/>
 			<rect v:rectContext="textBkgnd" x="-1011.53" y="8.40015" width="79.0653" height="19.1997" transform="rotate(-90)"
-					class="st28"/>
+					class="st26"/>
 			<text x="-1011.53" y="15.6" transform="rotate(-90)" class="st27" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Passes on authenticated <tspan
 						x="-986.05" dy="1.2em" class="st19">requests</tspan></text>		</g>
 		<g id="shape33-186" v:mID="33" v:groupContext="shape" transform="translate(1143.03,410.89) rotate(86.6316)">
@@ -390,7 +390,7 @@
 			<v:textRect cx="97.2001" cy="972" width="61.2" height="0" transform="rotate(90.0849)"/>
 			<path d="M0 972 L183.84 972" class="st24"/>
 			<rect v:rectContext="textBkgnd" x="948.451" y="-113.04" width="46.8086" height="28.7996" transform="rotate(90.0849)"
-					class="st28"/>
+					class="st26"/>
 			<text x="955.78" y="-105.84" transform="rotate(90.0849)" class="st27" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Reads the <tspan
 						x="949.1" dy="1.2em" class="st19">signed</tspan>-in user <tspan x="948.45" dy="1.2em" class="st19">(ICurrentUser)</tspan></text>		</g>
 		<g id="shape35-202" v:mID="35" v:groupContext="shape" transform="translate(223.2,-417.6)">
@@ -399,7 +399,7 @@
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="21.6" cy="972" width="36" height="0"/>
 			<path d="M0 972 L32.64 972" class="st24"/>
-			<rect v:rectContext="textBkgnd" x="14.1507" y="967.2" width="14.8983" height="9.59985" class="st28"/>
+			<rect v:rectContext="textBkgnd" x="14.1507" y="967.2" width="14.8983" height="9.59985" class="st26"/>
 			<text x="14.15" y="974.4" class="st27" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Calls</text>		</g>
 		<g id="shape36-209" v:mID="36" v:groupContext="shape" transform="translate(424.8,-417.6)">
 			<title>Sheet.36</title>
@@ -407,7 +407,7 @@
 			<v:textBlock v:margins="rect(2,2,2,2)"/>
 			<v:textRect cx="21.6" cy="972" width="36" height="0"/>
 			<path d="M0 972 L32.64 972" class="st24"/>
-			<rect v:rectContext="textBkgnd" x="14.1507" y="967.2" width="14.8983" height="9.59985" class="st28"/>
+			<rect v:rectContext="textBkgnd" x="14.1507" y="967.2" width="14.8983" height="9.59985" class="st26"/>
 			<text x="14.15" y="974.4" class="st27" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Calls</text>		</g>
 		<g id="shape37-216" v:mID="37" v:groupContext="shape" transform="translate(626.4,-417.6)">
 			<title>Sheet.37</title>
@@ -490,7 +490,7 @@
 			<v:textRect cx="43.2" cy="972" width="86.4" height="0" transform="rotate(-90)"/>
 			<path d="M0 972 L47.04 972" class="st24"/>
 			<rect v:rectContext="textBkgnd" x="-1010.95" y="38.4001" width="77.9016" height="9.59985" transform="rotate(-90)"
-					class="st26"/>
+					class="st28"/>
 			<text x="-1010.95" y="45.6" transform="rotate(-90)" class="st27" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Reads and writes «SQL»</text>		</g>
 		<g id="group53-282" transform="translate(601.2,-456.48)" v:mID="53" v:groupContext="group">
 			<title>Key.Secrets.WebService</title>
