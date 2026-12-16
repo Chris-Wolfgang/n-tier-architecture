@@ -18,7 +18,7 @@ of the page.
 | Dashed, rose-edged, pale-rose region with a title | Where code runs, not a deliverable: the **Browser** region holds the browser-run UIs (Blazor WebAssembly, React), whose files the Web UI host serves. |
 | Pale-orange panel with an orange edge | Repository catalog, on page 2: the Relational and Document repository panels. |
 | Off-page reference (pentagon pointing down) | The flow continues on another page, and the label names what is on the other side: each `<Aggregate>Repository` points to the Repository catalog on page 2, and page 2's "<Aggregate>Repository (page 1)" references lead into the relational and document repositories. `SyncService` points to Offline sync on page 3, and page 3's "Overview (page 1)" leads back. Clicking one jumps to the other page in Visio only. |
-| Plum group with technology icons | UI technology options for the desktop and mobile client (Windows Desktop: WPF, WinUI 3, Windows Forms, BlazorWebView; Cross Platform: MAUI, Blazor Hybrid). The Web UI and Web Service show their options as icons inside the container. |
+| Plum group with technology icons | UI technology options for the desktop and mobile client (Windows Desktop: WPF, WinUI 3, Windows Forms, Blazor Hybrid (WPF / WinForms); Cross Platform: MAUI, Blazor Hybrid (MAUI)). The Web UI and Web Service show their options as icons inside the container. |
 | Grey box | Data store |
 | Yellow box | Note. Yellow is used for nothing else. |
 | Dashed line, hollow triangle | Implements (UML realization), pointing at the interface |

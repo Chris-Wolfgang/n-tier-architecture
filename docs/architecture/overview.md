@@ -8,7 +8,7 @@ The diagram has four containers. Each one is a separate deliverable, built and d
 
 | Container | What it is | Has its own BLL and DAL? |
 |---|---|---|
-| Client Application | Desktop and mobile app: WPF, WinUI 3, Windows Forms, BlazorWebView, MAUI or Blazor Hybrid | Yes, so it can work offline against SQLite |
+| Client Application | Desktop and mobile app: WPF, WinUI 3, Windows Forms, MAUI, or Blazor Hybrid hosted in WPF, Windows Forms or MAUI | Yes, so it can work offline against SQLite |
 | Web UI | Server-rendered: MVC, Razor or Blazor Server. Browser-run: Blazor WebAssembly or React, through the Web UI's BFF host | No. It calls the Web Service. |
 | Web Service | The backend: Minimal API, Controller API or gRPC host | Yes. This is the only tier that touches the server databases. |
 | Console ETL | Batch loads | No. It always calls the Web Service, so the server's business rules and authorization apply to every load. |
