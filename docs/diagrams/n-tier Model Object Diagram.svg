@@ -2027,13 +2027,13 @@
 					<text x="6" y="2440.35" class="st3" v:langID="1033"><v:paragraph/><v:tabList/>ETL</text>				</g>
 			</g>
 		</g>
-		<g id="shape49-138" v:mID="49" v:groupContext="shape" v:layerMember="1" transform="translate(427.282,-1941.09)">
+		<g id="shape49-138" v:mID="49" v:groupContext="shape" v:layerMember="1" transform="translate(445.282,-1907.79)">
 			<title>Dynamic connector.49</title>
-			<path d="M9 2448 L9 2514.46" class="st18"/>
+			<path d="M-9 2448 L-9 2481.15" class="st18"/>
 		</g>
-		<g id="shape54-144" v:mID="54" v:groupContext="shape" v:layerMember="1" transform="translate(517.32,-1941.09)">
+		<g id="shape54-144" v:mID="54" v:groupContext="shape" v:layerMember="1" transform="translate(517.32,-1907.79)">
 			<title>Dynamic connector.54</title>
-			<path d="M9 2448 L9 2514.46" class="st18"/>
+			<path d="M9 2448 L9 2481.15" class="st18"/>
 		</g>
 		<g id="group68-149" transform="translate(328.5,-148.259)" v:mID="68" v:groupContext="group">
 			<v:custProps>
@@ -2299,9 +2299,9 @@
 			</v:userDefs>
 			<path d="M0 2434.5 A13.5 13.5 0 0 1 27 2434.5 A13.5 13.5 0 1 1 0 2434.5 Z" class="st27"/>
 		</g>
-		<g id="shape408-296" v:mID="408" v:groupContext="shape" v:layerMember="1" transform="translate(337.32,-1941.09)">
+		<g id="shape408-296" v:mID="408" v:groupContext="shape" v:layerMember="1" transform="translate(337.32,-1907.79)">
 			<title>Dynamic connector.408</title>
-			<path d="M9 2448 L9 2514.45" class="st18"/>
+			<path d="M9 2448 L9 2481.15" class="st18"/>
 		</g>
 		<g id="shape409-301" v:mID="409" v:groupContext="shape" v:layerMember="1" transform="translate(359.82,-1863.1)">
 			<title>Dynamic connector.409</title>
@@ -6459,9 +6459,9 @@
 				<text x="-3.1" y="2458.8" class="st5" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Blazor Hybrid<v:newlineChar/><tspan
 							x="-15.26" dy="1.2em" class="st43">(WPF / WinForms)</tspan></text>			</g>
 		</g>
-		<g id="shape3247-1249" v:mID="3247" v:groupContext="shape" v:layerMember="1" transform="translate(607.32,-1941.09)">
+		<g id="shape3247-1249" v:mID="3247" v:groupContext="shape" v:layerMember="1" transform="translate(607.32,-1907.79)">
 			<title>Dynamic connector.3247</title>
-			<path d="M9 2448 L9 2514.46" class="st18"/>
+			<path d="M9 2448 L9 2481.15" class="st18"/>
 		</g>
 		<g id="group3256-1254" transform="translate(1228.5,-2034.81)" v:mID="3256" v:groupContext="group">
 			<title>Application, Web.3248</title>
