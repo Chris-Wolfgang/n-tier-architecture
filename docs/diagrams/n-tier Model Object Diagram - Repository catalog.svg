@@ -23,9 +23,9 @@
 		.st5 {fill:#000000;font-family:Calibri;font-size:1.00001em}
 		.st6 {marker-end:url(#mrkr4-43);stroke:#0070c0;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
 		.st7 {fill:#0070c0;fill-opacity:1;stroke:#0070c0;stroke-opacity:1;stroke-width:0.54347826086957}
-		.st8 {fill:#ffffff;stroke:none;stroke-linecap:butt}
+		.st8 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:7.2}
 		.st9 {fill:#000000;font-family:Calibri;font-size:0.583328em}
-		.st10 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:7.2}
+		.st10 {fill:#ffffff;stroke:none;stroke-linecap:butt}
 		.st11 {fill:#000000;font-family:Calibri;font-size:0.833336em}
 		.st12 {fill:#000000;font-family:Calibri;font-size:0.666664em}
 		.st13 {fill:#d8d8d8;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
@@ -840,7 +840,7 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="219.719" cy="1224" width="40" height="17.6036"/>
 			<path d="M0 1224 L280.8 1224 L280.8 1375.6" class="st15"/>
-			<rect v:rectContext="textBkgnd" x="214.215" y="1219.2" width="11.0078" height="9.59985" class="st10"/>
+			<rect v:rectContext="textBkgnd" x="214.215" y="1219.2" width="11.0078" height="9.59985" class="st8"/>
 			<text x="214.22" y="1226.4" class="st12" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Yes</text>		</g>
 		<g id="shape100-143" v:mID="100" v:groupContext="shape" v:layerMember="1" transform="translate(310.5,-808.56)">
 			<title>On-page reference.72</title>
@@ -891,7 +891,7 @@
 			<v:textBlock v:margins="rect(4,4,4,4)"/>
 			<v:textRect cx="7.2" cy="1245.92" width="40" height="17.6036"/>
 			<path d="M7.2 1224 L7.2 1260.8" class="st15"/>
-			<rect v:rectContext="textBkgnd" x="2.50862" y="1241.12" width="9.38287" height="9.59985" class="st10"/>
+			<rect v:rectContext="textBkgnd" x="2.50862" y="1241.12" width="9.38287" height="9.59985" class="st8"/>
 			<text x="2.51" y="1248.32" class="st12" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>No</text>		</g>
 		<g id="group106-164" transform="translate(133.451,-684.765)" v:mID="106" v:groupContext="group">
 			<title>Database Server.106</title>
@@ -2065,7 +2065,7 @@
 			<title>Dynamic connector.347</title>
 			<path d="M0 1224 L202.47 1224 L202.47 1249.06" class="st15"/>
 		</g>
-		<g id="shape67-805" v:mID="67" v:groupContext="shape" transform="translate(99.2625,-160.65)">
+		<g id="shape67-805" v:mID="67" v:groupContext="shape" transform="translate(96.075,-160.65)">
 			<title>Member.3764</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -2086,10 +2086,10 @@
 				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
-			<rect x="0" y="1206" width="135" height="18" class="st34"/>
-			<rect x="0" y="1206" width="135" height="18" class="st35"/>
+			<rect x="0" y="1206" width="141" height="18" class="st34"/>
+			<rect x="0" y="1206" width="141" height="18" class="st35"/>
 		</g>
-		<g id="shape68-808" v:mID="68" v:groupContext="shape" transform="translate(315.262,-160.65)">
+		<g id="shape68-808" v:mID="68" v:groupContext="shape" transform="translate(312.075,-160.65)">
 			<title>Member.3770</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -2110,10 +2110,10 @@
 				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
-			<rect x="0" y="1206" width="135" height="18" class="st34"/>
-			<rect x="0" y="1206" width="135" height="18" class="st35"/>
+			<rect x="0" y="1206" width="141" height="18" class="st34"/>
+			<rect x="0" y="1206" width="141" height="18" class="st35"/>
 		</g>
-		<g id="shape69-811" v:mID="69" v:groupContext="shape" transform="translate(531.262,-160.65)">
+		<g id="shape69-811" v:mID="69" v:groupContext="shape" transform="translate(528.075,-160.65)">
 			<title>Member.3776</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -2134,8 +2134,8 @@
 				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
-			<rect x="0" y="1206" width="135" height="18" class="st34"/>
-			<rect x="0" y="1206" width="135" height="18" class="st35"/>
+			<rect x="0" y="1206" width="141" height="18" class="st34"/>
+			<rect x="0" y="1206" width="141" height="18" class="st35"/>
 		</g>
 		<g id="shape70-814" v:mID="70" v:groupContext="shape" transform="translate(126,-436.788)">
 			<title>Member.4263</title>
@@ -2204,7 +2204,7 @@
 						class="st38">ns </tspan><tspan x="27" dy="1.204em" class="st38">the new ETag)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.211em" class="st37" v:isBullet="true">·</tspan> <tspan class="st38">Task DeleteAsync(TId id, string? etag = null, CancellationToken ct = default)<v:newlineChar/><v:paragraph/></tspan><tspan
 						x="9" dy="1.204em" class="st38">(defined in Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
-		<g id="shape104-834" v:mID="104" v:groupContext="shape" transform="translate(148.687,-987.21)">
+		<g id="shape104-834" v:mID="104" v:groupContext="shape" transform="translate(145.5,-987.21)">
 			<title>Member.3742</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -2225,10 +2225,10 @@
 				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
-			<rect x="0" y="1206" width="135" height="18" class="st34"/>
-			<rect x="0" y="1206" width="135" height="18" class="st35"/>
+			<rect x="0" y="1206" width="141" height="18" class="st34"/>
+			<rect x="0" y="1206" width="141" height="18" class="st35"/>
 		</g>
-		<g id="shape105-837" v:mID="105" v:groupContext="shape" transform="translate(364.687,-987.21)">
+		<g id="shape105-837" v:mID="105" v:groupContext="shape" transform="translate(361.5,-987.21)">
 			<title>Member.3748</title>
 			<v:userDefs>
 				<v:ud v:nameU="msvShapeCategories" v:prompt="" v:val="VT4(Member)"/>
@@ -2249,8 +2249,8 @@
 				<v:ud v:nameU="BackLineColor" v:prompt="" v:val="VT5(#000000)"/>
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(1):5"/>
 			</v:userDefs>
-			<rect x="0" y="1206" width="135" height="18" class="st34"/>
-			<rect x="0" y="1206" width="135" height="18" class="st35"/>
+			<rect x="0" y="1206" width="141" height="18" class="st34"/>
+			<rect x="0" y="1206" width="141" height="18" class="st35"/>
 		</g>
 	</g>
 </svg>
