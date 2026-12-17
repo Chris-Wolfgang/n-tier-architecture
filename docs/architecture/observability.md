@@ -72,4 +72,35 @@ a stuck instance and to route traffic only to ready ones (see [Deployment](deplo
 
 ## Sampling
 
-Every trace that contains an error is kept. The rest are sampled.
+Decided on [#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) (A11).
+
+**The server decides, not the caller.** The sampled flag in an incoming `traceparent` comes from the
+client. A client without OpenTelemetry sends "not sampled", and the SDK's default `ParentBased`
+sampler would then record nothing for its calls; any client could also force full recording by sending
+"sampled". So the Web Service ignores the caller's flag:
+
+```csharp
+var ratio = new TraceIdRatioBasedSampler(0.10);
+tracing.SetSampler(new ParentBasedSampler(
+    rootSampler: ratio,
+    remoteParentSampled: ratio,
+    remoteParentNotSampled: ratio));
+```
+
+Spans inside the server still follow their in-process parent, so a trace stays whole on the server.
+The ratio is decided from the trace ID, so services with the same ratio agree. A trace may then lack
+the client's root span; that is expected.
+
+**Keeping every trace with an error needs tail sampling.** A head sampler decides when a trace starts,
+before anyone knows it will fail. Where errors must always be kept:
+
+- **An OpenTelemetry Collector is part of the deployment.** Services export every span (`AlwaysOn`,
+  still ignoring the caller's flag), and the Collector's `tail_sampling` processor keeps every trace
+  with an error, every trace slower than a threshold, and a percentage of the rest.
+- **With more than one Collector instance,** a load-balancing exporter in front routes by trace ID, so
+  all of a trace's spans reach the same instance.
+- **A small deployment may skip the Collector and keep everything,** which keeps every error too. The
+  ratio sampler above without a Collector keeps errors only at the ratio.
+
+**The trace ID is in every log line,** so an error is still found in the logs when its trace was
+sampled out.
