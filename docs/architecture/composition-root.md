@@ -64,8 +64,8 @@ first; each class calls the next.
 | | Cache off | `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
 | | Cache on | `ServiceCacheProxy` → `GrpcRemoteProxy` or `WebApiRemoteProxy` → the Web Service |
 | Web Service | Fakes | `FakeService` |
-| | Cache off | `AuthorizationProxy` → `ValidationProxy` → `Service` |
-| | Cache on | `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` → `Service` |
+| | Cache off | `AuthorizationProxy` → `ValidationProxy` → `IdempotencyProxy` → `Service` |
+| | Cache on | `AuthorizationProxy` → `ValidationProxy` → `IdempotencyProxy` → `ServiceCacheProxy` → `Service` |
 
 - **A remote chain stops at the proxy.** The call crosses the wire (`«gRPC»` or `«HTTPS / REST»`), and
   the Web Service then runs its own chain from the Web Service rows. "Use gRPC?" picks which proxy.
@@ -100,12 +100,14 @@ if (cacheEnabled)
 {
     services.Decorate<IService, ServiceCacheProxy>();
 }
+services.Decorate<IService, IdempotencyProxy>();
 services.Decorate<IService, ValidationProxy>();
 services.Decorate<IService, AuthorizationProxy>();
 ```
 
-A caller resolving `IService` gets `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` →
-`Service`, the order explained in [Validation](errors.md#validation). With the cache off, the
+A caller resolving `IService` gets `AuthorizationProxy` → `ValidationProxy` → `IdempotencyProxy` →
+`ServiceCacheProxy` → `Service`, the order explained in [Validation](errors.md#validation) and
+[Idempotency keys](remote-proxies.md#idempotency-keys). With the cache off, the
 `ServiceCacheProxy` link is simply missing. `cacheEnabled` comes from configuration and is read here,
 once.
 

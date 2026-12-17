@@ -271,12 +271,24 @@ signatures don't change.
 - **One exception for a conflict.** Both implementations throw `ConcurrencyConflictException`, defined
   in `Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks and EF and Dapper behave
   alike. The service catches it and returns a `ServiceResult` failure ("changed by someone else").
+- **The version is an opaque `Version` value type.** On SQL Server it wraps the `rowversion` bytes;
+  on other products it wraps the application's counter. Callers only pass it back.
+- **Every write to an existing aggregate takes the version the caller saw**
+  ([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A5). Update methods carry it
+  in the entity or DTO, and commands take it as a parameter, for example
+  `CancelOrderAsync(OrderId id, Version expected)`. Creates take none.
+- **The repository checks that version, not the one it loaded.** A use case loads the aggregate and
+  changes it, so EF's original value would be the database's current version and the check would
+  always pass. The repository sets `Entry(e).Property(x => x.Version).OriginalValue = expected` before
+  saving, so a version that moved since the caller read it is a conflict.
 - **The version travels with the data.** The Web API sends an `ETag` on reads and requires `If-Match`
   on writes; a stale write gets 412 Precondition Failed. gRPC messages carry a `version` field. Offline
-  sync records the version in each outbox entry.
-- **`DeleteByIdAsync(ids)` is unconditional:** delete by ID always wins, with no version check.
-  `DeleteAsync(items)` checks the versions of the items passed, like the optional `etag` on the
-  document `DeleteAsync`.
+  sync records the base version in each outbox entry, and the push passes it to the update (see
+  [Applying a push](offline-sync.md#applying-a-push)).
+- **A user's delete is conditional:** `DeleteAsync(items)` checks the versions of the items passed,
+  like the optional `etag` on the document `DeleteAsync`. **`DeleteByIdUncheckedAsync(ids)`** deletes
+  by ID with no version check, and is only for system jobs such as retention, never for a user's
+  request.
 
 ## The unit of work
 
