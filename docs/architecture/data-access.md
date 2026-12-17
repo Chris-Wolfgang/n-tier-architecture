@@ -324,6 +324,10 @@ Task<int> SaveChangesAsync(CancellationToken ct = default);
   Cosmos DB, with an ETag), so there are no cross-document transactions and no `IUnitOfWork`.
 - **Offline writes on desktop and mobile** add an outbox entry through `OutboxRepositoryProxy`, and the same
   `SaveChangesAsync` writes the data and the outbox entry in one transaction.
+- **After-commit work is registered on it.** `RepositoryCacheProxy` hands the unit of work the cache
+  tags its writes affect, and `SaveChangesAsync` evicts them after the commit succeeds. Each eviction
+  catches its own failure, so it never turns a successful commit into a failure (see
+  [Eviction](caching.md#eviction)).
 
 The diagram draws `IUnitOfWork` as an orange UML `<<Interface>>` box below the repository interfaces,
 like every other contract, and with no RR / SR / WR marker, because it is not a repository

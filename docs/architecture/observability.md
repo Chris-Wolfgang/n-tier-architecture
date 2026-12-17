@@ -49,6 +49,7 @@ database call. On top of that:
 | Metric | Emitted by |
 |---|---|
 | Cache hit ratio | `ServiceCacheProxy`, `RepositoryCacheProxy` |
+| Cache eviction failures (`cache.eviction.failures`), alerted on any | `ServiceCacheProxy`, `RepositoryCacheProxy` (see [Eviction](caching.md#eviction)) |
 | Circuit-breaker state | the HttpClient resilience pipeline of the remote proxies |
 | Outbox depth and sync lag | the desktop and mobile client ([Offline sync](offline-sync.md)) |
 | Rows processed per run | the Console ETL |

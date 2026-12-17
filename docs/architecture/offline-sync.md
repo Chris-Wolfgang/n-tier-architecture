@@ -266,7 +266,8 @@ Operations that aren't field changes, such as submitting an order (which assigns
   rejected as "not authorized" at push time and discarded when the record is removed, and the user is
   told why.
 - **Pulled changes are applied through a plain, non-auditing context** on the client, so they aren't
-  recorded as this device's own edits.
+  recorded as this device's own edits. Applying a page evicts the cached copies of its aggregates (see
+  [Caching](caching.md#the-desktop-and-mobile-client)).
 
 **The first sync on a new device** is a normal pull with no token (from the beginning), paged until
 caught up. Pages are in cursor order, so a row edited during the download comes back on a later page
