@@ -192,7 +192,8 @@ so every client follows the same rules whatever version it runs:
 
 - **A. Server wins.** The push is rejected with the server's current copy; the client takes it.
 - **B. The user chooses.** The same rejection; the user either discards their change or resends it with
-  `overwrite: true, expectedVersion: 14`, the version they were shown. If someone saved v15 in the
+  `overwrite: true, expectedVersion: 14`, the version they were shown. A resend is a new outbox entry
+  with a new idempotency key. If someone saved v15 in the
   meantime, the overwrite is rejected again with v15, so nobody overwrites a change they never saw.
   The server refuses an overwrite when the aggregate's policy doesn't allow it.
 - **C. Manual merge.** The client shows four columns: field name, my value, original value, server
@@ -221,7 +222,8 @@ what the client offers.
 ([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A3).
 
 - **The chain:** for each entry, the push handler calls `AuthorizationProxy` → `ValidationProxy` →
-  `Service` → cache proxy → repository → unit of work, the same chain as an online write. Input rules,
+  `IdempotencyProxy` → `Service` → cache proxy → repository → unit of work, the same chain as an online
+  write, with the entry's idempotency key and base version. Input rules,
   business rules, authorization (including the owner check), cache eviction, the version check and
   change tracking all run as normal.
 - **The context:** the same `AppDbContext` class and entity configuration, built without the audit

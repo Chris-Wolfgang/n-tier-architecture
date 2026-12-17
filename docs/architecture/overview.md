@@ -43,6 +43,8 @@ that implements it:
   request and short-circuits with a `ServiceResult` Validation error and its field errors.
   `ServiceCacheProxy` is optional. The desktop and mobile client's local chain uses the same order,
   with or without the cache; an online-only client puts the cache around the remote proxy instead;
+- `IdempotencyProxy`: on the Web Service only, between `ValidationProxy` and the cache. It records
+  each write's idempotency key in the write's own transaction;
 - `GrpcRemoteProxy` and `WebApiRemoteProxy`: call the Web Service across the wire. Their resilience
   (timeout, retry, circuit breaker) is configured in the HttpClient pipeline, not added as another
   `IService` decorator, and every write carries an idempotency key so a retried write is applied once;

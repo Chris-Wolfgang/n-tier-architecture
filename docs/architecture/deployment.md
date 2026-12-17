@@ -48,12 +48,14 @@ Envoy, YARP, or an ingress with gRPC support), or client-side load balancing in 
 ### The ETL host
 
 Two copies must never run the same job. Use a queue with competing consumers, or a lease or distributed
-lock. Idempotency keys (see [Resilience](remote-proxies.md)) make a duplicate run safe.
+lock. Idempotency keys derived from the job, the source record and its version (see
+[Idempotency keys](remote-proxies.md#idempotency-keys)) make a duplicate run safe.
 
 ### Offline sync
 
-A retried push may land on any instance. The outbox idempotency keys keep that safe, so the server
-stores them durably, never only in memory. See [Offline sync](offline-sync.md).
+A retried push may land on any instance. The outbox idempotency keys keep that safe, because the
+server stores them in the database in the same transaction as the write, never only in memory (see
+[Idempotency keys](remote-proxies.md#idempotency-keys)). See [Offline sync](offline-sync.md).
 
 ### Autoscaling signals
 

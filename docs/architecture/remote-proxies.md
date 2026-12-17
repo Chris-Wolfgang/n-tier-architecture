@@ -38,10 +38,10 @@ proxy has **exactly one retry owner**, because two retry layers multiply the att
   owner instead, and no HTTP retry handler is added to its `HttpClient`. The circuit breaker is a
   client interceptor that counts failed gRPC status codes (`Unavailable`, `DeadlineExceeded`).
 - **Only what is safe to repeat is retried.** Reads are always safe. Every write carries an
-  **idempotency key**, unique per operation and sent as a header or gRPC metadata. The Web Service
-  records the keys it has processed and returns the original outcome for a repeat, so a retried write
-  is applied once. gRPC sends every call as an HTTP POST, so it is the key, not the HTTP method, that
-  makes a call safe to retry. The offline-sync outbox uses the same keys.
+  **idempotency key**, unique per operation and sent as a header or gRPC metadata, so a retried write
+  is applied once (see [Idempotency keys](#idempotency-keys)). gRPC sends every call as an HTTP POST,
+  so it is the key, not the HTTP method, that makes a call safe to retry. The offline-sync outbox uses
+  the same keys.
 - **No retry once a stream has started.** `IAsyncEnumerable` members and gRPC server streams retry
   only before the first item. The gRPC retry policy already behaves this way: a call stops being
   retried once it is committed, which happens when the server sends its response headers. After that,
@@ -66,9 +66,43 @@ Data access has its own retries: EF Core uses its execution strategy (`EnableRet
 transient database errors, and with `IUnitOfWork` the whole unit runs inside the strategy, so a retry
 never replays half a unit (see [The unit of work](data-access.md#the-unit-of-work)). Dapper uses a resilience pipeline around the connection and command.
 
-Still open for the example application
-([#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24)): how long the Web Service
-keeps processed idempotency keys.
+### Idempotency keys
+
+The Web Service records each key **in the same transaction as the write**, so "the key is recorded"
+always means "the write committed"
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A4):
+
+1. **`IdempotencyProxy` owns them.** It is an `IService` decorator on the Web Service, between
+   `ValidationProxy` and `Service`, so a request that fails validation is never recorded, and a retry
+   is validated again. Clients' local chains don't have it, because nothing local crosses a network.
+2. **The key row commits with the data.** The proxy adds an `IdempotencyKey(UserId, Key, RequestHash,
+   CreatedAt)` row to the scoped unit of work and calls `Service`; the service's own
+   `SaveChangesAsync` commits the row with the write. If the service fails (a business rule, a
+   transient error, a rollback), the key row goes with it, so only writes that happened are recorded.
+3. **The outcome is stored after the commit,** in a small second write that is allowed to be lost. A
+   repeat that finds the key:
+   - returns the stored outcome;
+   - with no stored outcome, returns success built from the current state, because the write is known
+     to have committed;
+   - with a different request hash, returns `Validation` ("idempotency key reused for a different
+     request").
+4. **A duplicate still in flight** hits the unique constraint at commit. It gets `Unavailable` with
+   retry-after, so the client retries and then finds the key.
+5. **Keys are unique per user** (`UserId`, `Key`), so a key can't be replayed under another identity.
+6. **Keys are kept at least as long as the longest supported offline period,** because a device can
+   lose a reply and stay offline for weeks. A purge job deletes older keys. The exact period is set
+   with the example application
+   ([#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24)).
+7. **A conflict resolution resend is a new entry with a new key** (see
+   [Conflicts](offline-sync.md#conflicts)); the old key would only replay the rejection.
+8. **The Console ETL derives its keys** from a hash of the job, the source record's ID and the source
+   record's version. A duplicate run is a no-op, and a real change at the source still applies.
+9. **Document stores have no unit of work,** so there the recent keys are kept in the aggregate's own
+   document and written atomically with it. This is to be confirmed per product in
+   [#24](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/24).
+
+Rejected: host middleware that records keys (it sits outside the unit of work, so it can't commit
+with the write), and storing transient failures (a repeat must try those again).
 
 ## Trace IDs
 

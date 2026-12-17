@@ -123,8 +123,8 @@ sequenceDiagram
   [Trace IDs](remote-proxies.md#trace-ids)), so any attempt that did reach the server was logged
   there under the same ID.
 - **The retry is safe** because the write carries an idempotency key: if a reply was lost, the Web
-  Service returns the original outcome instead of applying the write twice (see
-  [Resilience](remote-proxies.md#resilience)).
+  Service finds the key, which committed with the write, and returns the original outcome instead of
+  applying the write twice (see [Idempotency keys](remote-proxies.md#idempotency-keys)).
 - **Which layer turns the timeout or open circuit into `ErrorCode.Unavailable`** is still open (see
   [Not decided yet](#not-decided-yet)), so the diagram doesn't pick one.
 - **With `GrpcRemoteProxy`** the steps are the same, but the statuses are gRPC ones
@@ -150,9 +150,11 @@ A UI shows the trace ID only where the user has to contact support:
 Validation runs in `ValidationProxy`, an `IService` decorator built on FluentValidation. Because it is a
 decorator, every way in (Web API, gRPC, in-process) passes through it.
 
-- **Order:** `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` → `Service`.
-  Authorization runs first, so a caller who isn't allowed in can't probe the validation rules.
-  Validation runs before the cache, so bad requests never reach it.
+- **Order:** `AuthorizationProxy` → `ValidationProxy` → `ServiceCacheProxy` → `Service`. On the Web
+  Service, `IdempotencyProxy` sits between `ValidationProxy` and the cache (see
+  [Idempotency keys](remote-proxies.md#idempotency-keys)). Authorization runs first, so a caller who
+  isn't allowed in can't probe the validation rules. Validation runs before the cache, so bad requests
+  never reach it.
 - **Input rules** are checked from the request alone: required fields, lengths, formats, ranges and
   checks across fields. There is one `AbstractValidator<TRequest>` per request type. A failure
   short-circuits with `ErrorCode.Validation` and field `Errors`; the service is never called.
