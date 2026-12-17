@@ -104,8 +104,7 @@ client's SQLite never needs one.
   `(ChangeSeq, Id)`.
 - **Audit headers carry the same `ChangeSeq`** as the change they record.
 - **Long transactions.** Batch work commits in chunks of at most N aggregates (for example 500). The
-  counter update has a short lock timeout; a timeout is transient and is retried with the rest of the
-  commit (see [The unit of work](data-access.md#the-unit-of-work)). Pulls never touch the counter, and
+  counter update has a short lock timeout; a timeout is transient and the whole commit is retried (see [The unit of work](data-access.md#the-unit-of-work)). Pulls never touch the counter, and
   different aggregate types never block each other.
 - **Only writes through the unit of work are stamped.** A manual fix in SQL must bump the counter too,
   or devices never see it.
