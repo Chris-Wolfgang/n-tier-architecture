@@ -89,6 +89,36 @@ first; each class calls the next.
 - **The names are generic.** An aggregate with named queries registers its own subclasses, for
   example `OrderRepositoryCacheProxy` and `FakeOrderRepository`.
 
+## Lifetimes per host
+
+"Scoped" means one scope per request on a server. A desktop or mobile app has no requests, so without
+a rule every scoped service would be resolved from the root and live as long as the app: the UI and
+`SyncService` would share one `DbContext` (the `IUnitOfWork`), which isn't thread-safe, and a failed save
+would leave tracked changes behind for the next action
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A6).
+
+| Host | One scope per |
+|---|---|
+| Web Service, Web UI's BFF | Request (the ASP.NET Core default) |
+| Desktop and mobile client | Use case: each UI action creates `IServiceScopeFactory.CreateAsyncScope()`, resolves `IService` from it, and disposes it when done |
+| Blazor Server | Use case, as on the client, because its own scope lasts as long as the circuit |
+| `SyncService` | Pushed outbox entry, and pull page: each is its own unit of work |
+| Console ETL | Batch |
+
+- **The chain is the same as on the server.** Inside a use case's scope, the client resolves the same
+  `IService` chain and gets its own unit of work, so the push and online rules apply unchanged.
+- **View models never hold a scoped service.** They get a small use-case runner that creates the scope,
+  runs the call and disposes it.
+- **Singletons:** caches, `IHttpClientFactory`, configuration and the outbox signal. A singleton never
+  holds a scoped service.
+- **Every host turns on `ValidateScopes` and `ValidateOnBuild`,** so a singleton that captures a
+  scoped service fails at startup instead of misbehaving later.
+- **The client's SQLite uses WAL mode and a busy timeout,** because the UI and sync now write through
+  separate contexts.
+
+Rejected: `IDbContextFactory` alone (the rest of the chain would still live as long as the app), and a
+scope per window or page (it lives too long, with the same shared-context problem).
+
 ## Example: the Web Service
 
 This example uses [Scrutor](https://github.com/khellang/Scrutor)'s `Decorate`. Each `Decorate` wraps

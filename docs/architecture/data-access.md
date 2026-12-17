@@ -2,11 +2,11 @@
 
 [Back to the index](README.md)
 
-These rules apply to the relational repositories (EF and Dapper). Document repositories (Cosmos DB,
+These rules apply to the relational repositories (EF, and Dapper for reads). Document repositories (Cosmos DB,
 MongoDB, CouchDB) implement no search, save whole aggregates and use ETags instead; the Document
 repositories panel on page 2 of the diagram (the repository catalog) summarizes them.
 
-On page 2, the Relational repositories panel shows the one choice EF and Dapper share: an in-process
+On page 2, the Relational repositories panel shows the one choice every relational repository makes: an in-process
 database (SQLite, opened by the app itself) or a database server reached over the network (SQL Server,
 PostgreSQL, MySQL, MariaDB). Server icons mark the databases reached over the network; the SQLite
 cylinder is a file the app opens in its own process.
@@ -18,8 +18,21 @@ aggregate's repository interface on [page 1](overview.md).
 
 ### Relational repositories
 
-EF and Dapper implement the same three interfaces, and `IUnitOfWork` applies. Either one works with any
-of these databases. An app is built for the database its company runs, and uses that product's best
+**EF owns every write**, and `IUnitOfWork` applies
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A7). EF implements all three
+interfaces. Reads default to EF with `AsNoTracking()` and projections. **Dapper is an option for later,
+for reads only:** a `DapperRepository` implements just the read interfaces, behind a query that has been
+measured as slow. There is no Dapper unit of work and no Dapper `IWriteOnlyRepository`.
+
+- **Why:** published benchmarks put Dapper well ahead of tracked EF queries, but close to EF with
+  `AsNoTracking()` and projections. In a line-of-business app the round trip and the query plan
+  usually cost more than either library's mapping, so Dapper pays off for a hand-tuned report or
+  search, not across the board.
+- **A write loads through EF.** A write use case loads the aggregate with tracking through
+  `IWriteOnlyRepository.GetForUpdateAsync`, changes it, and commits through `IUnitOfWork`, so a read
+  interface implemented by Dapper never hands a write its data.
+
+Either library works with any of these databases. An app is built for the database its company runs, and uses that product's best
 features: being able to switch product is not a goal (see
 [Storage is chosen per aggregate](overview.md#storage-is-chosen-per-aggregate)). Where a rule differs by
 product, these pages say so.
@@ -43,7 +56,7 @@ classDiagram
     EFRepository ..|> IWriteOnlyRepository
     DapperRepository ..|> IReadOnlyRepository
     DapperRepository ..|> ISearchableRepository
-    DapperRepository ..|> IWriteOnlyRepository
+    note for DapperRepository "Optional, reads only"
     class Sqlite["SQLite (client, offline)"] {
         <<database>>
     }
@@ -264,13 +277,11 @@ signatures don't change.
   (`IsRowVersion()` in EF), which the engine changes on every write. Other products use a version the
   application manages (an integer or a GUID that changes on every write). The client and the wire
   treat the version as an opaque value.
-- **EF and Dapper enforce it the same way.** In EF the property is a concurrency token; an
-  application-managed version is bumped on save (for example by a `SaveChanges` interceptor). Dapper
-  runs
+- **EF enforces it.** The property is a concurrency token; an application-managed version is bumped
+  on save (for example by a `SaveChanges` interceptor). A raw SQL write, if one is ever needed, runs
   `UPDATE … WHERE Id = @Id AND Version = @Version` and checks the affected row count.
-- **One exception for a conflict.** Both implementations throw `ConcurrencyConflictException`, defined
-  in `Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks and EF and Dapper behave
-  alike. The service catches it and returns a `ServiceResult` failure ("changed by someone else").
+- **One exception for a conflict.** The repository throws `ConcurrencyConflictException`, defined in
+  `Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks. The service catches it and returns a `ServiceResult` failure ("changed by someone else").
 - **The version is an opaque `Version` value type.** On SQL Server it wraps the `rowversion` bytes;
   on other products it wraps the application's counter. Callers only pass it back.
 - **Every write to an existing aggregate takes the version the caller saw**
@@ -301,8 +312,14 @@ Task<int> SaveChangesAsync(CancellationToken ct = default);
 - **The service owns it.** Each use case calls `SaveChangesAsync` once, and that call commits every
   repository write in the use case as one transaction.
 - **Batches are all-or-nothing:** one concurrency conflict rolls back the whole `SaveChangesAsync`.
-- **Retries cover the whole unit.** EF runs the unit inside its execution strategy, so a transient
-  error never replays half a unit (see [Resilience](remote-proxies.md#resilience)).
+- **The commit is the retry unit.** `SaveChangesAsync` does all its work inside EF's execution
+  strategy: open a transaction, `SaveChangesAsync(acceptAllChangesOnSuccess: false)`, stamp the sync
+  cursor (see [Change tracking](offline-sync.md#change-tracking)), add the idempotency key row (see
+  [Idempotency keys](remote-proxies.md#idempotency-keys)), commit, then `AcceptAllChanges()`. A
+  transient error replays the whole transaction from the changes EF still tracks, never half of it.
+- **Reads earlier in the use case are not replayed.** The concurrency check (see
+  [Concurrency](#concurrency)) turns any stale read into a conflict. When the retries run out, the
+  result is `Unavailable`.
 - **Relational aggregates only.** Document repositories save each aggregate whole (one partition on
   Cosmos DB, with an ETag), so there are no cross-document transactions and no `IUnitOfWork`.
 - **Offline writes on desktop and mobile** add an outbox entry through `OutboxRepositoryProxy`, and the same
