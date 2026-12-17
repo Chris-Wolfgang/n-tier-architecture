@@ -68,6 +68,8 @@ host.
 Each aggregate has its own repository and store, for example a cart in a document database and an
 order in a relational one. The storage model is chosen at design time and stays fixed:
 
-- **Relational** (SQL Server, PostgreSQL, MySQL, MariaDB, SQLite): EF or Dapper. Switching product
-  means changing the provider and the connection string.
+- **Relational** (SQL Server, PostgreSQL, MySQL, MariaDB, SQLite): EF or Dapper. The design works on
+  any of them, and an app uses the best features of the one it runs on. A line-of-business app runs on
+  its company's database, so being able to switch product is not a goal; a vendor that supports several
+  databases decides which ones, and which features to hide behind interfaces.
 - **Document** (Cosmos DB, MongoDB, CouchDB): switching product means rewriting the repository.

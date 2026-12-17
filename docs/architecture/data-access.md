@@ -19,7 +19,10 @@ aggregate's repository interface on [page 1](overview.md).
 ### Relational repositories
 
 EF and Dapper implement the same three interfaces, and `IUnitOfWork` applies. Either one works with any
-of these databases: switching product means a new provider and connection string.
+of these databases. An app is built for the database its company runs, and uses that product's best
+features: being able to switch product is not a goal (see
+[Storage is chosen per aggregate](overview.md#storage-is-chosen-per-aggregate)). Where a rule differs by
+product, these pages say so.
 
 ```mermaid
 classDiagram
@@ -133,8 +136,15 @@ doesn't force one key type. The default is a GUID:
   `int` to `Guid` later means rewriting every foreign key, URL and stored reference; and a GUID can't
   be enumerated (owner checks still do the real protection).
 - **Readable numbers are separate from the key.** Users and support calls see a number the server
-  assigns, such as an `OrderNumber` from a database sequence when an order is submitted. It is a
-  unique column, `NULL` while the order is a draft, and never the key.
+  assigns, such as an `OrderNumber` when an order is submitted. It is a unique column, `NULL` while
+  the order is a draft, and never the key. Where it comes from depends on the product
+  ([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A2):
+  - **SQL Server, PostgreSQL and MariaDB:** a database sequence. Gaps (from rollbacks or the
+    sequence's cache) are acceptable for an order number.
+  - **MySQL and SQLite,** which have no sequences: a counter table, the same mechanism as the sync
+    counter (see [Change tracking](offline-sync.md#the-counter-row-every-product)).
+  - **Numbers that must have no gaps,** such as invoice numbers in some jurisdictions, use a counter
+    table on every product, because a rollback rolls the counter back too.
 
 **The storage cost.** A GUID is 16 bytes and an `int` 4, so each key value costs 12 bytes more: about
 12 MB per million rows in the table's own key, and another 12 MB in every index that holds it (each
@@ -250,11 +260,13 @@ depth. The UI may remember the cursors of pages it has loaded, so the user can g
 Relational aggregates use optimistic concurrency with a version on the entity. The repository
 signatures don't change.
 
-- **Every relational aggregate has a version column,** managed by the application (an integer or a
-  GUID that changes on every write). SQL Server's `rowversion` is not used: it exists only on SQL
-  Server and would break "switching product = provider + connection string".
-- **EF and Dapper enforce it the same way.** In EF the property is a concurrency token, bumped on save
-  (for example by a `SaveChanges` interceptor). Dapper runs
+- **Every relational aggregate has a version column.** On SQL Server it is a `rowversion`
+  (`IsRowVersion()` in EF), which the engine changes on every write. Other products use a version the
+  application manages (an integer or a GUID that changes on every write). The client and the wire
+  treat the version as an opaque value.
+- **EF and Dapper enforce it the same way.** In EF the property is a concurrency token; an
+  application-managed version is bumped on save (for example by a `SaveChanges` interceptor). Dapper
+  runs
   `UPDATE … WHERE Id = @Id AND Version = @Version` and checks the affected row count.
 - **One exception for a conflict.** Both implementations throw `ConcurrencyConflictException`, defined
   in `Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks and EF and Dapper behave
@@ -380,8 +392,11 @@ jobs:
 ## Schema changes and database rights
 
 - **At run time, a server app's database login can only read and write data** (`SELECT`, `INSERT`,
-  `UPDATE`, `DELETE`). A web or service host never calls `Migrate()`, `EnsureCreated()` or any other
-  schema-changing method at startup.
+  `UPDATE`, `DELETE`), plus the rights its product's features need: the right to use a sequence
+  (`UPDATE` on the sequence object on SQL Server, `USAGE` on PostgreSQL, `INSERT` on the sequence in
+  MariaDB) and, with SQL Server Change Tracking, `VIEW CHANGE TRACKING` on each synced table. A web or
+  service host never calls `Migrate()`, `EnsureCreated()` or any other schema-changing method at
+  startup.
 - **Schema changes are a deployment step,** run by the pipeline with a separate login that has the
   rights to change the schema, before the new version of the app starts: EF migration bundles or
   idempotent SQL scripts for the app's tables, and the audit library's own tool or scripts for audit
