@@ -31,10 +31,12 @@ and the pull across the bottom (8–9), with a key to the steps.
 
 - **`POST /api/v{n}/sync/push`** takes a batch of outbox entries.
 - **`GET /api/v{n}/sync/changes`** returns pages of changes since a token.
-- **Change tracking** in the database: `ChangeSeq` and soft delete (see
+- **Change tracking** in the database: a change cursor per product and soft delete (see
   [Change tracking](#change-tracking)).
 - **A conflict policy per aggregate type,** registered in the Web Service's composition root.
-- **`SyncApplyDbContext`**, a context used only by the push handler (see [Audit history](#audit-history)).
+- **The push handler,** which applies each entry through the normal `IService` chain with a
+  non-auditing context (see [Applying a push](#applying-a-push)). Sync runs on the Web Service's REST
+  host.
 
 ## The sync cycle
 
@@ -65,19 +67,97 @@ once (see [Resilience](remote-proxies.md#resilience)).
 
 ## Change tracking
 
-- **Every synced aggregate root's table has a `ChangeSeq` column,** set from a database sequence
-  whenever the aggregate's version changes, in the same EF `SaveChanges` interceptor or Dapper
-  `UPDATE` that bumps the version (see [Concurrency](data-access.md#concurrency)).
-- **Deletes are soft** (see [Soft delete](data-access.md#soft-delete)). A delete bumps the version and
-  `ChangeSeq`, so sync sees it as an ordinary change, and a restore does the same.
-- **A pull returns rows with `ChangeSeq` above the token,** for one aggregate type and only the
-  caller's rows, ordered by `ChangeSeq`. It skips the last few seconds (a settle delay), because
-  sequence values can commit out of order.
-- **Document stores** use their native change feeds instead (Cosmos DB change feed, MongoDB change
-  streams, CouchDB `_changes`).
-- Rejected: a separate change-log table (an extra insert per write, and it grows), `UpdatedAt`
-  timestamps (clock skew and ties), database-native CDC (product-specific), and a message bus (too large
-  a step for sync alone).
+A pull asks "what changed since my token?" The answer must never skip a change. A plain sequence or
+`rowversion` can't promise that on its own: values are taken when a row is written, not when the
+transaction commits, so a value can become visible after a higher one was already pulled. Each
+product therefore uses a cursor that only moves past committed changes
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A1):
+
+| Product | Cursor |
+|---|---|
+| SQL Server, Azure SQL | **Change Tracking** (recommended), or `rowversion` with `MIN_ACTIVE_ROWVERSION()` as a simpler alternative |
+| PostgreSQL, MySQL, MariaDB, SQLite | **A counter row per aggregate type** |
+| Cosmos DB, MongoDB, CouchDB | Their native change feeds (Cosmos DB change feed, MongoDB change streams, CouchDB `_changes`) |
+
+All the options sit behind one interface (for example `ISyncChangeTracker`), chosen in the Web
+Service's composition root per provider, like `IIdGenerator`. Only the server serves pulls, so the
+client's SQLite never needs one.
+
+- **Deletes are soft** (see [Soft delete](data-access.md#soft-delete)). A delete bumps the version, so
+  every cursor sees it as an ordinary change, and a restore does the same.
+- **A pull returns changes after the token,** for one aggregate type and only the caller's rows, in
+  cursor order. **History** (audit headers) uses the same cursor as the data, so one token covers both.
+
+### The counter row (every product)
+
+- **`SyncCounter(AggregateType, Value)`**, a table on the server. Each write transaction that changes
+  a synced aggregate runs `UPDATE SyncCounter SET Value = Value + 1 WHERE AggregateType = @t` and uses
+  the result as its `ChangeSeq`.
+- **It is taken last,** inside `SaveChangesAsync` just before the commit, and followed by one
+  `UPDATE … SET ChangeSeq = @n WHERE Id IN (…)` for the roots the transaction changed. The row lock is
+  held only from the counter update to the commit, so commit order equals `ChangeSeq` order.
+- **One number per transaction, per type.** Every root a transaction changes gets the same
+  `ChangeSeq`: A–D added one at a time get 1–4, and updating A–D in one transaction gives all four 5.
+  A rollback rolls back the increment, so there are no gaps.
+- **The pull token is `(ChangeSeq, Id)`,** so a page can stop partway through one transaction's rows.
+  The query is `WHERE (ChangeSeq, Id) > @token ORDER BY ChangeSeq, Id`, on an index over
+  `(ChangeSeq, Id)`.
+- **Audit headers carry the same `ChangeSeq`** as the change they record.
+- **Long transactions.** Batch work commits in chunks of at most N aggregates (for example 500). The
+  counter update has a short lock timeout; a timeout is transient and is retried with the rest of the
+  commit (see [The unit of work](data-access.md#the-unit-of-work)). Pulls never touch the counter, and
+  different aggregate types never block each other.
+- **Only writes through the unit of work are stamped.** A manual fix in SQL must bump the counter too,
+  or devices never see it.
+
+### SQL Server: Change Tracking (recommended)
+
+- **Setup, in migrations:** `ALLOW_SNAPSHOT_ISOLATION ON`, and Change Tracking on for the database,
+  each synced root table and the audit header table. Retention is set above the longest supported
+  offline period.
+- **A pull runs in one snapshot transaction:** check `CHANGE_TRACKING_MIN_VALID_VERSION()`, read
+  `CHANGE_TRACKING_CURRENT_VERSION()`, and query `CHANGETABLE(CHANGES <Root>, @token)` joined to the
+  table with the caller's owner filter. The new token is the current version read in that transaction.
+- **A token older than the minimum valid version** means a full re-pull, after the device has pushed
+  its outbox. That is safe, because a pull is an idempotent replace.
+- **No echo:** a push applies its changes `WITH CHANGE_TRACKING_CONTEXT(@deviceId)`, and the pull
+  leaves out rows whose `SYS_CHANGE_CONTEXT` is the caller's device.
+- **Column filter:** with column tracking on, `CHANGE_TRACKING_IS_COLUMN_IN_MASK` skips changes to
+  columns sync doesn't carry.
+- **History** comes from `CHANGETABLE` on the audit header table, with the same token.
+- **The runtime login** gains `VIEW CHANGE TRACKING` on each synced table.
+- **Pull from the primary;** readable secondaries are not covered here.
+- **Operations:** monitor the side tables and auto-cleanup, and keep snapshot transactions short,
+  because long ones anywhere on the instance hold back cleanup.
+
+Neither side waits: writers never queue on a counter, and a long transaction doesn't hold back pulls.
+Writes made outside the app are tracked by the engine. The costs are snapshot isolation, an extra
+right, side tables to watch, and a token that can expire.
+
+### SQL Server: `rowversion` (simpler alternative)
+
+For teams that don't want snapshot isolation or a token that can expire:
+
+- **The concurrency `rowversion` column** (see [Concurrency](data-access.md#concurrency)) is the cursor
+  too, converted to `long` for the token. The engine stamps it on every insert and update, and a
+  root's version bumps whenever a child changes.
+- **A pull reads only below the watermark:** `WHERE ChangeSeq > @token AND ChangeSeq <
+  MIN_ACTIVE_ROWVERSION() ORDER BY ChangeSeq`. `MIN_ACTIVE_ROWVERSION()` is the lowest value still held
+  by an open transaction, so nothing skipped can commit later.
+- **History:** the audit header table has its own `rowversion` column, pulled with the same watermark.
+- **Pull from the primary;** the watermark is local to each replica.
+- **The trade-off:** writers never wait, but any open transaction in the database, even on a table
+  sync doesn't use, holds pulls back for every aggregate type until it commits. Any update to a root
+  row causes a pull, including changes to columns sync doesn't carry.
+
+### Restores and moving product
+
+Restoring an older backup moves every cursor backward, and changing the cursor (for example moving off
+SQL Server) changes what a token means. Both reset every device's token, which means a full re-pull.
+
+**Rejected:** a separate change-log table (an extra insert per write, and it grows), `UpdatedAt`
+timestamps (clock skew and ties), a database sequence with a settle delay (sequence values commit out
+of order, so no delay is provably long enough), and a message bus (too large a step for sync alone).
 
 ## The outbox
 
@@ -134,6 +214,34 @@ what the client offers.
   longer allowed to make is rejected for that entry only and parked as "not authorized"; the only
   option is to discard it.
 
+## Applying a push
+
+**A push uses the same services and repositories as any other write. The only difference is that its
+`DbContext` has auditing turned off**
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A3).
+
+- **The chain:** for each entry, the push handler calls `AuthorizationProxy` → `ValidationProxy` →
+  `Service` → cache proxy → repository → unit of work, the same chain as an online write. Input rules,
+  business rules, authorization (including the owner check), cache eviction, the version check and
+  change tracking all run as normal.
+- **The context:** the same `AppDbContext` class and entity configuration, built without the audit
+  interceptor and registered only in the push handler's scope, so nothing else can resolve it. There is
+  one context type and one set of migrations.
+- **Field changes:** the push loads the aggregate, applies the net change from the entry, and calls
+  that aggregate's update method on `IService` (for example `UpdateOrderAsync`), so the merged aggregate
+  is validated and checked like any other update. Every synced aggregate's `IService` has that update
+  method.
+- **Authorization runs before any reply that carries server data,** such as the server's copy in a
+  conflict reply.
+- **A create whose ID already exists** (another user's row, or a soft-deleted one) is rejected, never
+  turned into an update.
+- **The device's history** is added on the same context, after the checks in
+  [Audit history](#audit-history), so it commits in the same transaction as the data.
+
+Operations that aren't field changes, such as submitting an order (which assigns an `OrderNumber`) or
+"add 5 to stock", are decided in
+[#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) (B10).
+
 ## Pulling changes
 
 - **One SQLite transaction per page,** covering the page's data, its history rows and its token. There
@@ -141,8 +249,8 @@ what the client offers.
   already committed stay, and the next pull resumes from the last committed token.
 - **Whole aggregates.** The server returns each changed aggregate complete (an order with all its
   lines) and the client replaces its local copy, writing the parent and then its children. An aggregate
-  is saved atomically on the server with one version and one `ChangeSeq`, so it is never split across
-  pages or seen half-applied on the client.
+  is saved atomically on the server with one version and one change position, so it is never split
+  across pages or seen half-applied on the client.
 - **No foreign keys between aggregates in the client database,** because an order can arrive on an
   earlier page than its customer. Foreign keys inside an aggregate stay. A first sync may pull
   aggregate types in dependency order (reference data, customers, orders), so the UI rarely shows a
@@ -160,8 +268,8 @@ what the client offers.
   recorded as this device's own edits.
 
 **The first sync on a new device** is a normal pull with no token (from the beginning), paged until
-caught up. Pages are ordered by `ChangeSeq`, so a row edited during the download comes back on a later
-page with its new value. A pull with no token skips deleted rows. A separate snapshot download is left
+caught up. Pages are in cursor order, so a row edited during the download comes back on a later page
+with its new value. A pull with no token skips deleted rows. A separate snapshot download is left
 for later, if a dataset outgrows paging.
 
 ## Audit history
@@ -176,11 +284,10 @@ too, so overwrites and merges are in that history.
 
 **The push carries that history, and the server imports it:**
 
-- The push handler applies the data through **`SyncApplyDbContext`**: a plain `DbContext`, not the
-  auditing one, that applies the same entity configurations as the main context and maps the audit
-  tables. One `SaveChangesAsync` writes the net change and the device's audit rows in one transaction,
-  and nothing is recorded for the apply itself. It is registered only for the push handler, and the
-  main context owns the migrations.
+- The push handler applies the data through the normal service chain with a **non-auditing context**
+  (see [Applying a push](#applying-a-push)). The device's audit rows are added on that same context, so
+  one `SaveChangesAsync` writes the net change and the device's history in one transaction, and nothing
+  is recorded for the apply itself.
 - **The data is applied as the net change,** not by replaying each step: the steps are in the imported
   history, and replaying them would bump the version and check for conflicts once per step for the
   same final data.
@@ -214,8 +321,9 @@ order has little history, so all of it comes down; a customer of 30 years might 
 to five years.
 
 - The limit is measured on `AuditedAtUtc`.
-- The token also carries the time of the pull, so later pulls send only history recorded since then;
-  the full window is sent only the first time a record reaches a device.
+- History uses the same cursor as the data (see [Change tracking](#change-tracking)), so later pulls
+  send only history recorded since the token; the full window is sent only the first time a record
+  reaches a device.
 - **Older history is fetched on demand** ("load more", online only) and **kept** in the local history,
   since a user who needed it once may need it again.
 - **Pruning is manual only.** The user, or an admin setting, can clear local history older than a
