@@ -23,41 +23,104 @@ diagram doesn't draw two kinds of cache proxy.
   `ValidationProxy` → `ServiceCacheProxy` → `Service`, so a cached result is never served before the
   access check and the input rules (see [Validation](errors.md#validation)).
 - **Around the remote proxy** on an online-only client: `ServiceCacheProxy` → `GrpcRemoteProxy` or
-  `WebApiRemoteProxy`. The Web Service still authorizes every call that reaches it; the client cache
-  only holds what this user was already allowed to read.
+  `WebApiRemoteProxy`. The Web Service still authorizes every call that reaches it; a per-user entry
+  only holds what this user was already allowed to read, and a wider entry relies on its scope (see
+  [Scopes beyond the user](#scopes-beyond-the-user)).
 - **Around the repository** for `RepositoryCacheProxy`. On the desktop and mobile client it sits
   outside `OutboxRepositoryProxy` (see [Composition root and DI choices](composition-root.md)).
 
 ## Rules that hold for every cache
 
-1. **The key is user + method + arguments.** The user is part of the key, so one user never sees
+1. **The key is scope + method + arguments.** The scope is the user by default, so one user never sees
    another user's cached result, even when authorization would filter the two results differently.
    There is no tenant in the key: each customer runs in their own deployment stamp (see
-   [Deployment](deployment.md)). Data that is the same for every user takes the `[shared]` scope in
-   place of the user (see [Shared reference data](#shared-reference-data)).
-2. **Writes evict the keys they affect.** A service or repository write removes the cached entries it
-   changes before it returns. Expiry (TTL) is a backstop, not the way stale data is removed.
-3. **Cache misses and hits are counted** (see the custom metrics in [Observability](observability.md)).
+   [Deployment](deployment.md)). Data that is the same for everyone takes a wider scope (see
+   [Scopes beyond the user](#scopes-beyond-the-user)).
+2. **Writes evict, after the commit, by tag** (see [Eviction](#eviction)). Expiry (TTL) stays as a
+   backstop, in minutes rather than hours.
+3. **Only successful results are cached.** A failure such as `NotFound` or `Unavailable` is returned
+   and never stored.
+4. **Cache misses, hits and failed evictions are counted** (see the custom metrics in
+   [Observability](observability.md)).
 
-### Shared reference data
+## Eviction
+
+Decided on [#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) (A8).
+
+**Entries are tagged** with the aggregates they contain (`order:123`) and their aggregate type
+(`order`). A write evicts both tags with `HybridCache.RemoveByTagAsync`, so every list and search of
+that type goes too. A write can't know every user's key or every search the row was in, but it always
+knows the aggregate it changed. How tag removal reaches other instances' in-memory copies is to be
+checked when building it; expect the same caveat as for `RemoveAsync` (see
+[`HybridCache`](#hybridcache)).
+
+**`ServiceCacheProxy` evicts after the inner call returns.** The service commits inside that call, so
+this is already after the commit. It evicts whatever the outcome: a `Conflict` means the cached copy is
+stale, and a timeout may hide a commit that succeeded.
+
+```csharp
+public async Task<ServiceResult> UpdateOrderAsync(Order order, CancellationToken ct)
+{
+    try
+    {
+        var result = await _inner.UpdateOrderAsync(order, ct);
+        await TryEvictAsync(order.Id);
+        return result;
+    }
+    catch
+    {
+        await TryEvictAsync(order.Id);
+        throw;
+    }
+}
+```
+
+**`TryEvictAsync` never throws.** It uses `CancellationToken.None`, so a cancelled request still
+evicts, and catches every exception, logs a warning and counts the failure. A failed eviction never
+changes the write's outcome; the entry's expiry covers it. It isn't a `finally` block, because an
+exception thrown there would replace the real outcome.
+
+**`RepositoryCacheProxy` registers its evictions on the unit of work.** A repository write doesn't
+commit, so evicting there would be too early: a read in the gap would cache the old row again. The
+proxy hands its tags to the scoped `IUnitOfWork`, which runs them after `SaveChangesAsync` succeeds,
+each with the same no-throw rule (see [The unit of work](data-access.md#the-unit-of-work)).
+
+**What remains:** a reader that read just before the commit can store the old value just after the
+eviction. The expiry backstop covers that race and any failed eviction.
+
+Rejected: expiry-only caching (exact eviction is cheap on a local chain), and a version check on every
+hit (a database round trip per hit defeats the cache).
+
+## Scopes beyond the user
 
 Some results are the same for everyone, such as the list of U.S. states. Caching one copy per user
-wastes memory, so these use a shared scope:
+wastes memory, so a method can opt in to a wider scope
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A9):
 
-- **The method opts in.** Per-user is the default. A method is marked shared only when its result is
-  identical for every user who passes authorization.
-- **The user slot holds `[shared]`.** A per-user key is `{userId}:{method}:{arguments}`; a shared key
-  is `[shared]:{method}:{arguments}`. User IDs never contain square brackets, so `[shared]` can never
-  be a real user. The scope is never blank: a blank user would let a call with no user ID read or
-  write the shared entries.
-- **A per-user method with no user ID skips the cache** and logs a warning. It never falls back to
-  `[shared]`.
-- **Authorization still runs first.** The cache sits inside `AuthorizationProxy`, so a shared entry is
-  served only to callers that passed the access check.
-- **Writes still evict.** Editing reference data (an admin action) removes its `[shared]` entries,
-  as rule 2 says.
-- **Check before marking a method shared.** U.S. states are shared. Shipping methods are shared only if
-  no customer or user sees a different list; if the list varies, the method stays per-user.
+| Scope | Key | Allowed for |
+|---|---|---|
+| The user (default) | `{userId}:{method}:{arguments}` | Anything |
+| `[authenticated-users]` | `[authenticated-users]:{method}:{arguments}` | Methods every signed-in user may call, with the same result for all of them |
+| `[all-users]` | `[all-users]:{method}:{arguments}` | Methods anyone may call, signed in or not, with the same result for everyone |
+
+- **Anything with a stricter rule stays per-user:** a role, a group, a permission or a row filter.
+- **Why the scope must not be stricter than its name.** On a remote chain (the Web UI's BFF, an
+  online-only client, the Console ETL) the cache sits straight on the remote proxy, with no
+  `AuthorizationProxy` in front. A hit never reaches the Web Service, so nothing checks the caller. A
+  per-user entry is still safe, because the server authorized exactly that user on the miss. A wider
+  entry is safe only because every caller its name covers may call the method.
+- **User IDs never contain square brackets,** so a scope can never be a real user. The scope is never
+  blank: a blank user would let a call with no user ID read or write the wide entries.
+- **A per-user or `[authenticated-users]` method with no user ID skips the cache** and logs a warning.
+  It never falls back to a wider scope.
+- **Writes still evict.** Editing reference data (an admin action) evicts its tags like any write.
+- **Check before choosing a scope.** U.S. states are `[all-users]`. Shipping methods are
+  `[authenticated-users]` only if no customer or user sees a different list and no role is needed;
+  otherwise the method stays per-user.
+
+Deferred until the rules get more complicated: scopes by group (the caller's full set of groups is safe
+without any client-side check, at one copy per combination; a filtered set needs the declared groups
+to match the server's rule exactly), and an `AuthorizationProxy` in front of caches on remote chains.
 
 ## Local or distributed
 
@@ -95,7 +158,21 @@ Checked against the Microsoft Learn page as updated on 2026-12-03.
 The client is a single instance, so its local chain uses an in-memory cache. It never shares a cache
 with the server: the server's cache and the client's cache are separate, and each evicts its own
 entries on its own writes. Changes made on other devices reach the client through
-[Offline sync](offline-sync.md).
+[Offline sync](offline-sync.md):
+
+- **Applying a pulled page evicts its aggregates' tags,** so other devices' changes show at once.
+- **Signing out, or another user signing in, clears the cache,** so two people on one installation
+  never share an entry.
+
+## Caches in front of a remote proxy
+
+A cache around `GrpcRemoteProxy` or `WebApiRemoteProxy` never sees other writers, so expiry is its only
+way to drop their changes, and a stale version makes every save fail with 412 until it expires (see
+[Concurrency](data-access.md#concurrency)). So:
+
+- **Short expiry,** from seconds to a minute.
+- **A write through the proxy evicts its own tags,** as on any chain.
+- **A `Conflict` or 412 evicts that aggregate's tag,** so the next read fetches the current version.
 
 ## Scaling out
 
