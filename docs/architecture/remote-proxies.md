@@ -115,6 +115,9 @@ different ID.
 - **Each remote proxy starts an `Activity` for the call when none is current,** so a `traceparent` is
   always sent. It uses `new Activity(…).Start()`, not `ActivitySource.StartActivity`, because the
   latter returns null when no listener is registered, which is exactly the case without OpenTelemetry.
+  It sets `ActivityTraceFlags.Recorded`, because a new activity's flag is "not sampled", and a server
+  that follows its caller would then record nothing. Our own Web Service decides for itself anyway
+  (see [Sampling](observability.md#sampling)).
 - **Hosts that run OpenTelemetry** already have a current activity, so nothing changes for them.
 - **The server's ID still wins.** On a failure the proxy copies the `traceId` from the response into
   `ServiceResult.TraceId`, so the ID is right even when a server ignores `traceparent`. When the

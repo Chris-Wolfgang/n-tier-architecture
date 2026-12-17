@@ -57,6 +57,13 @@ A retried push may land on any instance. The outbox idempotency keys keep that s
 server stores them in the database in the same transaction as the write, never only in memory (see
 [Idempotency keys](remote-proxies.md#idempotency-keys)). See [Offline sync](offline-sync.md).
 
+### Telemetry
+
+Where every trace with an error must be kept, an OpenTelemetry Collector runs beside the hosts and
+does tail sampling; with more than one Collector, a load-balancing exporter routes each trace to one
+instance (see [Sampling](observability.md#sampling)). A small deployment can export straight to the
+backend and keep everything.
+
 ### Autoscaling signals
 
 - **Web hosts:** CPU or request rate.

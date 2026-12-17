@@ -48,7 +48,8 @@ Two components that earlier versions of the diagram drew in blue are not `IServi
   - `ICurrentUser` gives `AuthorizationProxy` the signed-in user.
 
   JWT bearer middleware in the Web Service host validates the token. The Console ETL implements only
-  `IAccessTokenProvider`, with client credentials. "Use fakes?" registers `FakeAuthenticationClient`,
+  `IAccessTokenProvider`, with client credentials. "Use fakes?", in non-Release builds only (see
+  [Fakes](composition-root.md#fakes)), registers `FakeAuthenticationClient`,
   `FakeCurrentUser` and `FakeAccessTokenProvider` in their place. `AuthorizationProxy` stays blue as
   the first link of the `IService` chain.
 

@@ -15,8 +15,9 @@ root (`Program.cs` or the host builder). The answer picks which implementation i
 - **Each host is its own composition root.** The Web Service, the Web UI host (and its BFF), the
   desktop and mobile client and the Console ETL each answer the questions for themselves. They are the only
   projects that reference everything they wire (see [Layers](layers.md)).
-- **Tests and local development compose their own container.** A test registers the fakes it needs
-  directly. It does not set a flag that production code reads.
+- **Tests compose their own container.** A test registers the fakes it needs directly.
+- **Production builds can't turn fakes on.** The fakes and the switch for them are compiled only into
+  non-Release builds (see [Fakes](#fakes)).
 
 ## The choices per host
 
@@ -27,11 +28,11 @@ choice box on page 1 links to that page in Visio.
 
 | Question | Client Application (desktop and mobile) | Web UI | Web Service | Console ETL |
 |---|---|---|---|---|
-| Use fakes? (`IService`) | `FakeService` | `FakeService` | `FakeService` | `FakeService` |
+| Use fakes? (`IService`; `FAKES` builds only) | `FakeService` | `FakeService` | `FakeService` | `FakeService` |
 | Cache Enabled? | `ServiceCacheProxy` inside `ValidationProxy` (local chain) or around the remote proxy | `ServiceCacheProxy` around the remote proxy | `ServiceCacheProxy` inside `ValidationProxy` | `ServiceCacheProxy` around the remote proxy |
 | Online-only service? | No: the local chain (`AuthorizationProxy` → `ValidationProxy` → `Service`). Yes: a remote proxy | Always remote | Not asked: it is the server | Always remote |
 | Use gRPC? | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` | Not asked | `GrpcRemoteProxy`, otherwise `WebApiRemoteProxy` |
-| Use fakes? (repositories) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
+| Use fakes? (repositories; `FAKES` builds only) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
 | Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
 | In-process database? | Encrypted local SQLite | No repositories | A server database: SQL Server, PostgreSQL, MySQL or MariaDB | No repositories |
 
@@ -42,6 +43,57 @@ to the generic `RepositoryCacheProxy` and `FakeRepository` (see [Level 4](c4.md#
 "Use fakes?" also registers `FakeAuthenticationClient`, `FakeCurrentUser` and
 `FakeAccessTokenProvider` in place of the real authentication components (see
 [What is not an `IService`](legend.md#what-is-not-an-iservice)).
+
+## Fakes
+
+Fakes exist so that a developer can build and test the UI with nothing else running (no database, no
+server), and so that testers can try use cases with data that may not exist in a real database. They
+also replace the signed-in user, so they must never reach production
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A10):
+
+1. **A `FAKES` build symbol,** defined for every configuration except Release, in
+   `Directory.Build.props`:
+
+   ```xml
+   <PropertyGroup Condition="'$(Configuration)' != 'Release'">
+     <DefineConstants>$(DefineConstants);FAKES</DefineConstants>
+   </PropertyGroup>
+   ```
+
+   Debug has it, and so does a `Test` build configuration for a QA server; the production Release
+   build doesn't. It is a separate symbol rather than `DEBUG`, so a QA server can run fakes without
+   debug settings.
+2. **The fakes live in their own project,** `App.Fakes`, referenced under the same condition, so a
+   Release build doesn't contain the fake classes at all:
+
+   ```xml
+   <ProjectReference Include="..\App.Fakes\App.Fakes.csproj" Condition="'$(Configuration)' != 'Release'" />
+   ```
+
+3. **Configuration switches them on,** in the composition root only:
+
+   ```csharp
+   #if FAKES
+   if (configuration.GetValue<bool>("UseFakes"))
+   {
+       services.AddScoped<IService, FakeService>();
+       // FakeRepository, FakeCurrentUser, FakeAccessTokenProvider, …
+       logger.LogWarning("FAKES ON: fake services and a fake user are registered");
+       return;
+   }
+   #endif
+   ```
+
+   For UI work, a Debug build with `UseFakes: true` in `appsettings.Development.json` or the launch
+   profile. For testing specific data, a `Test` build with `UseFakes` on and fake repositories seeded
+   for the scenario.
+4. **Fakes are visible when they are on:** the warning at startup and a banner in the UI.
+5. **A CI check fails if the Release output contains `App.Fakes.dll`.**
+6. **Automated tests** keep registering the fakes they need directly.
+
+Rejected: a plain configuration flag (the fakes would ship, and one wrong setting turns them on), and
+`#if DEBUG` alone (a QA server running a Release-like build couldn't use fakes, and the classes would
+still ship).
 
 ## What each host ends up with
 
