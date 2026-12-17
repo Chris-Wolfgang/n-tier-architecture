@@ -701,5 +701,48 @@
 			<v:textRect cx="93.6" cy="849.6" width="108" height="15.84"/>
 			<path d="M0 835.2 L0 849.6 L16.2 864 L32.4 849.6 L32.4 835.2 L0 835.2 Z" class="st8"/>
 			<text x="41.6" y="852.3" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>Components (page 6)</text>		</g>
+		<g id="shape115-374" v:mID="115" v:groupContext="shape" transform="translate(54,-104.4)">
+			<title>C4.OpenTelemetry Collector (optional)</title>
+			<desc>OpenTelemetry Collector (optional) [Container: OpenTelemetry ...</desc>
+			<v:textBlock v:margins="rect(5.76,5.76,5.76,5.76)"/>
+			<v:textRect cx="90" cy="813.6" width="180" height="100.8"/>
+			<rect x="0" y="763.2" width="180" height="100.8" rx="8.64" ry="8.64" class="st27"/>
+			<text x="8.77" y="795.3" class="st10" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>OpenTelemetry Collector (optional)<v:newlineChar/><tspan
+						x="20.97" dy="1.267em" class="st11">[Container: OpenTelemetry Collector]<v:newlineChar/><v:newlineChar/></tspan><tspan
+						x="11.38" dy="2.4em" class="st11">Receives the hosts&#39; telemetry. Tail</tspan><tspan class="st11">-</tspan><tspan
+						class="st11">samples </tspan><tspan x="11.63" dy="1.2em" class="st11">traces and keeps every trace with an error.</tspan></text>		</g>
+		<g id="group116-382" transform="translate(208.8,-208.08)" v:mID="116" v:groupContext="group">
+			<title>Key.Secrets.WebService.116</title>
+			<g id="shape117-383" v:mID="117" v:groupContext="shape">
+				<title>Sheet.117</title>
+				<ellipse cx="5.04" cy="858.96" rx="5.04" ry="5.04" class="st22"/>
+			</g>
+			<g id="shape118-385" v:mID="118" v:groupContext="shape" transform="translate(3.24,-3.24)">
+				<title>Sheet.118</title>
+				<ellipse cx="1.8" cy="862.2" rx="1.8" ry="1.8" class="st23"/>
+			</g>
+			<g id="shape119-387" v:mID="119" v:groupContext="shape" transform="translate(9.36,-3.78)">
+				<title>Sheet.119</title>
+				<rect x="0" y="861.48" width="12.24" height="2.52" class="st22"/>
+			</g>
+			<g id="shape120-389" v:mID="120" v:groupContext="shape" transform="translate(15.12,-0.9)">
+				<title>Sheet.120</title>
+				<rect x="0" y="860.58" width="1.8" height="3.42" class="st22"/>
+			</g>
+			<g id="shape121-391" v:mID="121" v:groupContext="shape" transform="translate(18.72,-0.9)">
+				<title>Sheet.121</title>
+				<rect x="0" y="860.58" width="1.8" height="3.42" class="st22"/>
+			</g>
+		</g>
+		<g id="shape122-393" v:mID="122" v:groupContext="shape" transform="translate(581.5,1451.4) rotate(168.481)">
+			<title>Sheet.122</title>
+			<desc>Sends telemetry «OTLP»</desc>
+			<v:textBlock v:margins="rect(2,2,2,2)"/>
+			<v:textRect cx="135.203" cy="864" width="72" height="0" transform="rotate(-168.481)"/>
+			<path d="M0 864 L259.85 864" class="st17"/>
+			<rect v:rectContext="textBkgnd" x="-331.488" y="-829.197" width="52.9365" height="19.1997" transform="rotate(-168.481)"
+					class="st19"/>
+			<text x="-331.49" y="-822" transform="rotate(-168.481)" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Sends telemetry <tspan
+						x="-317.46" dy="1.2em" class="st21">«OTLP»</tspan></text>		</g>
 	</g>
 </svg>
