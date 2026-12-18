@@ -36,6 +36,10 @@ choice box on page 1 links to that page in Visio.
 | Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
 | In-process database? | Encrypted local SQLite | No repositories | A server database: SQL Server, PostgreSQL, MySQL or MariaDB | No repositories |
 
+"Cache Enabled?" only adds or leaves out the proxy. Where the cache keeps its entries is a separate
+registration in each host: `AddHybridCache()` alone for memory only, plus a distributed cache such as
+Redis when the host runs more than one instance (see [Caching](caching.md#one-proxy-of-each-kind)).
+
 An aggregate with named queries registers its own thin subclasses, for example
 `OrderRepositoryCacheProxy` and `FakeOrderRepository`, which add the named queries of `IOrderRepository`
 to the generic `RepositoryCacheProxy` and `FakeRepository` (see [Level 4](c4.md#level-4-code-the-order-slice)).
@@ -179,6 +183,13 @@ This example uses [Scrutor](https://github.com/khellang/Scrutor)'s `Decorate`. E
 the registration before it, so the last one is the outermost:
 
 ```csharp
+services.AddSingleton<IIdGenerator, SqlServerIdGenerator>(); // the stamp's server database
+services.AddHybridCache();
+if (scaledOut)
+{
+    services.AddStackExchangeRedisCache(o => o.Configuration = redisConnectionString);
+}
+
 services.AddScoped<IService, Service>();
 if (cacheEnabled)
 {
@@ -192,12 +203,20 @@ services.Decorate<IService, AuthorizationProxy>();
 A caller resolving `IService` gets `AuthorizationProxy` → `ValidationProxy` → `IdempotencyProxy` →
 `ServiceCacheProxy` → `Service`, the order explained in [Validation](errors.md#validation) and
 [Idempotency keys](remote-proxies.md#idempotency-keys). With the cache off, the
-`ServiceCacheProxy` link is simply missing. `cacheEnabled` comes from configuration and is read here,
-once.
+`ServiceCacheProxy` link is simply missing. `cacheEnabled` and `scaledOut` come from configuration
+and are read here, once.
 
-On the Web Service, `ServiceCacheProxy` and `RepositoryCacheProxy` can use a distributed cache such as
-Redis, so every instance of a scaled-out host sees the same entries. Redis is optional: a single
-instance can keep its cache in memory. The [Containers view](c4.md#level-2-containers) draws it
+**The ID generator follows the stamp's server database on every host that creates IDs.** The Web
+Service, the Console ETL and the desktop and mobile client all register the generator for the
+server's product (the SQL Server one for a SQL Server stamp, standard version 7 for the others),
+even though the client stores its data in SQLite. The client's configuration names the server product
+next to the Web Service address (see [Keys](data-access.md#keys);
+[#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B4).
+
+On the Web Service, `ServiceCacheProxy` and `RepositoryCacheProxy` can add a distributed cache such as
+Redis as `HybridCache`'s second level, so every instance of a scaled-out host shares the same entries.
+Redis is optional: a single instance keeps its cache in memory. A scaled-out Web UI host can add it
+the same way. The [Containers view](c4.md#level-2-containers) draws it
 dashed for that reason.
 
 The diagram's composition-root note keeps only the rules and points here. The registration snippet it

@@ -139,8 +139,11 @@ The repository contracts are generic over the key (`IReadOnlyRepository<T, TId>`
 doesn't force one key type. The default is a GUID:
 
 - **Every aggregate and its children use `TId = Guid`,** time-ordered (version 7), made by an
-  `IIdGenerator` registered per provider in the composition root. The client or service creates the
-  ID before saving, so a record created offline already has its final key: nothing is renumbered
+  `IIdGenerator` registered in the composition root. **Every host that creates IDs (the client, the
+  Web Service and the Console ETL) registers the generator for the stamp's server database,** not its
+  own local store: the client's configuration names the server product next to the Web Service
+  address ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B4). The client or
+  service creates the ID before saving, so a record created offline already has its final key: nothing is renumbered
   after a sync, and the same ID is used on the client, on the wire and on the server. One set of DTOs
   serves both sides.
 - **Static reference or lookup data** that clients only read may keep a small `int` or a natural code
@@ -169,7 +172,11 @@ old ones and are added at the end of an index instead of at random points:
 
 - **SQL Server** compares `uniqueidentifier` values starting with the last 6 bytes, so a standard
   version 7 GUID still fragments a clustered index there. Its `IIdGenerator` puts the timestamp in the
-  bytes SQL Server compares first. Strictly, that value is a version 8 (custom) GUID.
+  bytes SQL Server compares first. Strictly, that value is a version 8 (custom) GUID. The offline
+  client of a SQL Server stamp uses this generator too, so the rows it pushes land at the end of the
+  server's clustered index. The cost is accepted: in the client's SQLite database those keys don't
+  sort by time, which is harmless for small local tables. A record created offline days earlier
+  carries an old timestamp and inserts a little behind the newest keys, which is bounded.
 - **PostgreSQL, MySQL, MariaDB and SQLite** compare from the first byte, so a standard version 7
   works, as long as the bytes are stored in the right order. .NET's `Guid.ToByteArray()` writes the
   first three groups little-endian; where a GUID is stored as raw bytes (`BINARY(16)`, a SQLite blob),
@@ -182,7 +189,7 @@ old ones and are added at the end of an index instead of at random points:
 
 ## Search
 
-Generic search takes one parameter, `SearchFilter`, defined in `Abstractions`. A `SearchFilter` is
+Generic search takes one parameter, `SearchFilter`, defined in `App.Abstractions`. A `SearchFilter` is
 either:
 
 - a **criterion**: a field, an operator and one or more values. The operators are `Equals`,
@@ -293,7 +300,7 @@ signatures don't change.
   on save (for example by a `SaveChanges` interceptor). A raw SQL write, if one is ever needed, runs
   `UPDATE … WHERE Id = @Id AND Version = @Version` and checks the affected row count.
 - **One exception for a conflict.** The repository throws `ConcurrencyConflictException`, defined in
-  `Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks. The service catches it and returns a `ServiceResult` failure ("changed by someone else").
+  `App.Repository.Abstractions`, so EF's `DbUpdateConcurrencyException` never leaks. The service catches it and returns a `ServiceResult` failure ("changed by someone else").
 - **The version is an opaque `Version` value type.** On SQL Server it wraps the `rowversion` bytes;
   on other products it wraps the application's counter. Callers only pass it back.
 - **Every write to an existing aggregate takes the version the caller saw**
@@ -315,7 +322,7 @@ signatures don't change.
 
 ## The unit of work
 
-`IUnitOfWork` (in `Abstractions`) has one member:
+`IUnitOfWork` (in `App.Repository.Abstractions`) has one member:
 
 ```csharp
 Task<int> SaveChangesAsync(CancellationToken ct = default);
@@ -381,7 +388,7 @@ migrations, not in the repositories. Restoring a row whose unique value has sinc
 **Indexes:** ordinary queries use indexes limited to rows that aren't deleted where the database allows
 it (as for unique keys), or include `IsDeleted`.
 
-**Restoring is a separate contract.** `IDeletedItemsRepository<T, TId>`, in `Abstractions`:
+**Restoring is a separate contract.** `IDeletedItemsRepository<T, TId>`, in `App.Repository.Abstractions`:
 
 ```csharp
 Task<Slice<T>> GetDeletedAsync(string? cursor, int count, CancellationToken ct = default);

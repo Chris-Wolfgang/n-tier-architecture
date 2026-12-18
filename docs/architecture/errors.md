@@ -10,7 +10,7 @@ Decided in the standards review and recorded on
 
 - **Repositories return plain values.** `Task<T?>` means "not found" is a normal outcome, not an error.
   Infrastructure failures (the database is down, a timeout) throw. `ConcurrencyConflictException`
-  (in `Abstractions`) is thrown by the data access implementations when a version check fails.
+  (in `App.Repository.Abstractions`) is thrown by the data access implementations when a version check fails.
 - **`IService` business methods return `ServiceResult` or `ServiceResult<T>`** for expected business
   failures, for example:
 
@@ -35,7 +35,7 @@ At the service boundary the trade-off flips: every caller (a UI, the ETL, a remo
 
 ## `ServiceResult`
 
-`ServiceResult` / `ServiceResult<T>` is defined in the `Abstractions` library. It replaces
+`ServiceResult` / `ServiceResult<T>` is defined in `App.Service.Abstractions`. It replaces
 `Wolfgang.TryPattern` `Result` at the service boundary; Try-Pattern itself is not changed.
 
 It mirrors Try-Pattern's shape (success or failure, `Value`, `ErrorMessage`) and adds:
