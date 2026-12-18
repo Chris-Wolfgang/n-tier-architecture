@@ -46,8 +46,8 @@ its cost simply aren't cached. `RepositoryCacheProxy` works the same way, per re
   `WebApiRemoteProxy`. The Web Service still authorizes every call that reaches it; a per-user entry
   only holds what this user was already allowed to read, and a wider entry relies on its scope (see
   [Scopes beyond the user](#scopes-beyond-the-user)).
-- **Around the repository** for `RepositoryCacheProxy`. On the desktop and mobile client it sits
-  outside `OutboxRepositoryProxy` (see [Composition root and DI choices](composition-root.md)).
+- **Around the repository** for `RepositoryCacheProxy`, on the server and on the desktop and mobile
+  client (see [Composition root and DI choices](composition-root.md)).
 
 ## Rules that hold for every cache
 
