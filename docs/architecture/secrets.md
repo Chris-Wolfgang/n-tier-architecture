@@ -31,9 +31,10 @@ The key icons on the diagram show this (see [Legend](legend.md)).
 
 - **Server-side hosts hold credentials:** the Web API host, the gRPC host, the BFF and the ETL host.
   The ETL signs in with client credentials, and its secret comes from configuration or a vault.
-- **Clients hold no server secrets.** The desktop and mobile app and Blazor WebAssembly sign in with
-  OAuth PKCE (see [Authentication by client type](remote-proxies.md)). For browser-run UIs, only the
-  BFF holds tokens.
+- **Clients hold no server secrets.** The desktop and mobile app sign in with OAuth PKCE (see
+  [Authentication by client type](remote-proxies.md#authentication-by-client-type)). Browser-run UIs
+  (Blazor WebAssembly, React) hold no tokens: they sign in through the BFF, which keeps the tokens on
+  the server ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B7).
 
 ## The offline client's local database
 
@@ -74,7 +75,12 @@ and the nuget.org package metadata.
 
 ## Rotation and hygiene
 
-- **Signing keys and passwords rotate without a redeploy:** options reload when the configuration
-  changes.
+- **Secrets rotate without a rebuild:** change the secret in the vault or configuration, then do a
+  rolling restart (no downtime with two or more instances). Values read through `IOptionsMonitor`
+  from a source that reloads can pick up the change without a restart, but don't rely on that for
+  anything built at startup ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131)
+  B8). How each host proves who it is to the vault and the databases (platform identity, gMSA,
+  rotation with overlap) is being worked out in
+  [#142](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/142).
 - **Secrets are never logged** (see the logging rules in [Observability](observability.md)).
 - **Secret scanning and push protection** are on for the repository.
