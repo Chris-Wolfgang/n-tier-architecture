@@ -8,7 +8,7 @@ runtime call flow; this page shows the compile-time references, which the diagra
 ```mermaid
 flowchart BT
     Domain["Domain<br/>entities, no dependencies"]
-    Abstractions["Abstractions<br/>IService, repository interfaces, IUnitOfWork,<br/>ServiceResult, SearchFilter, SortBy, Page,<br/>ConcurrencyConflictException, ICurrentUser"]
+    Abstractions["Abstractions<br/>IService, repository interfaces, IUnitOfWork,<br/>ServiceResult, SearchFilter, SortBy, Slice, NumberedSlice,<br/>ConcurrencyConflictException, ICurrentUser"]
     BLL["Application (BLL)<br/>Service, AuthorizationProxy,<br/>ValidationProxy, cache proxies"]
     DAL["Infrastructure.*<br/>EF, Dapper, Cosmos, Mongo, CouchDB"]
     Remote["RemoteProxies<br/>gRPC and Web API clients"]

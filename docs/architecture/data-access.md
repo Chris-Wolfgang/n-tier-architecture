@@ -216,15 +216,24 @@ second, hand-written form of every specification.
 
 ## Paging
 
-Generic search uses **cursor (keyset) paging only**:
+Screens and the API read **cursor (keyset) slices only**. Batch work inside the server streams
+instead ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B3):
 
 ```csharp
-Task<IReadOnlyList<T>> SearchAsync(SearchFilter filter, CancellationToken ct = default);
-Task<Page<T>> SearchAsync(SearchFilter filter, IReadOnlyList<SortBy> sort, string? cursor, int count, CancellationToken ct = default);
+// Screens and the API: one slice at a time
+Task<Slice<T>> SearchAsync(SearchFilter filter, IReadOnlyList<SortBy> sort, string? cursor, int count, CancellationToken ct = default);
 Task<long> CountAsync(SearchFilter filter, CancellationToken ct = default);
 
-public sealed record Page<T>(IReadOnlyList<T> Items, string? NextCursor);
+// Batch work inside the server (ETL, exports, cache warm-up): every match, streamed
+IAsyncEnumerable<T> GetAllAsync(CancellationToken ct = default);
+IAsyncEnumerable<T> SearchAsync(SearchFilter filter, CancellationToken ct = default);
+
+public sealed record Slice<T>(IReadOnlyList<T> Items, string? NextCursor);
 ```
+
+The type is called a **slice**, not a page, so it isn't confused with a web page. The streaming members
+are never exposed through `IService` or the API; a caller across the wire loops over slices instead
+(see [Resilience](remote-proxies.md#resilience)). There is no offset overload of `GetAllAsync`.
 
 Why not offset paging:
 
@@ -235,38 +244,41 @@ Why not offset paging:
 
 Rules:
 
-- **Paging needs a sort.** The sort always ends with a unique tie-breaker, the ID, which the repository
+- **A slice needs a sort.** The sort always ends with a unique tie-breaker, the ID, which the repository
   appends, so the query is `WHERE (sortKey, id) > (@last…)` on an index and the order is fully
   deterministic.
 - **Consistent only while the data holds still.** Over unchanged data, pages never overlap or skip
-  rows. Each page is a fresh query, though, so concurrent writes still show through: a returned row
+  rows. Each slice is a fresh query, though, so concurrent writes still show through: a returned row
   whose sort key moves past the cursor appears again, and an unread row that moves before it, or newly
   matches the filter there, is missed. Unlike offset paging, inserts and deletes elsewhere don't shift
-  the pages. A traversal that must be exact, such as an export, either reads from a database snapshot
+  the slices. A traversal that must be exact, such as an export, either reads from a database snapshot
   or sorts by a key that never changes (the ID, or a "changes since" token like offline sync).
 - **The cursor is opaque:** base64, signed, and tied to the filter and sort. Reusing it with a
   different filter or sort is a `Validation` error.
-- **The server caps the page size,** for example at 100.
+- **The server caps the slice size,** for example at 100 for screens, and higher for a batch role
+  such as the ETL (set per role in configuration).
 - **Totals are opt-in,** through `CountAsync`.
 - **On the wire:** REST uses `?cursor=…&limit=…` and returns `next`. gRPC uses `page_token`,
-  `page_size` and `next_page_token` (Google AIP-158).
+  `page_size` and `next_page_token` (Google AIP-158). The wire keeps these standard names; only the
+  .NET types are called slices.
 
-**Exception: bounded named queries may use page numbers.** A named query may offer numbered pages only
-when its results are naturally bounded, such as one customer's orders. It needs a supporting index
-and an enforced maximum page:
+**Exception: bounded named queries may use numbered slices.** A named query may offer numbered slices
+only when its results are naturally bounded, such as one customer's orders. It needs a supporting
+index and an enforced maximum slice:
 
 ```csharp
-Task<NumberedPage<Order>> GetOrderHistoryAsync(CustomerId customerId, int pageNumber, int pageSize, CancellationToken ct = default);
+Task<NumberedSlice<Order>> GetOrderHistoryAsync(CustomerId customerId, int sliceIndex, int sliceSize, CancellationToken ct = default);
 
-public sealed record NumberedPage<T>(IReadOnlyList<T> Items, int PageNumber, int TotalPages);
+public sealed record NumberedSlice<T>(IReadOnlyList<T> Items, int SliceIndex, int TotalSlices);
 ```
 
-With an index on `(customerId, orderDate, id)`, page 6 skips about 100 rows, not 100,000, and
-"page 6 of 12" is cheap.
+`SliceIndex` is 0-based, like every other .NET index, and runs to `TotalSlices - 1`; the UI shows
+"Page {SliceIndex + 1} of {TotalSlices}". With an index on `(customerId, orderDate, id)`, the sixth
+slice skips about 100 rows, not 100,000, and "page 6 of 12" is cheap.
 
 **For history screens,** prefer a date jump (a year or month picker, "orders before March") or a search
 by order number over page numbers. A date is a sort value, so the jump is a fast cursor seek at any
-depth. The UI may remember the cursors of pages it has loaded, so the user can go back to any of them.
+depth. The UI may remember the cursors of slices it has loaded, so the user can go back to any of them.
 
 ## Concurrency
 
@@ -372,14 +384,15 @@ it (as for unique keys), or include `IsDeleted`.
 **Restoring is a separate contract.** `IDeletedItemsRepository<T, TId>`, in `Abstractions`:
 
 ```csharp
-Task<Page<T>> GetDeletedAsync(string? cursor, int count, CancellationToken ct = default);
+Task<Slice<T>> GetDeletedAsync(string? cursor, int count, CancellationToken ct = default);
 Task RestoreAsync(IReadOnlyCollection<TId> ids, CancellationToken ct = default);
 ```
 
 - It is the only contract that returns deleted rows. A repository that shouldn't support restoring
   simply doesn't implement it; RR / SR / WR are unchanged.
 - Callers go through `IService` (for example `RestoreOrdersAsync`), so `AuthorizationProxy` decides who
-  may restore and `ValidationProxy` reports a unique value that has been taken. Relational restores
+  may restore, and the service returns `BusinessRule` when a unique value has been taken since the
+  delete. Relational restores
   commit through `IUnitOfWork.SaveChangesAsync`; document repositories implement it too.
 - The diagram marks it with a **DR** marker, styled like RR / SR / WR: the Web Service's
   `<Aggregate>Repository` and `FakeRepository` carry it, and `IDeletedItemsRepository` sits with the
@@ -395,7 +408,7 @@ deal.
   happened and keep a snapshot of the customer (name and address at the time) for display.
   `CustomerId` still points at a real row, so foreign keys stay valid and a restore reconnects
   everything.
-- **Open orders block the delete** (`Validation`: "customer has N open orders"); closed orders don't.
+- **Open orders block the delete** (`BusinessRule`: "customer has N open orders"); closed orders don't.
 - Screens show "Customer (deleted)". A user allowed to restore can open it through
   `IDeletedItemsRepository`; ordinary reads of a deleted customer return `NotFound`.
 - **"Delete a customer and all their orders"** exists only as an explicit use case in the service. It
@@ -407,13 +420,14 @@ deal.
 Server databases keep foreign keys, and the application checks the same rules first. They do different
 jobs:
 
-- **The application's checks** return a clear `Validation` error ("customer not found") before anything
-  is written.
+- **The application's checks** return a clear `BusinessRule` error ("customer not found") before
+  anything is written. It is not `NotFound`: that code is only for the item the call names by ID.
 - **Foreign keys are the backstop.** "Check the customer exists, then insert the order" is two steps,
   and a concurrent delete can happen between them; a foreign key is checked inside the insert. Other
   writers (the Console ETL, a manual fix, a reporting tool with write access, a bug in a new service)
   never run the application's checks. The cost is one index lookup per insert, on an index usually
-  wanted anyway.
+  wanted anyway. When a foreign key or unique index rejects a write that passed the service's check
+  (a race), the service catches it and returns the same `BusinessRule`, never `Unexpected`.
 - **Soft delete is application logic only.** `IsDeleted = 1` is an update, so a foreign key can't stop a
   customer with open orders being deleted; that rule lives in the service. Foreign keys stop hard
   deletes and IDs that point nowhere.
