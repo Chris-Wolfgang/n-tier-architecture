@@ -42,10 +42,18 @@ proxy has **exactly one retry owner**, because two retry layers multiply the att
   is applied once (see [Idempotency keys](#idempotency-keys)). gRPC sends every call as an HTTP POST,
   so it is the key, not the HTTP method, that makes a call safe to retry. The offline-sync outbox uses
   the same keys.
-- **No retry once a stream has started.** `IAsyncEnumerable` members and gRPC server streams retry
-  only before the first item. The gRPC retry policy already behaves this way: a call stops being
-  retried once it is committed, which happens when the server sends its response headers. After that,
-  the caller resumes from its paging cursor (the ETL does this); retrying would deliver items twice.
+- **`IService` has no streaming members.** A large read across the wire, such as an ETL export, is a
+  loop over cursor slices (see [Paging](data-access.md#paging)). Each slice is its own call with its
+  own `ServiceResult` and retries, and a failed slice is retried from its own cursor, so nothing is
+  lost or delivered twice. The slice cap is configurable per client role: small for screens, larger
+  (for example 1,000) for batch callers such as the ETL
+  ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B6). Where streams do
+  exist (the repositories' `IAsyncEnumerable` members inside the server, and the gRPC retry policy),
+  a call is retried only before the first item, because a retry after that would deliver items twice.
+- **If a very large export is ever measured to be too slow as slices,** add a separate export
+  contract, for example `IExportService.ExportOrdersAsync(filter, sinceCursor)`, exposed on gRPC to
+  the batch role only. It has its own rule: it may throw partway through, and the caller resumes from
+  the last cursor it received. It stays out of the `IService` chain and its decorators.
 - **Cancellation and deadlines are separate.** A `CancellationToken` only signals "stop"; it carries
   no time budget the proxy can read. So the proxies do both:
   - **Cancellation propagates.** The caller's token is passed to the gRPC call and to `SendAsync`, so
@@ -58,8 +66,9 @@ proxy has **exactly one retry owner**, because two retry layers multiply the att
     cancellation on (`EnableCallContextPropagation()`), so the budget shrinks along the chain
     instead of restarting.
 - **A failure that retries can't fix**, such as a timeout or an open circuit, comes back to the caller
-  as a `ServiceResult` failure, not an exception. On desktop and mobile, an open circuit also tells the
-  client to switch to offline mode. Which layer maps it to `ErrorCode.Unavailable` is still open (see
+  as a `ServiceResult` failure, not an exception. On desktop and mobile, an open circuit also puts the
+  client's connection mode into Offline (see [Connection mode](#connection-mode-desktop-and-mobile)).
+  Which layer maps it to `ErrorCode.Unavailable` is still open (see
   [Not decided yet](errors.md#not-decided-yet)).
 
 Data access has its own retries: EF Core uses its execution strategy (`EnableRetryOnFailure`) for
@@ -104,6 +113,36 @@ always means "the write committed"
 
 Rejected: host middleware that records keys (it sits outside the unit of work, so it can't commit
 with the write), and storing transient failures (a repeat must try those again).
+
+## Connection mode (desktop and mobile)
+
+The desktop and mobile client works offline. Its DI choices don't change at runtime: an
+offline-capable service always runs the local chain, and an online-only service always gets a remote
+proxy (see [The choices per host](composition-root.md#the-choices-per-host)). What changes is whether
+the device may talk to the server right now
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B1). A client singleton,
+`IConnectionMode`, holds:
+
+- **The user's setting:** Automatic (the default), Online or Offline, set from a toggle in the UI. A
+  forced setting is kept across restarts.
+- **The effective state:** Online or Offline, with the reason (the user, no network, or the server
+  can't be reached).
+
+How it behaves:
+
+- **Automatic detection.** The state goes Offline when the OS reports no network (MAUI
+  `Connectivity`, Windows `NetworkChange`) or when the remote calls' circuit breaker opens. It goes
+  back Online only when a health call (`GET /health`) succeeds; that call runs when the OS reports the
+  network is back, and on a backoff timer while offline. The OS event alone never declares Online,
+  because a network with no route to the server (a hotel Wi-Fi sign-in page) looks the same.
+- **Forced Online** ignores detection: calls are always tried, and failures come back as errors
+  instead of changing the mode. **Forced Offline** makes no network calls at all.
+- **While Offline,** a gate in the remote call path makes online-only calls fail at once with
+  `ErrorCode.Unavailable`, without touching the network. The UI shows a banner and disables the
+  screens that need the server. Offline-capable services don't notice: they read and write the local
+  database, and their writes queue in the outbox. Sync doesn't run.
+- **Offline to Online,** from the toggle or from detection, starts a sync: the outbox is pushed first,
+  then changes are pulled (see [Offline sync](offline-sync.md)).
 
 ## Trace IDs
 

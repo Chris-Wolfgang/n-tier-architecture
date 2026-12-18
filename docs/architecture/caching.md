@@ -17,6 +17,13 @@ shared store is a DI choice too: the proxy depends on a cache abstraction, and t
 backing store. Swapping local for distributed is a registration change, not a code change, so the
 diagram doesn't draw two kinds of cache proxy.
 
+**Caching is opt-in per method.** `ServiceCacheProxy` caches only the methods that opt in; every
+other method passes the request through to the inner service and the result back, untouched. It is
+normal for a finished service to cache most of its read methods and not the rest: writes, large or
+rarely repeated reads (such as the slices of an export) and anything whose freshness matters more than
+its cost simply aren't cached. `RepositoryCacheProxy` works the same way, per read member
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B6).
+
 ## Where the cache sits
 
 - **Inside authorization and validation.** On a local chain the order is `AuthorizationProxy` →

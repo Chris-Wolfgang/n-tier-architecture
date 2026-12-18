@@ -17,7 +17,10 @@ and the pull across the bottom (8–9), with a key to the steps.
 
 **On the client:**
 
-- **`ConnectivityMonitor`** notices when the app goes online or offline and starts `SyncService`.
+- **`ConnectivityMonitor`** implements `IConnectionMode`: it holds the user's Automatic / Online /
+  Offline setting, detects lost and restored connections, and starts `SyncService` when the device
+  goes back online (see [Connection mode](remote-proxies.md#connection-mode-desktop-and-mobile)).
+  A reconnect pushes the outbox first, then pulls.
 - **`SyncService`** (a background worker with its own `ISyncService`) runs the sync cycle.
 - **`OutboxRepositoryProxy`** is a WR decorator on the local repository. Each offline write adds an
   outbox entry, and the same `IUnitOfWork.SaveChangesAsync` writes the data and the entry in one
