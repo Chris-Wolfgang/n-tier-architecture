@@ -113,8 +113,8 @@
 			<v:textRect cx="259.2" cy="826.2" width="518.4" height="75.6"/>
 			<rect x="0" y="788.4" width="518.4" height="75.6" class="st8"/>
 			<text x="3.6" y="799.2" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>Task&#60;ServiceResult&#60;Order&#62;&#62; GetOrderAsync(OrderId id)<v:newlineChar/><tspan
-						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#60;Page&#60;Order&#62;&#62;&#62; SearchOrdersAsync(SearchFilter filter, IReadOnlyList&#60;SortBy&#62; sort, string? cursor, int count</tspan>)<v:newlineChar/><tspan
-						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#60;NumberedPage&#60;Order&#62;&#62;&#62; GetOrderHistoryAsync(CustomerId customerId, int pageNumber, int pageSize)<v:newlineChar/></tspan><tspan
+						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#60;Slice&#60;Order&#62;&#62;&#62; SearchOrdersAsync(SearchFilter filter, IReadOnlyList&#60;SortBy&#62; sort, string? cursor, int coun</tspan>t)<v:newlineChar/><tspan
+						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#60;NumberedSlice&#60;Order&#62;&#62;&#62; GetOrderHistoryAsync(CustomerId customerId, int sliceIndex, int sliceSize)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#62; UpdateOrderAsync(Order order)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#62; SubmitOrderAsync(Order order)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task&#60;ServiceResult&#62; CancelOrderAsync(OrderId id, Version expected)</tspan></text>		</g>
@@ -157,11 +157,11 @@
 		</g>
 		<g id="shape12-49" v:mID="12" v:groupContext="shape" transform="translate(792,-651.6)">
 			<title>Sheet.12</title>
-			<desc>Shared types (Abstractions)</desc>
+			<desc>Shared types (App.Abstractions; ServiceResult in App.Service....</desc>
 			<v:textBlock v:margins="rect(2,2,2,2)" v:verticalAlign="0"/>
 			<v:textRect cx="201.6" cy="853.2" width="403.2" height="21.6"/>
 			<rect x="0" y="842.4" width="403.2" height="21.6" class="st1"/>
-			<text x="2" y="851.6" class="st13" v:langID="1033"><v:paragraph/><v:tabList/>Shared types (Abstractions)</text>		</g>
+			<text x="2" y="851.6" class="st13" v:langID="1033"><v:paragraph/><v:tabList/>Shared types (App.Abstractions; ServiceResult in App.Service.Abstractions)</text>		</g>
 		<g id="shape13-52" v:mID="13" v:groupContext="shape" transform="translate(792,-618.48)">
 			<title>L4.ServiceResult&#60;T&#62;.Header</title>
 			<desc>«record» ServiceResult&#60;T&#62;</desc>
@@ -182,15 +182,15 @@
 						x="3.6" dy="1.2em" class="st10">+ ErrorCode: ErrorCode<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em"
 						class="st10">+ Errors (optional field errors)<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em" class="st10">ServiceResult (no T): the same, without Value</tspan></text>		</g>
 		<g id="shape15-65" v:mID="15" v:groupContext="shape" transform="translate(1000.8,-618.48)">
-			<title>L4.Page&#60;T&#62;.Header</title>
-			<desc>«record» Page&#60;T&#62;</desc>
+			<title>L4.Slice&#60;T&#62;.Header</title>
+			<desc>«record» Slice&#60;T&#62;</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="97.2" cy="849.24" width="194.4" height="29.52"/>
 			<rect x="0" y="834.48" width="194.4" height="29.52" class="st8"/>
 			<text x="82.68" y="846.84" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«record»<v:newlineChar/><tspan
-						x="83.22" dy="1.2em" class="st7">Page&#60;T&#62;</tspan></text>		</g>
+						x="83.69" dy="1.2em" class="st7">Slice&#60;T&#62;</tspan></text>		</g>
 		<g id="shape16-69" v:mID="16" v:groupContext="shape" transform="translate(1000.8,-588.96)">
-			<title>L4.Page&#60;T&#62;.Members</title>
+			<title>L4.Slice&#60;T&#62;.Members</title>
 			<desc>+ Items: IReadOnlyList&#60;T&#62; + NextCursor: string?</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="97.2" cy="849.24" width="194.4" height="29.52"/>
@@ -198,22 +198,22 @@
 			<text x="3.6" y="845.28" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>+ Items: IReadOnlyList&#60;T&#62;<v:newlineChar/><tspan
 						x="3.6" dy="1.2em" class="st10">+ NextCursor: string?</tspan></text>		</g>
 		<g id="shape17-73" v:mID="17" v:groupContext="shape" transform="translate(1000.8,-545.04)">
-			<title>L4.NumberedPage&#60;T&#62;.Header</title>
-			<desc>«record» NumberedPage&#60;T&#62;</desc>
+			<title>L4.NumberedSlice&#60;T&#62;.Header</title>
+			<desc>«record» NumberedSlice&#60;T&#62;</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="97.2" cy="849.24" width="194.4" height="29.52"/>
 			<rect x="0" y="834.48" width="194.4" height="29.52" class="st8"/>
 			<text x="82.68" y="846.84" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«record»<v:newlineChar/><tspan
-						x="65.44" dy="1.2em" class="st7">NumberedPage&#60;T&#62;</tspan></text>		</g>
+						x="65.91" dy="1.2em" class="st7">NumberedSlice&#60;T&#62;</tspan></text>		</g>
 		<g id="shape18-77" v:mID="18" v:groupContext="shape" transform="translate(1000.8,-504.36)">
-			<title>L4.NumberedPage&#60;T&#62;.Members</title>
-			<desc>+ Items: IReadOnlyList&#60;T&#62; + PageNumber: int + TotalPages: int</desc>
+			<title>L4.NumberedSlice&#60;T&#62;.Members</title>
+			<desc>+ Items: IReadOnlyList&#60;T&#62; + SliceIndex: int + TotalSlices: int</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="97.2" cy="843.66" width="194.4" height="40.68"/>
 			<rect x="0" y="823.32" width="194.4" height="40.68" class="st8"/>
 			<text x="3.6" y="834.12" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>+ Items: IReadOnlyList&#60;T&#62;<v:newlineChar/><tspan
-						x="3.6" dy="1.2em" class="st10">+ PageNumber: int<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em"
-						class="st10">+ TotalPages: int</tspan></text>		</g>
+						x="3.6" dy="1.2em" class="st10">+ SliceIndex: int<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em"
+						class="st10">+ TotalSlices: int</tspan></text>		</g>
 		<g id="shape19-82" v:mID="19" v:groupContext="shape" transform="translate(28.8,-496.44)">
 			<title>L4.FakeService.Header</title>
 			<desc>FakeService</desc>
@@ -334,7 +334,7 @@
 			<rect x="0" y="812.16" width="381.6" height="51.84" class="st8"/>
 			<text x="3.6" y="822.96" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«extends» IReadOnlyRepository&#60;Order, OrderId&#62;, ISearchableRepository&#60;Order, OrderId&#62;, <tspan
 						x="3.6" dy="1.2em" class="st10">IWriteOnlyRepository&#60;Order, OrderId&#62;<v:newlineChar/></tspan><tspan
-						x="3.6" dy="1.2em" class="st10">Task&#60;NumberedPage&#60;Order&#62;&#62; GetOrderHistoryAsync(CustomerId customerId, int pageNumber, int pageSize)</tspan></text>		</g>
+						x="3.6" dy="1.2em" class="st10">Task&#60;NumberedSlice&#60;Order&#62;&#62; GetOrderHistoryAsync(CustomerId customerId, int sliceIndex, int sliceSize)</tspan></text>		</g>
 		<g id="shape37-158" v:mID="37" v:groupContext="shape" transform="translate(28.8,-293.76)">
 			<title>L4.IReadOnlyRepository&#60;Order, OrderId&#62;.Header</title>
 			<desc>«interface» IReadOnlyRepository&#60;Order, OrderId&#62;</desc>
@@ -345,14 +345,13 @@
 						x="55.84" dy="1.2em" class="st7">IReadOnlyRepository&#60;Order, OrderId&#62;</tspan></text>		</g>
 		<g id="shape38-162" v:mID="38" v:groupContext="shape" transform="translate(28.8,-257.4)">
 			<title>L4.IReadOnlyRepository&#60;Order, OrderId&#62;.Members</title>
-			<desc>IAsyncEnumerable&#60;Order&#62; GetAllAsync() IAsyncEnumerable&#60;Order&#62;...</desc>
+			<desc>IAsyncEnumerable&#60;Order&#62; GetAllAsync() Task&#60;Order?&#62; GetByIdAsy...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="111.6" cy="845.82" width="223.2" height="36.36"/>
 			<rect x="0" y="827.64" width="223.2" height="36.36" class="st8"/>
 			<text x="3.6" y="837.54" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>IAsyncEnumerable&#60;Order&#62; GetAllAsync()<v:newlineChar/><tspan
-						x="3.6" dy="1.2em" class="st10">IAsyncEnumerable&#60;Order&#62; GetAllAsync(int offset, int count)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task&#60;Order?&#62; GetByIdAsync(OrderId id)</tspan></text>		</g>
-		<g id="shape39-167" v:mID="39" v:groupContext="shape" transform="translate(266.4,-293.76)">
+		<g id="shape39-166" v:mID="39" v:groupContext="shape" transform="translate(266.4,-293.76)">
 			<title>L4.ISearchableRepository&#60;Order, OrderId&#62;.Header</title>
 			<desc>«interface» ISearchableRepository&#60;Order, OrderId&#62;</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -360,17 +359,17 @@
 			<rect x="0" y="837.36" width="223.2" height="26.64" class="st5"/>
 			<text x="95.37" y="848.58" class="st15" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«interface»<v:newlineChar/><tspan
 						x="53.98" dy="1.2em" class="st7">ISearchableRepository&#60;Order, OrderId&#62;</tspan></text>		</g>
-		<g id="shape40-171" v:mID="40" v:groupContext="shape" transform="translate(266.4,-247.68)">
+		<g id="shape40-170" v:mID="40" v:groupContext="shape" transform="translate(266.4,-247.68)">
 			<title>L4.ISearchableRepository&#60;Order, OrderId&#62;.Members</title>
-			<desc>Task&#60;IReadOnlyList&#60;Order&#62;&#62; SearchAsync(SearchFilter filter) T...</desc>
+			<desc>IAsyncEnumerable&#60;Order&#62; SearchAsync(SearchFilter filter) Task...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="111.6" cy="840.96" width="223.2" height="46.08"/>
 			<rect x="0" y="817.92" width="223.2" height="46.08" class="st8"/>
-			<text x="3.6" y="827.82" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>Task&#60;IReadOnlyList&#60;Order&#62;&#62; SearchAsync(SearchFilter filter)<v:newlineChar/><tspan
-						x="3.6" dy="1.2em" class="st10">Task&#60;Page&#60;Order&#62;&#62; SearchAsync(SearchFilter filter, IReadOnlyList&#60;SortBy&#62; </tspan><tspan
+			<text x="3.6" y="827.82" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>IAsyncEnumerable&#60;Order&#62; SearchAsync(SearchFilter filter)<v:newlineChar/><tspan
+						x="3.6" dy="1.2em" class="st10">Task&#60;Slice&#60;Order&#62;&#62; SearchAsync(SearchFilter filter, IReadOnlyList&#60;SortBy&#62; </tspan><tspan
 						x="3.6" dy="1.2em" class="st10">sort, string? cursor, int count)<v:newlineChar/></tspan><tspan x="3.6"
 						dy="1.2em" class="st10">Task&#60;long&#62; CountAsync(SearchFilter filter)</tspan></text>		</g>
-		<g id="shape41-177" v:mID="41" v:groupContext="shape" transform="translate(504,-293.76)">
+		<g id="shape41-176" v:mID="41" v:groupContext="shape" transform="translate(504,-293.76)">
 			<title>L4.IWriteOnlyRepository&#60;Order, OrderId&#62;.Header</title>
 			<desc>«interface» IWriteOnlyRepository&#60;Order, OrderId&#62;</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -378,7 +377,7 @@
 			<rect x="0" y="837.36" width="223.2" height="26.64" class="st5"/>
 			<text x="95.37" y="848.58" class="st15" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«interface»<v:newlineChar/><tspan
 						x="54.93" dy="1.2em" class="st7">IWriteOnlyRepository&#60;Order, OrderId&#62;</tspan></text>		</g>
-		<g id="shape42-181" v:mID="42" v:groupContext="shape" transform="translate(504,-226.8)">
+		<g id="shape42-180" v:mID="42" v:groupContext="shape" transform="translate(504,-226.8)">
 			<title>L4.IWriteOnlyRepository&#60;Order, OrderId&#62;.Members</title>
 			<desc>Task&#60;IReadOnlyList&#60;Order&#62;&#62; AddAsync(IReadOnlyCollection&#60;Order...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
@@ -389,7 +388,7 @@
 						x="3.6" dy="1.2em" class="st10">Task DeleteByIdUncheckedAsync(IReadOnlyCollection&#60;OrderId&#62; ids)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task UpdateAsync(IReadOnlyCollection&#60;Order&#62; items)<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">Task&#60;Order?&#62; GetForUpdateAsync(OrderId id)</tspan></text>		</g>
-		<g id="shape43-188" v:mID="43" v:groupContext="shape" transform="translate(741.6,-293.76)">
+		<g id="shape43-187" v:mID="43" v:groupContext="shape" transform="translate(741.6,-293.76)">
 			<title>L4.IDeletedItemsRepository&#60;Order, OrderId&#62;.Header</title>
 			<desc>«interface» IDeletedItemsRepository&#60;Order, OrderId&#62;</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -397,15 +396,15 @@
 			<rect x="0" y="837.36" width="223.2" height="26.64" class="st5"/>
 			<text x="95.37" y="848.58" class="st15" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«interface»<v:newlineChar/><tspan
 						x="50.35" dy="1.2em" class="st7">IDeletedItemsRepository&#60;Order, OrderId&#62;</tspan></text>		</g>
-		<g id="shape44-192" v:mID="44" v:groupContext="shape" transform="translate(741.6,-267.12)">
+		<g id="shape44-191" v:mID="44" v:groupContext="shape" transform="translate(741.6,-267.12)">
 			<title>L4.IDeletedItemsRepository&#60;Order, OrderId&#62;.Members</title>
-			<desc>Task&#60;Page&#60;Order&#62;&#62; GetDeletedAsync(string? cursor, int count) ...</desc>
+			<desc>Task&#60;Slice&#60;Order&#62;&#62; GetDeletedAsync(string? cursor, int count)...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="111.6" cy="850.68" width="223.2" height="26.64"/>
 			<rect x="0" y="837.36" width="223.2" height="26.64" class="st8"/>
-			<text x="3.6" y="847.26" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>Task&#60;Page&#60;Order&#62;&#62; GetDeletedAsync(string? cursor, int count)<v:newlineChar/><tspan
+			<text x="3.6" y="847.26" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>Task&#60;Slice&#60;Order&#62;&#62; GetDeletedAsync(string? cursor, int count)<v:newlineChar/><tspan
 						x="3.6" dy="1.2em" class="st10">Task RestoreAsync(IReadOnlyCollection&#60;OrderId&#62; ids)</tspan></text>		</g>
-		<g id="shape45-196" v:mID="45" v:groupContext="shape" transform="translate(979.2,-293.76)">
+		<g id="shape45-195" v:mID="45" v:groupContext="shape" transform="translate(979.2,-293.76)">
 			<title>L4.IUnitOfWork.Header</title>
 			<desc>«interface» IUnitOfWork</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -413,29 +412,29 @@
 			<rect x="0" y="837.36" width="216" height="26.64" class="st5"/>
 			<text x="91.77" y="848.58" class="st15" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«interface»<v:newlineChar/><tspan
 						x="89.38" dy="1.2em" class="st7">IUnitOfWork</tspan></text>		</g>
-		<g id="shape46-200" v:mID="46" v:groupContext="shape" transform="translate(979.2,-276.84)">
+		<g id="shape46-199" v:mID="46" v:groupContext="shape" transform="translate(979.2,-276.84)">
 			<title>L4.IUnitOfWork.Members</title>
 			<desc>Task&#60;int&#62; SaveChangesAsync()</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="108" cy="855.54" width="216" height="16.92"/>
 			<rect x="0" y="847.08" width="216" height="16.92" class="st8"/>
 			<text x="3.6" y="856.98" class="st16" v:langID="1033"><v:paragraph/><v:tabList/>Task&#60;int&#62; SaveChangesAsync()</text>		</g>
-		<g id="shape47-203" v:mID="47" v:groupContext="shape" transform="translate(1200.97,1139.55) rotate(147.824)">
+		<g id="shape47-202" v:mID="47" v:groupContext="shape" transform="translate(1200.97,1139.55) rotate(147.824)">
 			<title>Sheet.47</title>
 			<path d="M0 864 L51.38 864" class="st11"/>
 		</g>
-		<g id="shape48-208" v:mID="48" v:groupContext="shape" transform="translate(1384.92,-286.71) rotate(36.4534)">
+		<g id="shape48-207" v:mID="48" v:groupContext="shape" transform="translate(1384.92,-286.71) rotate(36.4534)">
 			<title>Sheet.48</title>
 			<path d="M0 864 L227.81 864" class="st11"/>
 		</g>
-		<g id="shape49-213" v:mID="49" v:groupContext="shape" transform="translate(28.8,-165.24)">
+		<g id="shape49-212" v:mID="49" v:groupContext="shape" transform="translate(28.8,-165.24)">
 			<title>L4.OrderRepository.Header</title>
 			<desc>OrderRepository</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="136.8" cy="854.82" width="273.6" height="18.36"/>
 			<rect x="0" y="845.64" width="273.6" height="18.36" class="st8"/>
 			<text x="109.1" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>OrderRepository</text>		</g>
-		<g id="shape50-216" v:mID="50" v:groupContext="shape" transform="translate(28.8,-113.4)">
+		<g id="shape50-215" v:mID="50" v:groupContext="shape" transform="translate(28.8,-113.4)">
 			<title>L4.OrderRepository.Members</title>
 			<desc>«implements» IOrderRepository, IDeletedItemsRepository&#60;Order,...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
@@ -443,14 +442,14 @@
 			<rect x="0" y="812.16" width="273.6" height="51.84" class="st8"/>
 			<text x="3.6" y="822.96" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«implements» IOrderRepository, IDeletedItemsRepository&#60;Order, OrderId&#62;<v:newlineChar/><tspan
 						x="3.6" dy="1.2em" class="st10">EF Core<v:newlineChar/></tspan><tspan x="3.6" dy="1.2em" class="st10">-</tspan> db: AppDbContext</text>		</g>
-		<g id="shape51-221" v:mID="51" v:groupContext="shape" transform="translate(324,-165.24)">
+		<g id="shape51-220" v:mID="51" v:groupContext="shape" transform="translate(324,-165.24)">
 			<title>L4.OrderRepositoryCacheProxy.Header</title>
 			<desc>OrderRepositoryCacheProxy</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="144" cy="854.82" width="288" height="18.36"/>
 			<rect x="0" y="845.64" width="288" height="18.36" class="st8"/>
 			<text x="96.94" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>OrderRepositoryCacheProxy</text>		</g>
-		<g id="shape52-224" v:mID="52" v:groupContext="shape" transform="translate(324,-103.32)">
+		<g id="shape52-223" v:mID="52" v:groupContext="shape" transform="translate(324,-103.32)">
 			<title>L4.OrderRepositoryCacheProxy.Members</title>
 			<desc>«extends» RepositoryCacheProxy&#60;Order, OrderId&#62; «implements» I...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
@@ -460,14 +459,14 @@
 						x="3.6" dy="1.2em" class="st10">«implements» IOrderRepository<v:newlineChar/></tspan><tspan x="3.6"
 						dy="1.2em" class="st10">-</tspan> inner: IOrderRepository<v:newlineChar/><tspan x="3.6" dy="1.2em"
 						class="st10">-</tspan> cache (memory or Redis)<v:newlineChar/><tspan x="3.6" dy="1.2em" class="st10">GetOrderHistoryAsync: passes through to inner</tspan></text>		</g>
-		<g id="shape53-231" v:mID="53" v:groupContext="shape" transform="translate(633.6,-165.24)">
+		<g id="shape53-230" v:mID="53" v:groupContext="shape" transform="translate(633.6,-165.24)">
 			<title>L4.FakeOrderRepository.Header</title>
 			<desc>FakeOrderRepository</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="144" cy="854.82" width="288" height="18.36"/>
 			<rect x="0" y="845.64" width="288" height="18.36" class="st8"/>
 			<text x="108.55" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>FakeOrderRepository</text>		</g>
-		<g id="shape54-234" v:mID="54" v:groupContext="shape" transform="translate(633.6,-123.48)">
+		<g id="shape54-233" v:mID="54" v:groupContext="shape" transform="translate(633.6,-123.48)">
 			<title>L4.FakeOrderRepository.Members</title>
 			<desc>«extends» FakeRepository&#60;Order, OrderId&#62; «implements» IOrderR...</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
@@ -476,25 +475,25 @@
 			<text x="3.6" y="833.04" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>«extends» FakeRepository&#60;Order, OrderId&#62;<v:newlineChar/><tspan
 						x="3.6" dy="1.2em" class="st10">«implements» IOrderRepository, IDeletedItemsRepository&#60;Order, OrderId&#62;<v:newlineChar/></tspan><tspan
 						x="3.6" dy="1.2em" class="st10">(in</tspan>-memory orders, with its own GetOrderHistoryAsync)</text>		</g>
-		<g id="shape55-239" v:mID="55" v:groupContext="shape" transform="translate(979.2,-165.24)">
+		<g id="shape55-238" v:mID="55" v:groupContext="shape" transform="translate(979.2,-165.24)">
 			<title>L4.AppDbContext.Header</title>
 			<desc>AppDbContext</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
 			<v:textRect cx="108" cy="854.82" width="216" height="18.36"/>
 			<rect x="0" y="845.64" width="216" height="18.36" class="st8"/>
 			<text x="83.58" y="857.22" class="st13" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>AppDbContext</text>		</g>
-		<g id="shape56-242" v:mID="56" v:groupContext="shape" transform="translate(979.2,-135.72)">
+		<g id="shape56-241" v:mID="56" v:groupContext="shape" transform="translate(979.2,-135.72)">
 			<title>L4.AppDbContext.Members</title>
 			<desc>EF DbContext; Orders table, query filter on IsDeleted</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
 			<v:textRect cx="108" cy="849.24" width="216" height="29.52"/>
 			<rect x="0" y="834.48" width="216" height="29.52" class="st8"/>
 			<text x="3.6" y="845.28" class="st9" v:langID="1033"><v:paragraph/><v:tabList/>EF DbContext; Orders table, query filter on IsDeleted</text>		</g>
-		<g id="shape57-245" v:mID="57" v:groupContext="shape" transform="translate(223.2,680.4) rotate(-90)">
+		<g id="shape57-244" v:mID="57" v:groupContext="shape" transform="translate(223.2,680.4) rotate(-90)">
 			<title>Sheet.57</title>
 			<path d="M0 864 L83.43 864" class="st14"/>
 		</g>
-		<g id="shape58-250" v:mID="58" v:groupContext="shape" transform="translate(28.8,-10.8)">
+		<g id="shape58-249" v:mID="58" v:groupContext="shape" transform="translate(28.8,-10.8)">
 			<title>Sheet.58</title>
 			<desc>Notation (UML) - - -|&#62; dashed line, hollow triangle: implemen...</desc>
 			<v:textBlock v:margins="rect(2,2,2,2)" v:verticalAlign="0"/>
@@ -507,7 +506,7 @@
 						class="st18"> </tspan><tspan class="st18">-</tspan><tspan class="st18">&#62; dashed line, open arrow: uses / depends on<v:newlineChar/></tspan><tspan
 						x="2" dy="1.2em" class="st18">«implements» / «extends» inside a box: realizes those interfaces / extends that interface or base class (lines left off, beca</tspan><tspan
 						class="st18">use they would cross)</tspan></text>		</g>
-		<g id="shape59-267" v:mID="59" v:groupContext="shape" transform="translate(1000.8,-462.6)">
+		<g id="shape59-266" v:mID="59" v:groupContext="shape" transform="translate(1000.8,-462.6)">
 			<title>L4.Version.Header</title>
 			<desc>«struct» Version</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)"/>
@@ -515,7 +514,7 @@
 			<rect x="0" y="834.48" width="194.4" height="29.52" class="st8"/>
 			<text x="83.77" y="846.84" class="st6" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>«struct»<v:newlineChar/><tspan
 						x="84.52" dy="1.2em" class="st7">Version</tspan></text>		</g>
-		<g id="shape60-271" v:mID="60" v:groupContext="shape" transform="translate(1000.8,-444.24)">
+		<g id="shape60-270" v:mID="60" v:groupContext="shape" transform="translate(1000.8,-444.24)">
 			<title>L4.Version.Members</title>
 			<desc>+ opaque: rowversion bytes or a counter</desc>
 			<v:textBlock v:margins="rect(3.6,3.6,3.6,3.6)" v:verticalAlign="0"/>
