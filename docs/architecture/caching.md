@@ -13,9 +13,22 @@ same interface it caches (`IService` or the repository interface), so callers ca
 
 Whether a cache is used at all is a DI choice ("Cache Enabled?", "Repository Cache Enabled?"; see
 [Composition root and DI choices](composition-root.md)). Whether it keeps its entries in memory or in a
-shared store is a DI choice too: the proxy depends on a cache abstraction, and the host registers the
-backing store. Swapping local for distributed is a registration change, not a code change, so the
-diagram doesn't draw two kinds of cache proxy.
+shared store is a separate registration: **both proxies take `HybridCache`**
+(`Microsoft.Extensions.Caching.Hybrid`) in their constructor, and the host chooses the engine
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B5):
+
+- **`AddHybridCache()` alone** keeps entries in memory only: the desktop and mobile client, and server
+  installs with one instance.
+- **`AddHybridCache()` plus a distributed cache** (for example Redis, through
+  `AddStackExchangeRedisCache`) makes that cache the shared second level: scaled-out servers (see
+  [Local or distributed](#local-or-distributed)).
+
+Swapping local for distributed is a registration change, not a code change, so there is one class of
+each proxy and the diagram doesn't draw two kinds. Each proxy is its own project
+(`App.Service.Proxies.Cache`, `App.Repository.Proxies.Cache`; see [Layers](layers.md)) and keeps its
+own key code: the service cache keys on the operation, its arguments and the user scope (see
+[Scopes beyond the user](#scopes-beyond-the-user)); the repository cache keys on the entity type and
+ID.
 
 **Caching is opt-in per method.** `ServiceCacheProxy` caches only the methods that opt in; every
 other method passes the request through to the inner service and the result back, untouched. It is

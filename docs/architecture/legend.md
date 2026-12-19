@@ -41,7 +41,8 @@ Two components that earlier versions of the diagram drew in blue are not `IServi
 - **`SyncService`** moves data between the client's SQLite database and the server. It is a
   background worker with its own `ISyncService`. Recording offline changes is done by
   `OutboxRepositoryProxy`, an orange WR decorator on the client's local repository.
-- **`AuthenticationProxy`** is split into three plain components in `Abstractions`, shared by the
+- **`AuthenticationProxy`** is split into three plain components (`IAuthenticationClient` and `IAccessTokenProvider` in
+  `App.Authentication.Abstractions`, `ICurrentUser` in `App.Abstractions`), shared by the
   desktop and mobile client and the Web UI:
   - `IAuthenticationClient` signs the user in and out;
   - `IAccessTokenProvider` gives the remote proxies' `BearerTokenHandler` the access token;

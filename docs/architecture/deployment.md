@@ -129,5 +129,5 @@ then everyone else.
 
 A shared database with a `TenantId` column and row-level security, or a database per tenant inside one
 deployment, is out of scope. If it's ever needed: the tenant comes from a token claim, it's read through
-an `ITenantContext` in `Abstractions`, and it scopes the data layer, the cache keys, the offline file and
+an `ITenantContext` in `App.Abstractions`, and it scopes the data layer, the cache keys, the offline file and
 the ETL jobs.
