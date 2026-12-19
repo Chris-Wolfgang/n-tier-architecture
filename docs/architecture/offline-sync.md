@@ -59,19 +59,37 @@ sequenceDiagram
         SS->>DB: read next entries, each with its own audit rows
         SS->>WS: POST /sync/push (idempotency key per entry)
         WS-->>SS: per entry: applied (new version) or rejected (server copy, allowed actions)
-        SS->>DB: remove applied entries, park rejected ones
+        SS->>DB: mark applied entries Pushed (drop their audit copies), park rejected ones
     end
     loop Pull: until caught up
         SS->>WS: GET /sync/changes?token=…
         WS-->>SS: page of whole aggregates + audit rows + next token
         SS->>DB: one transaction: apply page, import history, save token
     end
+    SS->>DB: purge Pushed entries older than the retention period
     SS-->>CM: idle until the next change or reconnect
 ```
 
 Push comes first, so a pull rarely brings back something this device has already changed. Each push
 entry is retried with backoff and carries an idempotency key, so a retry after a lost reply is applied
 once (see [Resilience](remote-proxies.md#resilience)).
+
+**Pushed entries are kept for a while, then purged**
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10 follow-up):
+
+- **On a successful push,** the entry is marked **Pushed**, with `PushedAtUtc` and the server's reply
+  (the new version, or which conflict policy applied). Its audit-row copies are deleted: the device's
+  audit tables still hold that history, and the copies only existed to make the push self-contained.
+- **After each sync cycle,** `SyncService` deletes Pushed entries older than the retention period:
+  **7 days** by default, set in the client's composition root.
+- **Parked entries are never purged automatically;** they wait for the user.
+- **What they're for:** support and diagnostics ("what did my device send, and when?"), a sync
+  status screen ("Synced at 10:42"), and tracing a server-side problem back to a push through its
+  idempotency key. Building and pushing the outbox only reads Pending entries, so kept entries change
+  nothing else.
+- **Not a recovery mechanism.** Re-pushing kept entries after the server is restored from a backup
+  would hit base versions newer than the restored data and an idempotency store without those keys.
+  Recovering from a server restore would need its own design.
 
 ## Change tracking
 
@@ -237,8 +255,9 @@ see ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B1
   the transaction.
 - **Only this device's rows:** rows a pull imports come through the plain context, which runs neither
   the audit library nor the hook, so they never get into an entry.
-- **The copies live only as long as the entry.** A pushed entry is deleted with its copies; the
-  device's audit tables keep the history for the user.
+- **The copies are dropped when the entry is pushed.** A Pushed entry is kept for a while without
+  them (see [The sync cycle](#the-sync-cycle)); the device's audit tables keep the history for the
+  user.
 
 Copying instead of linking by transaction ID means the push reads nothing but the entry, and trimming
 the device's audit history can never remove rows still waiting to be pushed.
