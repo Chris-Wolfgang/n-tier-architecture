@@ -198,6 +198,10 @@ holds two fields.
   service knows the intent, so it records the command through `IOutbox.AddCommand(...)` in the same
   unit of work. A field changed by a command is marked command-driven and left out of the net
   change, so it isn't applied twice.
+- **Any change whose rules depend on the path, not only the end state, is a command.** For example, a
+  status that must go Pending → Shipped → Delivered: a netted Pending → Delivered would be rejected,
+  so each transition is recorded through `IOutbox.AddCommand(...)` and the server replays them in
+  order.
 - **Each entry lists the rows it touched** (the root's and the children's keys). The push checks the
   entry's audit rows against this list (see [Audit history](#audit-history)).
 
