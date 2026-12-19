@@ -110,7 +110,7 @@ sequenceDiagram
         Note over RH: repeated failures open the circuit breaker
         RH-->>RP: total timeout or open circuit
         RP-->>C: ServiceResult failure + the proxy's own TraceId (which layer maps it to Unavailable is open)
-        Note over C: desktop and mobile switch to offline mode
+        Note over C: desktop and mobile: an open circuit sets the connection mode to Offline; online-only calls fail at once, sync pauses
     end
 ```
 

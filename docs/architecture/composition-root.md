@@ -161,8 +161,10 @@ would leave tracked changes behind for the next action
   `IService` chain and gets its own unit of work, so the push and online rules apply unchanged.
 - **View models never hold a scoped service.** They get a small use-case runner that creates the scope,
   runs the call and disposes it.
-- **Singletons:** caches, `IHttpClientFactory`, configuration and the outbox signal. A singleton never
-  holds a scoped service.
+- **Singletons:** caches, `IHttpClientFactory`, configuration, the outbox signal and, on the desktop
+  and mobile client, `IConnectionMode` (see
+  [Connection mode](remote-proxies.md#connection-mode-desktop-and-mobile)). A singleton never holds a
+  scoped service.
 - **Every host turns on `ValidateScopes` and `ValidateOnBuild`,** so a singleton that captures a
   scoped service fails at startup instead of misbehaving later.
 - **The client's SQLite uses WAL mode and a busy timeout,** because the UI and sync now write through
