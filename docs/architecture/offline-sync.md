@@ -23,9 +23,9 @@ and the pull across the bottom (8–9), with a key to the steps.
   A reconnect pushes the outbox first, then pulls.
 - **`SyncService`** (a background worker with its own `ISyncService`) runs the sync cycle.
 - **`SyncOutboxInterceptor`** is an EF Core `SaveChanges` interceptor on the client's local
-  `DbContext`. It builds the outbox from the change tracker, so the same
-  `IUnitOfWork.SaveChangesAsync` writes the data and the outbox entries in one transaction (see
-  [The outbox](#the-outbox)).
+  `DbContext`. It builds the outbox from the change tracker and copies each save's audit rows into
+  the entries, so the same `IUnitOfWork.SaveChangesAsync` writes the data, the audit rows and the
+  outbox entries in one transaction (see [The outbox](#the-outbox)).
 - **`IOutbox`** lets a service record a command, such as "add 5 to stock on hand", in the same unit
   of work.
 - These live in the `App.Sync` project with `SyncService` and `ConnectivityMonitor` (see
@@ -179,6 +179,8 @@ everything the outbox needs:
   small per-type mapping, and merges the change into that aggregate's pending entry: the earliest
   original value of each field and the latest current value.
 - **It runs inside the save,** so the entries commit in the same transaction as the data.
+- **It copies that save's audit rows into the entries** (see
+  [Each entry carries its own history](#each-entry-carries-its-own-history)).
 
 **One entry per aggregate, holding the net change:** for each changed field, its original value at the
 base version and its current value. If a user changes field 1 three times and field 2 once, the entry
@@ -196,12 +198,12 @@ holds two fields.
   service knows the intent, so it records the command through `IOutbox.AddCommand(...)` in the same
   unit of work. A field changed by a command is marked command-driven and left out of the net
   change, so it isn't applied twice.
-- **Each entry lists the rows it touched** (the root's and the children's keys) **and the transaction
-  IDs of the saves that touched it.** These link the entry to its own audit rows (see
-  [Audit history](#audit-history)).
-
-The history of each step is kept separately, in the audit tables (see [Audit history](#audit-history)),
-so the net change loses nothing a user would want to see.
+- **Any change whose rules depend on the path, not only the end state, is a command.** For example, a
+  status that must go Pending → Shipped → Delivered: a netted Pending → Delivered would be rejected,
+  so each transition is recorded through `IOutbox.AddCommand(...)` and the server replays them in
+  order.
+- **Each entry lists the rows it touched** (the root's and the children's keys). The push checks the
+  entry's audit rows against this list (see [Audit history](#audit-history)).
 
 **Why not use the audit log as the change log?** The local audit rows are an ordered log of the same
 changes, but they store only each field's new value, not the original the conflict check needs; they
@@ -211,6 +213,35 @@ sync stays correct whatever the audit configuration is. The interceptor reads th
 same way the audit library does, without depending on its settings. If the audit library ever
 guarantees old values and sync can force its columns to be audited, deriving the net change from
 audit could be revisited.
+
+### Each entry carries its own history
+
+The net change keeps only the first and last value of each field. **The steps in between are kept as
+copies of the audit rows,** in the entry itself, so the net change loses nothing a user would want to
+see ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10 follow-up).
+
+- **How the copies are made:** the audit library calls a post-write hook once a save's audit rows
+  are final and before the transaction commits
+  ([AuditTrail#687](https://github.com/Chris-Wolfgang/AuditTrail/issues/687)).
+  `SyncOutboxInterceptor` implements that hook: it copies the rows into the entry of the aggregate
+  each row belongs to. A failure in the copy rolls the whole save back.
+- **One save, not two:** the client's audit library runs in `SinglePass` mode
+  ([AuditTrail#688](https://github.com/Chris-Wolfgang/AuditTrail/issues/688)), so the data, the audit
+  rows and the outbox entries are written by one `SaveChanges`. That needs every audited value to be
+  set by the app before the save, which holds on the client: IDs come from `IIdGenerator`, the version
+  is an application counter, and `ChangeSeq` and `Version` aren't audited (see
+  [Audit history](#audit-history)). A column the database fills in fails at startup instead of
+  silently taking a second save.
+- **No ordering between interceptors:** the hook is called by the audit library at the right point,
+  so `SyncOutboxInterceptor` doesn't depend on its registration order or on the unit of work opening
+  the transaction.
+- **Only this device's rows:** rows a pull imports come through the plain context, which runs neither
+  the audit library nor the hook, so they never get into an entry.
+- **The copies live only as long as the entry.** A pushed entry is deleted with its copies; the
+  device's audit tables keep the history for the user.
+
+Copying instead of linking by transaction ID means the push reads nothing but the entry, and trimming
+the device's audit history can never remove rows still waiting to be pushed.
 
 ## Conflicts
 
@@ -314,6 +345,12 @@ should show **a create on Monday and an update on Tuesday, and no "sync" entry.*
 local save writes audit rows with the device's user and time. Resolving a conflict is a local save
 too, so overwrites and merges are in that history.
 
+**Sync bookkeeping isn't audited.** `ChangeSeq` and `Version` change on every write and say nothing a
+user would want in a history, so they are excluded with the audit library's fluent `.NotAudited()`
+([AuditTrail#690](https://github.com/Chris-Wolfgang/AuditTrail/issues/690)). On the client that keeps
+every audited value set by the app, so the one-save mode applies; on the Web Service it lets
+`Automatic` mode use one save for aggregates whose other columns aren't filled in by the database.
+
 **The push carries that history, and the server imports it:**
 
 - The push handler applies the data through the normal service chain with a **non-auditing context**
@@ -343,10 +380,10 @@ documented there by [AuditTrail#570](https://github.com/Chris-Wolfgang/AuditTrai
 **The client also shows other people's changes.** A pull brings the server's audit rows for the
 aggregates on the page, and the client imports them through its plain context in the page's
 transaction. They must never be pushed back (rule 1 would reject the push), and they aren't: **a
-push sends each outbox entry with its own audit rows,** those whose transaction ID is in the entry's
-list and whose key is one of the rows it touched. Imported rows come through the plain context, so
-they are never linked to an entry, and a push that carries only some entries never carries another
-entry's history.
+push sends each outbox entry with the copies of its audit rows** (see
+[Each entry carries its own history](#each-entry-carries-its-own-history)). Imported rows come through
+the plain context, so they are never copied into an entry, and a push that carries only some entries
+never carries another entry's history.
 
 **History is limited per aggregate type,** set in the composition root next to the conflict policy. An
 order has little history, so all of it comes down; a customer of 30 years might bring only the last one
@@ -359,7 +396,7 @@ to five years.
 - **Older history is fetched on demand** ("load more", online only) and **kept** in the local history,
   since a user who needed it once may need it again.
 - **Pruning is manual only.** The user, or an admin setting, can clear local history older than a
-  chosen date. It never removes rows still waiting to be pushed.
+  chosen date. Rows waiting to be pushed are safe: their copies are in the outbox.
 
 ## Sign-in and more than one user
 
