@@ -153,6 +153,9 @@ first; each class calls the next.
   - **Web Service:** `Automatic`. One save where no audited column is filled in by the database, two
     where one is. `ChangeSeq` and `Version` are excluded with `.NotAudited()`
     ([AuditTrail#690](https://github.com/Chris-Wolfgang/AuditTrail/issues/690)) on both hosts.
+- **Pushed outbox entries are kept for 7 days by default.** The client's composition root sets the
+  retention period; `SyncService` purges older Pushed entries after each sync cycle (see
+  [The sync cycle](offline-sync.md#the-sync-cycle)).
 - **The names are generic.** An aggregate with named queries registers its own subclasses, for
   example `OrderRepositoryCacheProxy` and `FakeOrderRepository`.
 
