@@ -401,7 +401,7 @@
 			<v:textRect cx="70.0753" cy="864" width="108" height="0" transform="rotate(28.54)"/>
 			<path d="M0 864 L223.02 864" class="st17"/>
 			<rect v:rectContext="textBkgnd" x="425.349" y="715.93" width="98.0112" height="19.1997" transform="rotate(28.54)"
-					class="st19"/>
+					class="st22"/>
 			<text x="425.35" y="723.13" transform="rotate(28.54)" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Signs users in (PKCE) «HTTPS / <tspan
 						x="464.06" dy="1.2em" class="st21">OIDC»</tspan></text>		</g>
 		<g id="shape38-221" v:mID="38" v:groupContext="shape" transform="translate(-288.246,273.728) rotate(-86.1859)">
@@ -745,5 +745,24 @@
 					class="st19"/>
 			<text x="-353.39" y="-813.64" transform="rotate(-166.994)" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Sends telemetry <tspan
 						x="-339.37" dy="1.2em" class="st21">«OTLP»</tspan></text>		</g>
+		<g id="shape123-401" v:mID="123" v:groupContext="shape" transform="translate(1203.3,1013.48) rotate(150.81)">
+			<title>Rel.WebUser.WebUI</title>
+			<desc>Uses «HTTPS»</desc>
+			<v:textBlock v:margins="rect(2,2,2,2)"/>
+			<v:textRect cx="47.241" cy="864" width="172.8" height="0" transform="rotate(-150.81)"/>
+			<path d="M0 864 L137.07 864" class="st17"/>
+			<rect v:rectContext="textBkgnd" x="-485.607" y="-736.036" width="45.9646" height="9.59985" transform="rotate(-150.81)"
+					class="st19"/>
+			<text x="-485.61" y="-728.84" transform="rotate(-150.81)" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Uses «HTTPS»</text>		</g>
+		<g id="shape124-408" v:mID="124" v:groupContext="shape" transform="translate(1450.24,80.5243) rotate(65.996)">
+			<title>Rel.WebUI.Redis</title>
+			<desc>Caches (optional) «RESP»</desc>
+			<v:textBlock v:margins="rect(2,2,2,2)"/>
+			<v:textRect cx="60.5309" cy="864" width="72" height="0" transform="rotate(-65.996)"/>
+			<path d="M0 864 L241.65 864" class="st17"/>
+			<rect v:rectContext="textBkgnd" x="-792.895" y="397.172" width="56.4799" height="19.1997" transform="rotate(-65.996)"
+					class="st19"/>
+			<text x="-792.89" y="404.37" transform="rotate(-65.996)" class="st20" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>Caches (optional) <tspan
+						x="-776.78" dy="1.2em" class="st21">«RESP»</tspan></text>		</g>
 	</g>
 </svg>

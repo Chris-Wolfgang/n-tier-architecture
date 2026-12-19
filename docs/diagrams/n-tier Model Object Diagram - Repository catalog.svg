@@ -2159,7 +2159,7 @@
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(0):5"/>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="MemberName" v:prompt=""
-						v:val="VT4(Task&#60;T?&#62; GetByIdAsync(TId id, CancellationToken ct = default)&#10;IAsyncEnumerable&#60;T&#62; GetManyAsync(IReadOnlyCollection&#60;TId&#62; ids, CancellationToken ct = default)&#10;(defined in Abstractions, implemented in the Data Access Layer))"/>
+						v:val="VT4(Task&#60;T?&#62; GetByIdAsync(TId id, CancellationToken ct = default)&#10;IAsyncEnumerable&#60;T&#62; GetManyAsync(IReadOnlyCollection&#60;TId&#62; ids, CancellationToken ct = default)&#10;(defined in App.Repository.Abstractions, implemented in the Data Access Layer))"/>
 				<v:ud v:nameU="ContainerMargin" v:prompt="" v:val="VT0(0.03125):0"/>
 				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
 				<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
@@ -2175,7 +2175,7 @@
 			<text x="9" y="1184.88" class="st36" v:langID="1033"><v:paragraph v:indentFirst="-18" v:indentLeft="18" v:bullet="1"/><v:tabList/><tspan
 						class="st37" v:isBullet="true">·</tspan> <tspan class="st38">Task&#60;T?&#62; GetByIdAsync(TId id, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.215em" class="st37" v:isBullet="true">·</tspan> <tspan class="st38">IAsyncEnumerable&#60;T&#62; GetManyAsync(IReadOnlyCollection&#60;TId&#62; ids, CancellationToken ct = default)<v:newlineChar/></tspan><tspan
-						x="9" dy="1.215em" class="st37" v:isBullet="true">·</tspan> <tspan class="st38">(defined in Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
+						x="9" dy="1.215em" class="st37" v:isBullet="true">·</tspan> <tspan class="st38">(defined in App.Repository.Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
 		<g id="shape71-843" v:mID="71" v:groupContext="shape" transform="translate(126,-322.65)">
 			<title>Member.4269</title>
 			<desc>Task&#60;string&#62; SaveAsync(T aggregate, string? etag = null, Canc...</desc>
@@ -2192,7 +2192,7 @@
 				<v:ud v:nameU="IsInstance" v:prompt="" v:val="VT0(0):5"/>
 				<v:ud v:nameU="visVersion" v:prompt="" v:val="VT0(15):26"/>
 				<v:ud v:nameU="MemberName" v:prompt=""
-						v:val="VT4(Task&#60;string&#62; SaveAsync(T aggregate, string? etag = null, CancellationToken ct = default)   (upsert the whole aggregate; returns the new ETag)&#10;Task DeleteAsync(TId id, string? etag = null, CancellationToken ct = default)&#10;(defined in Abstractions, implemented in the Data Access Layer))"/>
+						v:val="VT4(Task&#60;string&#62; SaveAsync(T aggregate, string? etag = null, CancellationToken ct = default)   (upsert the whole aggregate; returns the new ETag)&#10;Task DeleteAsync(TId id, string? etag = null, CancellationToken ct = default)&#10;(defined in App.Repository.Abstractions, implemented in the Data Access Layer))"/>
 				<v:ud v:nameU="ContainerMargin" v:prompt="" v:val="VT0(0.03125):0"/>
 				<v:ud v:nameU="WidthMin" v:prompt="" v:val="VT0(0):26"/>
 				<v:ud v:nameU="DarkerColor" v:prompt="" v:val="VT5(#000000)"/>
@@ -2210,7 +2210,7 @@
 						class="st38">ns </tspan><tspan x="27" dy="1.204em" class="st38">the new ETag)<v:newlineChar/></tspan><tspan
 						x="9" dy="1.211em" class="st37" v:isBullet="true">·</tspan> <tspan class="st38">Task DeleteAsync(TId id, string? etag = null, CancellationToken ct = default)<v:newlineChar/><v:paragraph
 							v:indentFirst="-18" v:indentLeft="18" v:bullet="1"/></tspan><tspan x="9" dy="1.215em" class="st37"
-						v:isBullet="true">·</tspan> <tspan class="st38">(defined in Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
+						v:isBullet="true">·</tspan> <tspan class="st38">(defined in App.Repository.Abstractions, implemented in the Data Access Layer)</tspan></text>		</g>
 		<g id="shape104-855" v:mID="104" v:groupContext="shape" transform="translate(145.5,-987.21)">
 			<title>Member.3742</title>
 			<v:userDefs>
