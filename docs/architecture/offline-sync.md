@@ -6,7 +6,7 @@ The Client Application keeps working without a network. It has its own business 
 over an encrypted SQLite file (see [Overview](overview.md)), records every offline write in an outbox,
 and syncs with the Web Service when it is back online: **push the outbox, then pull the changes**.
 
-On page 1 of the diagram this is `SyncService`, `OutboxRepositoryProxy` and the green dashed line. The
+On page 1 of the diagram this is `SyncService`, the outbox interceptor and the green dashed line. The
 detail is on **page 3, "Offline sync"**
 ([SVG export](../diagrams/n-tier%20Model%20Object%20Diagram%20-%20Offline%20sync.svg)), reached from
 page 1 by the "Offline sync (page 3)" off-page reference beside `SyncService`. Page 3 draws the sync
@@ -22,9 +22,14 @@ and the pull across the bottom (8–9), with a key to the steps.
   goes back online (see [Connection mode](remote-proxies.md#connection-mode-desktop-and-mobile)).
   A reconnect pushes the outbox first, then pulls.
 - **`SyncService`** (a background worker with its own `ISyncService`) runs the sync cycle.
-- **`OutboxRepositoryProxy`** is a WR decorator on the local repository. Each offline write adds an
-  outbox entry, and the same `IUnitOfWork.SaveChangesAsync` writes the data and the entry in one
-  transaction.
+- **`SyncOutboxInterceptor`** is an EF Core `SaveChanges` interceptor on the client's local
+  `DbContext`. It builds the outbox from the change tracker, so the same
+  `IUnitOfWork.SaveChangesAsync` writes the data and the outbox entries in one transaction (see
+  [The outbox](#the-outbox)).
+- **`IOutbox`** lets a service record a command, such as "add 5 to stock on hand", in the same unit
+  of work.
+- These live in the `App.Sync` project with `SyncService` and `ConnectivityMonitor` (see
+  [Layers](layers.md)).
 - **The outbox and the sync state** (the last token for each aggregate type) live in the same
   encrypted SQLite file as the data.
 - **Conflict screens:** a prompt (keep my change or the server's) and a merge screen. The client only
@@ -51,7 +56,7 @@ sequenceDiagram
     participant WS as Web Service
     CM->>SS: online
     loop Push: outbox in order, in batches
-        SS->>DB: read next entries and their device audit rows
+        SS->>DB: read next entries, each with its own audit rows
         SS->>WS: POST /sync/push (idempotency key per entry)
         WS-->>SS: per entry: applied (new version) or rejected (server copy, allowed actions)
         SS->>DB: remove applied entries, park rejected ones
@@ -163,6 +168,18 @@ of order, so no delay is provably long enough), and a message bus (too large a s
 
 ## The outbox
 
+**The outbox is built by `SyncOutboxInterceptor`,** an EF Core `SaveChanges` interceptor on the
+client, not by a repository decorator ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10). A repository decorator only sees the entity being
+saved, after the service has already turned a command into a value; the change tracker has
+everything the outbox needs:
+
+- **For each added, modified or deleted row of a synced type,** roots and children alike, it has the
+  row's state and its original and current values.
+- **It maps each row to its aggregate root,** through the EF model (the foreign key to the root) or a
+  small per-type mapping, and merges the change into that aggregate's pending entry: the earliest
+  original value of each field and the latest current value.
+- **It runs inside the save,** so the entries commit in the same transaction as the data.
+
 **One entry per aggregate, holding the net change:** for each changed field, its original value at the
 base version and its current value. If a user changes field 1 three times and field 2 once, the entry
 holds two fields.
@@ -175,7 +192,13 @@ holds two fields.
 - **Entries push in the order of their first change.** A customer created before an order for that
   customer is pushed first, even if the customer was edited again later.
 - **Exception: operations that aren't "set the value",** such as "add 5 to stock on hand". Two devices
-  each adding 5 should add 10, so these are queued as commands, one per operation, in order.
+  each adding 5 should add 10, so these are queued as commands, one per operation, in order. Only the
+  service knows the intent, so it records the command through `IOutbox.AddCommand(...)` in the same
+  unit of work. A field changed by a command is marked command-driven and left out of the net
+  change, so it isn't applied twice.
+- **Each entry lists the rows it touched** (the root's and the children's keys) **and the transaction
+  IDs of the saves that touched it.** These link the entry to its own audit rows (see
+  [Audit history](#audit-history)).
 
 The history of each step is kept separately, in the audit tables (see [Audit history](#audit-history)),
 so the net change loses nothing a user would want to see.
@@ -184,7 +207,10 @@ so the net change loses nothing a user would want to see.
 changes, but they store only each field's new value, not the original the conflict check needs; they
 record the result of a command, not the command; and a column marked as not audited would silently stop
 syncing. The outbox is written in the same transaction as the data, so keeping both costs little, and
-sync stays correct whatever the audit configuration is.
+sync stays correct whatever the audit configuration is. The interceptor reads the change tracker the
+same way the audit library does, without depending on its settings. If the audit library ever
+guarantees old values and sync can force its columns to be audited, deriving the net change from
+audit could be revisited.
 
 ## Conflicts
 
@@ -268,8 +294,9 @@ Operations that aren't field changes, such as submitting an order (which assigns
   on a device is the leak that access control prevents. A pending outbox entry for that record is
   rejected as "not authorized" at push time and discarded when the record is removed, and the user is
   told why.
-- **Pulled changes are applied through a plain, non-auditing context** on the client, so they aren't
-  recorded as this device's own edits. Applying a page evicts the cached copies of its aggregates (see
+- **Pulled changes are applied through a plain context** on the client, with neither the audit
+  interceptor nor `SyncOutboxInterceptor`, so they aren't recorded as this device's own edits and
+  never create outbox entries. Applying a page evicts the cached copies of its aggregates (see
   [Caching](caching.md#the-desktop-and-mobile-client)).
 
 **The first sync on a new device** is a normal pull with no token (from the beginning), paged until
@@ -302,8 +329,8 @@ too, so overwrites and merges are in that history.
 1. Its `UserId` equals the user authenticated for the push. Any mismatch rejects the whole push and is
    logged as a security event; nothing is silently corrected.
 2. Its `OnBehalfOfUserId` is empty; a device never acts for someone else.
-3. Its entity type and key match an aggregate in this push, so a tampered client can't add history
-   for records it didn't change.
+3. Its entity type and key are one of the rows its outbox entry touched (root or child), so a
+   tampered client can't add history for records it didn't change.
 4. The device clock goes in `OccurredAtUtc` (when it happened), and `AuditedAtUtc` becomes the server's
    receive time (when it was recorded). Device clocks can be wrong; the server's time is always kept.
 5. The row keeps its `HeaderId`, transaction ID and order, so a retried push skips rows already
@@ -315,11 +342,11 @@ documented there by [AuditTrail#570](https://github.com/Chris-Wolfgang/AuditTrai
 
 **The client also shows other people's changes.** A pull brings the server's audit rows for the
 aggregates on the page, and the client imports them through its plain context in the page's
-transaction. They must never be pushed back (rule 1 would reject the push), so:
-
-- a sync-owned table, `ImportedAuditHeader(HeaderId)`, records each imported row in the same
-  transaction; and
-- a push sends local audit rows after the last-pushed position, minus the imported ones.
+transaction. They must never be pushed back (rule 1 would reject the push), and they aren't: **a
+push sends each outbox entry with its own audit rows,** those whose transaction ID is in the entry's
+list and whose key is one of the rows it touched. Imported rows come through the plain context, so
+they are never linked to an entry, and a push that carries only some entries never carries another
+entry's history.
 
 **History is limited per aggregate type,** set in the composition root next to the conflict policy. An
 order has little history, so all of it comes down; a customer of 30 years might bring only the last one

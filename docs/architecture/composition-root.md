@@ -133,15 +133,16 @@ first; each class calls the next.
 | Host | Setting | Chain |
 |---|---|---|
 | Client Application | Fakes | `FakeRepository` |
-| | Cache off | `OutboxRepositoryProxy` → `<Aggregate>Repository` → encrypted local SQLite |
-| | Cache on | `RepositoryCacheProxy` → `OutboxRepositoryProxy` → `<Aggregate>Repository` → encrypted local SQLite |
+| | Cache off | `<Aggregate>Repository` → encrypted local SQLite (its `DbContext` has `SyncOutboxInterceptor`) |
+| | Cache on | `RepositoryCacheProxy` → `<Aggregate>Repository` → encrypted local SQLite (its `DbContext` has `SyncOutboxInterceptor`) |
 | Web Service | Fakes | `FakeRepository` |
 | | Cache off | `<Aggregate>Repository` → a server database, over `«TCP / DB protocol»` |
 | | Cache on | `RepositoryCacheProxy` → `<Aggregate>Repository` → a server database, over `«TCP / DB protocol»` |
 | Web UI, Console ETL | | No repositories |
 
-- **`OutboxRepositoryProxy`** adds an outbox entry for each offline write on the client (see
-  [Offline sync](offline-sync.md)).
+- **`SyncOutboxInterceptor`** records each offline write on the client in the outbox. It is
+  registered on the client's local `DbContext`, not as a repository decorator (see
+  [The outbox](offline-sync.md#the-outbox)).
 - **The names are generic.** An aggregate with named queries registers its own subclasses, for
   example `OrderRepositoryCacheProxy` and `FakeOrderRepository`.
 
