@@ -12,23 +12,37 @@ Containers make each tier easy to run as identical copies. An orchestrator (Kube
 Apps or ECS) spreads the load across them and adds or removes copies. Docker Compose runs on one
 machine and is for "download and run". The rules below apply whenever a tier runs more than one copy.
 
-### Web hosts hold no state
+### Web hosts hold no state, except Blazor Server circuits
 
-This covers the Web API host, the gRPC host and the BFF.
+This covers the Web API host, the gRPC host, the BFF and the Web UI. MVC and Razor Pages are stateless
+like the others; Blazor Server is the one exception
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B11).
 
 - **No in-memory session state.**
 - **The BFF persists its ASP.NET Data Protection keys to a shared store** (Redis, blob storage or the
   database), so a cookie issued by one instance works on all of them. Its server-side token storage is
   shared too.
+- **Blazor Server keeps each user's UI state in a circuit** in that instance's memory, over a SignalR
+  connection. With more than one instance:
+  - it needs **session affinity** (sticky sessions), so a reconnect reaches the same instance;
+  - a deploy or scale-in **drops that instance's circuits:** users reconnect to a new circuit, and UI
+    state that wasn't saved is lost. Newer .NET versions can persist some circuit state across this;
+    check what the version in use supports;
+  - SignalR messages sent to many users need a **backplane** (Azure SignalR Service or Redis) to reach
+    clients connected to other instances.
 - **Graceful shutdown on SIGTERM:** stop taking new work and finish the requests in flight. The
   orchestrator uses the liveness and readiness checks (see [Observability](observability.md)).
 
 ### Caching
 
 A local in-memory cache becomes N separate caches, and a write evicts the entry on one instance only.
-With more than one instance, `ServiceCacheProxy` uses a distributed cache: Redis, or `HybridCache` with
-Redis and a short local expiry or a backplane. The local cache is for a single instance or the desktop
-client only. See [Caching](caching.md).
+
+- **One instance (or the desktop client):** `HybridCache` in memory only.
+- **More than one instance:** add a distributed cache (for example Redis) as the shared second level
+  and keep the local expiry short, because evicting an entry clears it on this instance and in the
+  distributed cache, but other instances keep their local copy until it expires.
+
+See [Caching](caching.md#hybridcache).
 
 ### gRPC
 
