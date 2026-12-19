@@ -158,8 +158,17 @@ decorator, every way in (Web API, gRPC, in-process) passes through it.
 - **Input rules** are checked from the request alone: required fields, lengths, formats, ranges and
   checks across fields. There is one `AbstractValidator<TRequest>` per request type. A failure
   short-circuits with `ErrorCode.Validation` and field `Errors`; the service is never called.
-- **Business rules** need current data, for example "order already shipped" or "SKU exists". They stay
-  in the service method and return `ErrorCode.BusinessRule` or `NotFound`.
+- **Business rules** need current data, for example "order already shipped", "SKU exists", "that email
+  is already in use", "the customer has open orders" or "the customer on this order doesn't exist".
+  They stay in the service method and return `ErrorCode.BusinessRule` (422)
+  ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B2). A value that is
+  already taken is `BusinessRule`, not `Conflict`: `Conflict` means a stale version, which reloading
+  fixes, and reloading doesn't fix a duplicate.
+- **`NotFound` (404) is only for the item the call names by ID,** such as `GetOrderAsync(id)` for an
+  order that doesn't exist. A missing item the request only refers to is `BusinessRule`.
+- **Database backstops map the same way.** When a unique index or a foreign key rejects a write that
+  passed the service's check (a race between two writers), the service catches it and returns the
+  same `BusinessRule`, never `Unexpected`.
 - **The API host checks only the request format.** Malformed JSON or wrong types get the framework's
   automatic 400. No input or business rules live in controllers or gRPC handlers.
 - **Shared with the UI:** validators live in a shared library, so a Blazor client can reuse them for
