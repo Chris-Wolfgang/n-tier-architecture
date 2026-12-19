@@ -142,7 +142,17 @@ first; each class calls the next.
 
 - **`SyncOutboxInterceptor`** records each offline write on the client in the outbox. It is
   registered on the client's local `DbContext`, not as a repository decorator (see
-  [The outbox](offline-sync.md#the-outbox)).
+  [The outbox](offline-sync.md#the-outbox)), and also as the audit library's post-write hook, which
+  copies each save's audit rows into the entries
+  ([AuditTrail#687](https://github.com/Chris-Wolfgang/AuditTrail/issues/687)). The hook is called by
+  the audit library, so the order the interceptors are registered in doesn't matter.
+- **The audit library's save mode** is set per host
+  ([AuditTrail#688](https://github.com/Chris-Wolfgang/AuditTrail/issues/688)):
+  - **Client Application:** `SinglePass`. Data, audit rows and outbox entries are one `SaveChanges`,
+    and a column the database fills in fails at startup.
+  - **Web Service:** `Automatic`. One save where no audited column is filled in by the database, two
+    where one is. `ChangeSeq` and `Version` are excluded with `.NotAudited()`
+    ([AuditTrail#690](https://github.com/Chris-Wolfgang/AuditTrail/issues/690)) on both hosts.
 - **The names are generic.** An aggregate with named queries registers its own subclasses, for
   example `OrderRepositoryCacheProxy` and `FakeOrderRepository`.
 

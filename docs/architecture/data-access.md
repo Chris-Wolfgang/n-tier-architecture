@@ -342,8 +342,9 @@ Task<int> SaveChangesAsync(CancellationToken ct = default);
 - **Relational aggregates only.** Document repositories save each aggregate whole (one partition on
   Cosmos DB, with an ETag), so there are no cross-document transactions and no `IUnitOfWork`.
 - **Offline writes on desktop and mobile** add outbox entries through `SyncOutboxInterceptor` on the
-  local `DbContext`, so the same `SaveChangesAsync` writes the data and the entries in one transaction
-  (see [The outbox](offline-sync.md#the-outbox)).
+  local `DbContext`, with copies of the save's audit rows, so one `SaveChangesAsync` writes the data,
+  the audit rows and the entries in one transaction (see [The outbox](offline-sync.md#the-outbox) and
+  [Each entry carries its own history](offline-sync.md#each-entry-carries-its-own-history)).
 - **After-commit work is registered on it.** `RepositoryCacheProxy` hands the unit of work the cache
   tags its writes affect, and `SaveChangesAsync` evicts them after the commit succeeds. Each eviction
   catches its own failure, so it never turns a successful commit into a failure (see
