@@ -244,7 +244,8 @@ also copies each save's audit rows (see
 unit of work takes a snapshot of each aggregate a repository loads with `GetForUpdateAsync`, and
 compares at save time ([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152) C2).
 On a synced type, an update of an aggregate that wasn't loaded that way throws: the outbox needs the
-original values, and guessing them would break the conflict check.
+original values, and guessing them would break the conflict check (see
+[linq2db](orm-and-audit-choices.md#linq2db)).
 
 **One entry per aggregate, holding the net change:** for each changed field, its original value at the
 base version and its current value. If a user changes field 1 three times and field 2 once, the entry

@@ -50,6 +50,8 @@ Read them in this order the first time:
     encrypted offline database.
 14. [Deployment: scaling and tenancy](deployment.md): running more than one copy of a tier, and one
     deployment stamp per customer.
+15. [ORM and audit choices](orm-and-audit-choices.md): NHibernate and linq2db in place of EF Core,
+    migration tools per ORM, and audit libraries other than AuditTrail.
 
 ## When the doc and the diagram disagree
 
