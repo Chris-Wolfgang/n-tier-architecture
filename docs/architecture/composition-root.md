@@ -35,6 +35,12 @@ choice box on page 1 links to that page in Visio.
 | Use fakes? (repositories; `FAKES` builds only) | `FakeRepository` | No repositories | `FakeRepository` | No repositories |
 | Repository Cache Enabled? | `RepositoryCacheProxy` | No repositories | `RepositoryCacheProxy` | No repositories |
 | In-process database? | Encrypted local SQLite | No repositories | A server database: SQL Server, PostgreSQL, MySQL or MariaDB | No repositories |
+| ORM? | EF Core (the reference), NHibernate or linq2db | No repositories | EF Core (the reference), NHibernate or linq2db | No repositories |
+| Audit library? | AuditTrail in `SinglePass` (the reference), another library, or none | No repositories | AuditTrail in `Automatic` (the reference), another library, or none | No repositories |
+
+The ORM and the audit library are chosen once for the app, not switched per build, and the client and
+the server may choose differently; [ORM and audit choices](orm-and-audit-choices.md) covers the
+alternatives.
 
 "Cache Enabled?" only adds or leaves out the proxy. Where the cache keeps its entries is a separate
 registration in each host: `AddHybridCache()` alone for memory only, plus a distributed cache such as

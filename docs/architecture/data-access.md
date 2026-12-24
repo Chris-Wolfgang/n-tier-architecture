@@ -2,14 +2,46 @@
 
 [Back to the index](README.md)
 
-These rules apply to the relational repositories (EF, and Dapper for reads). Document repositories (Cosmos DB,
-MongoDB, CouchDB) implement no search, save whole aggregates and use ETags instead; the Document
-repositories panel on page 2 of the diagram (the repository catalog) summarizes them.
+These rules apply to the relational repositories (EF, and Dapper for reads). Where they name EF, they
+describe the EF Core reference implementation of the [contracts](#contracts). Document repositories
+(Cosmos DB, MongoDB, CouchDB) implement no search, save whole aggregates and use ETags instead; the
+Document repositories panel on page 2 of the diagram (the repository catalog) summarizes them.
 
 On page 2, the Relational repositories panel shows the one choice every relational repository makes: an in-process
 database (SQLite, opened by the app itself) or a database server reached over the network (SQL Server,
 PostgreSQL, MySQL, MariaDB). Server icons mark the databases reached over the network; the SQLite
 cylinder is a file the app opens in its own process.
+
+## Contracts
+
+The application depends on the contracts below, never on an ORM. **EF Core is the reference
+implementation:** the sections after this one describe how EF meets each contract, and another ORM
+can replace it by meeting the same ones
+([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152)). [ORM and audit
+choices](orm-and-audit-choices.md) covers NHibernate and linq2db.
+
+- **Repositories.** `IReadOnlyRepository`, `ISearchableRepository` and `IWriteOnlyRepository` (see
+  [The repository catalog](#the-repository-catalog)). A write loads the aggregate for update through
+  `IWriteOnlyRepository.GetForUpdateAsync`, so the ORM knows its original values.
+- **One unit of work per use case.** `IUnitOfWork.SaveChangesAsync` commits every write of the use
+  case in one transaction, retries it as a whole, and runs after-commit work only once it has
+  committed (see [The unit of work](#the-unit-of-work)).
+- **A version check on every write to an existing aggregate,** against the version the caller saw. A
+  conflict surfaces as `ConcurrencyConflictException`; the ORM's own exception never leaks (see
+  [Concurrency](#concurrency)).
+- **Soft-deleted rows are hidden from reads by default.** Only sync and `IDeletedItemsRepository` see
+  them (see [Soft delete](#soft-delete)).
+- **On a synced type, each save reports its row changes to the outbox contract,** inside the same
+  transaction (see [The outbox](offline-sync.md#the-outbox)). An audit library, if the app uses one,
+  sees the same save.
+- **Writes that skip these contracts skip the outbox and the audit.** A set-based or raw SQL write
+  (`ExecuteUpdate`, `ExecuteDelete`, or the equivalent in another ORM) never reaches the outbox or an
+  audit library that reads the ORM's changes. When such writes are allowed, and how they are audited
+  and synced, is still open ([#151](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/151)).
+- **Schema changes are a deployment step** with a separate login, never run at server startup (see
+  [Schema changes and database rights](#schema-changes-and-database-rights)).
+
+Dapper never implements a write contract: it is an option for reads only.
 
 ## The repository catalog
 
@@ -456,7 +488,8 @@ jobs:
 - **Schema changes are a deployment step,** run by the pipeline with a separate login that has the
   rights to change the schema, before the new version of the app starts: EF migration bundles or
   idempotent SQL scripts for the app's tables, and the audit library's own tool or scripts for audit
-  tables.
+  tables. Other ORMs use other tools under the same rules (see
+  [Migrations per ORM](orm-and-audit-choices.md#migrations-per-orm)).
 - **If the schema doesn't match what the app expects,** the deployment has failed and a person
   resolves it. The app doesn't try to fix it.
 - **The offline client is the exception.** It owns its local SQLite file, so it creates and migrates it
