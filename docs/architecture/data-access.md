@@ -17,7 +17,8 @@ cylinder is a file the app opens in its own process.
 The application depends on the contracts below, never on an ORM. **EF Core is the reference
 implementation:** the sections after this one describe how EF meets each contract, and another ORM
 can replace it by meeting the same ones
-([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152)).
+([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152)). [ORM and audit
+choices](orm-and-audit-choices.md) covers NHibernate and linq2db.
 
 - **Repositories.** `IReadOnlyRepository`, `ISearchableRepository` and `IWriteOnlyRepository` (see
   [The repository catalog](#the-repository-catalog)). A write loads the aggregate for update through
@@ -487,7 +488,8 @@ jobs:
 - **Schema changes are a deployment step,** run by the pipeline with a separate login that has the
   rights to change the schema, before the new version of the app starts: EF migration bundles or
   idempotent SQL scripts for the app's tables, and the audit library's own tool or scripts for audit
-  tables.
+  tables. Other ORMs use other tools under the same rules (see
+  [Migrations per ORM](orm-and-audit-choices.md#migrations-per-orm)).
 - **If the schema doesn't match what the app expects,** the deployment has failed and a person
   resolves it. The app doesn't try to fix it.
 - **The offline client is the exception.** It owns its local SQLite file, so it creates and migrates it
