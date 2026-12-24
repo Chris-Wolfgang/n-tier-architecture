@@ -186,19 +186,65 @@ of order, so no delay is provably long enough), and a message bus (too large a s
 
 ## The outbox
 
-**The outbox is built by `SyncOutboxInterceptor`,** an EF Core `SaveChanges` interceptor on the
-client, not by a repository decorator ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10). A repository decorator only sees the entity being
-saved, after the service has already turned a command into a value; the change tracker has
-everything the outbox needs:
+**The outbox is built from each save's row changes, through a contract that doesn't depend on the
+ORM** ([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152) C1). The ORM's part is
+small, and the rules that decide what an entry holds are written once:
 
-- **For each added, modified or deleted row of a synced type,** roots and children alike, it has the
-  row's state and its original and current values.
-- **It maps each row to its aggregate root,** through the EF model (the foreign key to the root) or a
-  small per-type mapping, and merges the change into that aggregate's pending entry: the earliest
-  original value of each field and the latest current value.
-- **It runs inside the save,** so the entries commit in the same transaction as the data.
-- **It copies that save's audit rows into the entries** (see
-  [Each entry carries its own history](#each-entry-carries-its-own-history)).
+- **An adapter per ORM reports facts.** For each added, modified or deleted row of a synced type, roots
+  and children alike, it reports a `RowChange`: the entity type, the key, the state, and the original
+  and current values by property name. It never merges or maps.
+- **`OutboxBuilder` decides,** once, in `App.Sync`. It maps each row to its aggregate root through a
+  per-type `IAggregateMap`, merges the change into that aggregate's pending entry, applies commands and
+  attaches the copies of the audit rows.
+- **The adapter writes the result** (`OutboxWrites`) with its own ORM inside the same save, so the
+  entries commit in the same transaction as the data. The contract never touches connections or
+  transactions.
+
+```csharp
+public sealed record RowChange
+(
+    string EntityType,
+    IReadOnlyList<object?> Key,
+    RowState State,
+    IReadOnlyDictionary<string, object?> Original,
+    IReadOnlyDictionary<string, object?> Current
+);
+
+public interface IOutboxWriter
+{
+    IOutboxSave BeginSave();
+}
+
+public interface IOutboxSave
+{
+    void Record(IReadOnlyList<RowChange> changes);
+
+    void AddCommand(OutboxCommand command);
+
+    void AttachAuditRows(IReadOnlyList<AuditRowCopy> rows);   // only when the app audits
+
+    OutboxWrites Complete();                                   // once per save
+}
+```
+
+- **`Complete()` is called once per save,** after every change, command and audit row is in. Each
+  adapter finds that point in its ORM, and the builder doesn't depend on the order of the other calls.
+- **`IOutbox.AddCommand(...)` stays the service's API** and routes to the current save.
+
+**In the EF Core reference, the adapter is `SyncOutboxInterceptor`,** a `SaveChanges` interceptor on
+the client, not a repository decorator
+([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10). A repository decorator
+only sees the entity being saved, after the service has already turned a command into a value; EF's
+change tracker has every row's state and its original and current values. The EF adapter builds the
+`IAggregateMap`s from the model's foreign keys to the root, so most types need no hand-written map. It
+also copies each save's audit rows (see
+[Each entry carries its own history](#each-entry-carries-its-own-history)).
+
+**An ORM without a change tracker** (linq2db, for example) has no original values to report, so its
+unit of work takes a snapshot of each aggregate a repository loads with `GetForUpdateAsync`, and
+compares at save time ([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152) C2).
+On a synced type, an update of an aggregate that wasn't loaded that way throws: the outbox needs the
+original values, and guessing them would break the conflict check.
 
 **One entry per aggregate, holding the net change:** for each changed field, its original value at the
 base version and its current value. If a user changes field 1 three times and field 2 once, the entry
@@ -220,6 +266,9 @@ holds two fields.
   status that must go Pending → Shipped → Delivered: a netted Pending → Delivered would be rejected,
   so each transition is recorded through `IOutbox.AddCommand(...)` and the server replays them in
   order.
+- **Each entry records `FirstChangedAtUtc` and `LastChangedAtUtc`,** the device times of its first and
+  last change, so the server can date the change even when the entry carries no history (see
+  [When either side doesn't audit](#when-either-side-doesnt-audit)).
 - **Each entry lists the rows it touched** (the root's and the children's keys). The push checks the
   entry's audit rows against this list (see [Audit history](#audit-history)).
 
@@ -227,8 +276,8 @@ holds two fields.
 changes, but they store only each field's new value, not the original the conflict check needs; they
 record the result of a command, not the command; and a column marked as not audited would silently stop
 syncing. The outbox is written in the same transaction as the data, so keeping both costs little, and
-sync stays correct whatever the audit configuration is. The interceptor reads the change tracker the
-same way the audit library does, without depending on its settings. If the audit library ever
+sync stays correct whatever the audit configuration is, or with no audit library at all. The adapter
+reads the ORM's changes the same way an audit library does, without depending on its settings. If the audit library ever
 guarantees old values and sync can force its columns to be audited, deriving the net change from
 audit could be revisited.
 
@@ -236,7 +285,10 @@ audit could be revisited.
 
 The net change keeps only the first and last value of each field. **The steps in between are kept as
 copies of the audit rows,** in the entry itself, so the net change loses nothing a user would want to
-see ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10 follow-up).
+see ([#131](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/131) B10 follow-up). This
+section describes the EF Core + AuditTrail reference. With no audit library on the client,
+`AttachAuditRows` is never called and entries carry no history (see
+[When either side doesn't audit](#when-either-side-doesnt-audit)).
 
 - **How the copies are made:** the audit library calls a post-write hook once a save's audit rows
   are final and before the transaction commits
@@ -297,7 +349,9 @@ what the client offers.
 
 **A push uses the same services and repositories as any other write. The only difference is that its
 `DbContext` has auditing turned off**
-([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A3).
+([#130](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/130) A3). That holds for an entry
+that carries the device's history; an entry without history is applied through the normal, auditing
+context (see [When either side doesn't audit](#when-either-side-doesnt-audit)).
 
 - **The chain:** for each entry, the push handler calls `AuthorizationProxy` → `ValidationProxy` →
   `IdempotencyProxy` → `Service` → cache proxy → repository → unit of work, the same chain as an online
@@ -359,9 +413,10 @@ for later, if a dataset outgrows paging.
 A record created on Monday and edited on Tuesday on an offline device, then synced on Wednesday,
 should show **a create on Monday and an update on Tuesday, and no "sync" entry.**
 
-**The client records its own history.** It runs the audit library
-([AuditTrail](https://github.com/Chris-Wolfgang/AuditTrail)) on its local SQLite database, so each
-local save writes audit rows with the device's user and time. Resolving a conflict is a local save
+**The client records its own history** (this section assumes both sides audit; see
+[When either side doesn't audit](#when-either-side-doesnt-audit) for the rest). It runs the audit
+library ([AuditTrail](https://github.com/Chris-Wolfgang/AuditTrail)) on its local SQLite database, so
+each local save writes audit rows with the device's user and time. Resolving a conflict is a local save
 too, so overwrites and merges are in that history.
 
 **Sync bookkeeping isn't audited.** `ChangeSeq` and `Version` change on every write and say nothing a
@@ -370,7 +425,7 @@ user would want in a history, so they are excluded with the audit library's flue
 every audited value set by the app, so the one-save mode applies; on the Web Service it lets
 `Automatic` mode use one save for aggregates whose other columns aren't filled in by the database.
 
-**The push carries that history, and the server imports it:**
+**When both sides audit, the push carries that history, and the server imports it:**
 
 - The push handler applies the data through the normal service chain with a **non-auditing context**
   (see [Applying a push](#applying-a-push)). The device's audit rows are added on that same context, so
@@ -416,6 +471,31 @@ to five years.
   since a user who needed it once may need it again.
 - **Pruning is manual only.** The user, or an admin setting, can clear local history older than a
   chosen date. Rows waiting to be pushed are safe: their copies are in the outbox.
+
+### When either side doesn't audit
+
+The client and the server each choose whether to audit, and history is optional in the sync protocol
+([#152](https://github.com/Chris-Wolfgang/n-tier-architecture/issues/152) C3). **The server decides per
+entry, not per deployment**, so clients on different versions or settings can't leave gaps or
+duplicates.
+
+| Client audits? | Server audits? | Push | Server records | Pull |
+|---|---|---|---|---|
+| Yes | Yes | Entry + copies of its audit rows | The device's rows, imported as above, on a non-auditing context | Data + server history |
+| No | Yes | Entry only | The apply itself, through the normal auditing context, like an online write | Data only |
+| Yes | No | Entry + copies of its audit rows | Data only; the copies are discarded | Data only |
+| No | No | Entry only | Data only | Data only |
+
+- **An entry with no history is recorded as one change,** by the pushing user. `OccurredAtUtc` is the
+  entry's `LastChangedAtUtc` and `AuditedAtUtc` is the server's time. The steps in between are lost,
+  since the device kept none.
+- **The security checks don't change.** Rules 1–5 guard what device history claims, so they apply
+  only to entries that carry it. The data always goes through `AuthorizationProxy`.
+- **The client sends history only to a server that keeps it.** The pull reply says so
+  (`serverKeepsHistory`), and the client stops attaching copies when it's false. A server that gets
+  copies it can't keep discards them.
+- **No history screen without client auditing,** even if the server audits: there are no local audit
+  tables to show. Fetching the server's history on demand while online could come later.
 
 ## Sign-in and more than one user
 
