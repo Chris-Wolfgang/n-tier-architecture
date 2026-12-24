@@ -40,7 +40,7 @@ choice box on page 1 links to that page in Visio.
 
 The ORM and the audit library are chosen once for the app, not switched per build, and the client and
 the server may choose differently; [ORM and audit choices](orm-and-audit-choices.md) covers the
-alternatives. Page 8 of the diagram doesn't draw these two rows yet.
+alternatives.
 
 "Cache Enabled?" only adds or leaves out the proxy. Where the cache keeps its entries is a separate
 registration in each host: `AddHybridCache()` alone for memory only, plus a distributed cache such as
